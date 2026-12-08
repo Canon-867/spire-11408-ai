@@ -1,4 +1,4 @@
-"""WS-2: FSRS forgetting dynamics, 2500h/SAN model, 985 schools, Bayesian calibrator, and 5000x Monte Carlo engine."""
+"""WS-2: FSRS-5 forgetting dynamics, CandidateProfile, 985 schools, Bayesian calibrator, and 5000x Monte Carlo."""
 
 from spire_sim.dynamics.bayesian import (
     DEFAULT_MAX_ABS_BIAS,
@@ -7,6 +7,12 @@ from spire_sim.dynamics.bayesian import (
     BayesianCalibrator,
     CalibrationUpdate,
     SubjectBelief,
+)
+from spire_sim.dynamics.candidate import (
+    CANDIDATE_PRESETS,
+    CandidateProfile,
+    ExamYearDifficulty,
+    get_candidate_preset,
 )
 from spire_sim.dynamics.fsrs import (
     STRATEGY_CONFIGS,
@@ -20,6 +26,17 @@ from spire_sim.dynamics.fsrs import (
     compute_retrievability,
     san_efficiency_multiplier,
     simulate_40_weeks,
+)
+from spire_sim.dynamics.fsrs5 import (
+    FSRS5_W,
+    apply_realistic_study_hours,
+    compute_node_plateau,
+    compute_route_foundation_fit,
+    fsrs5_initial_difficulty,
+    fsrs5_initial_stability,
+    fsrs5_next_difficulty,
+    fsrs5_next_stability,
+    fsrs5_retrievability,
 )
 from spire_sim.dynamics.monte_carlo import (
     REFERENCE_SCHOOLS,
@@ -39,15 +56,19 @@ from spire_sim.dynamics.schools import (
 )
 
 __all__ = [
+    "CANDIDATE_PRESETS",
     "DEFAULT_MAX_ABS_BIAS",
     "DEFAULT_OBS_STDS",
     "DEFAULT_PRIOR_STDS",
     "DEFAULT_SCHOOLS_PATH",
+    "FSRS5_W",
     "REFERENCE_SCHOOLS",
     "STRATEGY_CONFIGS",
     "AgentConfig",
     "BayesianCalibrator",
     "CalibrationUpdate",
+    "CandidateProfile",
+    "ExamYearDifficulty",
     "MonteCarloResult",
     "NodeState",
     "SchoolCutoffSpec",
@@ -57,8 +78,17 @@ __all__ = [
     "SubjectBelief",
     "WeekTelemetry",
     "advance_one_week_decay",
+    "apply_realistic_study_hours",
     "apply_study_hours",
+    "compute_node_plateau",
     "compute_retrievability",
+    "compute_route_foundation_fit",
+    "fsrs5_initial_difficulty",
+    "fsrs5_initial_stability",
+    "fsrs5_next_difficulty",
+    "fsrs5_next_stability",
+    "fsrs5_retrievability",
+    "get_candidate_preset",
     "get_school",
     "get_school_spec",
     "list_school_ids",

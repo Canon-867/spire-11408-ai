@@ -94,12 +94,16 @@ def run_monte_carlo(
     samples: int = 5000,
     seed: int = 42,
     subject_bias: dict[Subject, float] | None = None,
+    exam_year_difficulty: str = "normal",
 ) -> MonteCarloResult:
     """Run N=5000 vectorized Monte Carlo exam simulations against a target 985 school cutoff.
 
+    Supports `exam_year_difficulty` in {"easy", "normal", "hard"} to model odd/even-year
+    Math-I & 408 difficulty swings (hard years heavily reward conceptual `depth`).
     Target latency: < 15ms per 5000-sample evaluation on CPU.
     """
     rng = np.random.default_rng(seed)
+    year_diff = str(exam_year_difficulty).lower().strip()
 
     # Low SAN increases exam-day volatility and induces a slight downward performance drag.
     san_clamped = max(10.0, min(100.0, san))
@@ -117,9 +121,34 @@ def run_monte_carlo(
         nodes = kb.by_subject(subj)
         weights = np.array([n.exam_weight for n in nodes], dtype=np.float64)
         volatilities = np.array([n.volatility for n in nodes], dtype=np.float64)
-        masteries = np.array(
-            [states[n.node_id].effective_mastery(n) for n in nodes], dtype=np.float64
-        )
+
+        # In hard (even) years, Math-I & 408 shift toward conceptual depth & novel variants
+        mastery_vals: list[float] = []
+        for n in nodes:
+            st = states[n.node_id]
+            if not st.unlocked:
+                mastery_vals.append(0.0)
+                continue
+            if year_diff == "hard" and subj == Subject.MATH1:
+                w_d = min(0.85, n.dimension_weights.depth + 0.24)
+                w_p = 1.0 - w_d
+                skill = w_d * st.depth + w_p * st.proficiency
+                recall_factor = 0.24 * st.depth + 0.76 * st.retrievability
+                # Nonlinear penalty when depth is shallow on hard even-year problems
+                depth_gate = 0.80 + 0.20 * min(1.0, st.depth / 0.75)
+                mastery_vals.append(max(0.0, min(1.0, skill * recall_factor * depth_gate * 0.91)))
+            elif year_diff == "easy" and subj == Subject.MATH1:
+                w_p = min(0.80, n.dimension_weights.proficiency + 0.14)
+                w_d = 1.0 - w_p
+                skill = w_d * st.depth + w_p * st.proficiency
+                recall_factor = 0.18 * st.depth + 0.82 * st.retrievability
+                mastery_vals.append(max(0.0, min(1.0, skill * recall_factor * 1.05)))
+            elif year_diff == "hard" and subj == Subject.CS408:
+                mastery_vals.append(max(0.0, min(1.0, st.effective_mastery(n) * 0.95)))
+            else:
+                mastery_vals.append(st.effective_mastery(n))
+
+        masteries = np.array(mastery_vals, dtype=np.float64)
         floor = SUBJECT_GUESS_FLOOR[subj]
         ceiling = SUBJECT_SCORE_CEILING[subj]
         expected_frac = floor + (ceiling - floor) * masteries

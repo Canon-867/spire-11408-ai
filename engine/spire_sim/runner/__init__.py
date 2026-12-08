@@ -22,6 +22,15 @@ from spire_sim.runner.models import (
     WeekRunRecord,
 )
 
+from spire_sim.runner.what_if import (
+    PlanOutcome,
+    RealisticPlanSpec,
+    RealisticSimSnapshot,
+    RealisticSimulator,
+    UrgentReviewAlert,
+    WhatIfReport,
+)
+
 __all__ = [
     "CompactMonteCarlo",
     "CompactRunLog",
@@ -32,12 +41,18 @@ __all__ = [
     "MATH1_MOCK_SCHEDULE",
     "MockCalibrationRecord",
     "MockExamRecord",
+    "PlanOutcome",
     "RUN_PROFILES",
+    "RealisticPlanSpec",
+    "RealisticSimSnapshot",
+    "RealisticSimulator",
     "RouteSwitchRecord",
     "RunLogSummary",
     "RunProfileId",
     "RunProfileSpec",
+    "UrgentReviewAlert",
     "WeekActionRecord",
     "WeekRunRecord",
+    "WhatIfReport",
     "save_run_log",
 ]
