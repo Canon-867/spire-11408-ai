@@ -1,10 +1,18 @@
-"""WS-2: FSRS forgetting dynamics, 2500h/SAN model, and 5000x Monte Carlo 985 win-rate engine."""
+"""WS-2: FSRS forgetting dynamics, 2500h/SAN model, 985 schools, Bayesian calibrator, and 5000x Monte Carlo engine."""
 
+from spire_sim.dynamics.bayesian import (
+    DEFAULT_MAX_ABS_BIAS,
+    DEFAULT_OBS_STDS,
+    DEFAULT_PRIOR_STDS,
+    BayesianCalibrator,
+    CalibrationUpdate,
+    SubjectBelief,
+)
 from spire_sim.dynamics.fsrs import (
+    STRATEGY_CONFIGS,
     AgentConfig,
     NodeState,
     SimulationResult,
-    STRATEGY_CONFIGS,
     StrategyPreset,
     WeekTelemetry,
     advance_one_week_decay,
@@ -14,26 +22,50 @@ from spire_sim.dynamics.fsrs import (
     simulate_40_weeks,
 )
 from spire_sim.dynamics.monte_carlo import (
-    MonteCarloResult,
     REFERENCE_SCHOOLS,
+    MonteCarloResult,
     SchoolCutoffSpec,
     run_monte_carlo,
 )
+from spire_sim.dynamics.schools import (
+    DEFAULT_SCHOOLS_PATH,
+    SchoolValidationError,
+    get_school,
+    get_school_spec,
+    list_school_ids,
+    load_school_index,
+    load_schools,
+    to_cutoff_spec,
+)
 
 __all__ = [
+    "DEFAULT_MAX_ABS_BIAS",
+    "DEFAULT_OBS_STDS",
+    "DEFAULT_PRIOR_STDS",
+    "DEFAULT_SCHOOLS_PATH",
+    "REFERENCE_SCHOOLS",
+    "STRATEGY_CONFIGS",
     "AgentConfig",
+    "BayesianCalibrator",
+    "CalibrationUpdate",
     "MonteCarloResult",
     "NodeState",
-    "REFERENCE_SCHOOLS",
     "SchoolCutoffSpec",
+    "SchoolValidationError",
     "SimulationResult",
-    "STRATEGY_CONFIGS",
     "StrategyPreset",
+    "SubjectBelief",
     "WeekTelemetry",
     "advance_one_week_decay",
     "apply_study_hours",
     "compute_retrievability",
+    "get_school",
+    "get_school_spec",
+    "list_school_ids",
+    "load_school_index",
+    "load_schools",
     "run_monte_carlo",
     "san_efficiency_multiplier",
     "simulate_40_weeks",
+    "to_cutoff_spec",
 ]
