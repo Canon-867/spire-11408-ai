@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend (studio/)
+node_modules/
+studio/dist/
+studio/.vite/
+
+# Local env & secrets
+.env
+.env.*
+!.env.example
+
+# Generated run artifacts (keep sample/tracked logs explicitly if needed)
+runs/*.json
+!runs/.gitkeep
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
