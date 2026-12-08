@@ -1,5 +1,21 @@
 """WS-1: 11408 structured canonical knowledge base models, loader, and DAG validator."""
 
+from spire_sim.knowledge.curriculum import (
+    DEFAULT_CURRICULA_DIR,
+    DEFAULT_MATH1_CURRICULA_PATH,
+    STAGE_SEQUENCE,
+    CurriculumCatalog,
+    CurriculumRoute,
+    CurriculumStage,
+    CurriculumStageItem,
+    CurriculumValidationError,
+    DrillPack,
+    GainProfile,
+    MetaTrait,
+    MonologueStyle,
+    RouteKind,
+    load_math1_curricula,
+)
 from spire_sim.knowledge.loader import (
     DEFAULT_CARDS_DIR,
     load_knowledge_base,
@@ -21,17 +37,31 @@ from spire_sim.knowledge.models import (
 
 __all__ = [
     "DEFAULT_CARDS_DIR",
+    "DEFAULT_CURRICULA_DIR",
+    "DEFAULT_MATH1_CURRICULA_PATH",
     "EXPECTED_CS408_SUBDOMAIN_WEIGHTS",
     "EXPECTED_SUBJECT_WEIGHTS",
+    "STAGE_SEQUENCE",
     "SUBJECT_SUBDOMAINS",
+    "CurriculumCatalog",
+    "CurriculumRoute",
+    "CurriculumStage",
+    "CurriculumStageItem",
+    "CurriculumValidationError",
     "DecayProfile",
     "DimensionWeights",
+    "DrillPack",
     "Frequency",
+    "GainProfile",
     "KnowledgeBase",
     "KnowledgeNode",
     "KnowledgeValidationError",
+    "MetaTrait",
+    "MonologueStyle",
+    "RouteKind",
     "compute_topological_order",
     "load_knowledge_base",
+    "load_math1_curricula",
     "load_subject_cards",
     "topological_sort",
 ]
