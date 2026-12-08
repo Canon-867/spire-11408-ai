@@ -1,0 +1,262 @@
+[
+  {
+    "node_id": "politics.pol_theory.marxism",
+    "title": "马克思主义基本原理（哲学/政经/科社）",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第一部分 马克思主义基本原理",
+    "exam_weight": 16.0,
+    "frequency": "very_high",
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 24.0,
+    "decay_profile": "concept_slow",
+    "volatility": 0.4,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "dimension_weights": {
+      "depth": 0.65,
+      "proficiency": 0.35
+    },
+    "question_types": ["单项选择题", "多项选择题", "材料分析题"],
+    "key_points": [
+      "唯物论（物质与意识辩证关系、主观能动性与客观规律）、辩证法（三大规律与五对范畴，尤其矛盾普遍性/特殊性与主次矛盾）、认识论（实践与认识、真理与价值）构成哲学分析题三大支柱",
+      "唯物史观：社会存在与社会意识、生产力与生产关系、经济基础与上层建筑、人民群众是历史创造者",
+      "政治经济学核心计算与概念：商品二因素、劳动二重性、不变资本 c 与可变资本 v、剩余价值率 m'=m/v、资本有机构成 c:v、价值规律与经济危机",
+      "科学社会主义：空想与科学的区别、社会主义发展道路多样性及共产主义基本特征"
+    ],
+    "common_traps": [
+      "在唯物论与认识论选择题中混淆“直接经验/间接经验”、“感性认识/理性认识”或误选“意识可以直接改造客观世界”",
+      "政经计算混淆剩余价值率 m'=m/v 与利润率 p'=m/(c+v)，或错把固定资本/流动资本划分套到 c/v 上",
+      "马原哲学分析题只堆砌原理名称而不结合材料对应展开方法论，导致踩点不全"
+    ]
+  },
+  {
+    "node_id": "politics.pol_theory.mao_xi_thought",
+    "title": "毛中特与习近平新时代中国特色社会主义思想概论",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第二、三部分 毛中特与习思想概论",
+    "exam_weight": 18.0,
+    "frequency": "very_high",
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 24.0,
+    "decay_profile": "rote_fast",
+    "volatility": 0.35,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "dimension_weights": {
+      "depth": 0.4,
+      "proficiency": 0.6
+    },
+    "question_types": ["单项选择题", "多项选择题", "材料分析题"],
+    "key_points": [
+      "毛泽东思想核心：新民主主义革命总路线/三大法宝、社会主义改造道路、《论十大关系》与两类矛盾学说",
+      "中国特色社会主义理论体系脉络：邓小平理论（社会主义本质/改革开放）、三个代表、科学发展观",
+      "习近平新时代中国特色社会主义思想核心体系：十个明确、十四个坚持、六个必须坚持、中国式现代化五大特征与高质量发展",
+      "经济（新发展格局/新质生产力）、政治（全过程人民民主）、文化、生态、法治、外交与党的建设等关键提法与固定“帽子”"
+    ],
+    "common_traps": [
+      "张冠李戴固定政治“帽子”（如把“根本保障”“首要任务”“战略支撑”“必由之路”对应概念张冠李戴）",
+      "混淆新民主主义革命时期与社会主义改造时期对民族资产阶级/富农的经济政策",
+      "对重要理论提法记忆滞后于最新大纲修订口径，误选旧表述干扰项"
+    ]
+  },
+  {
+    "node_id": "politics.pol_theory.modern_history",
+    "title": "中国近现代史纲要时间轴与重大会议",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第四部分 中国近现代史纲要",
+    "exam_weight": 10.0,
+    "frequency": "high",
+    "difficulty_base": 5.0,
+    "estimated_learn_hours": 14.0,
+    "decay_profile": "rote_fast",
+    "volatility": 0.3,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "dimension_weights": {
+      "depth": 0.35,
+      "proficiency": 0.65
+    },
+    "question_types": ["单项选择题", "多项选择题", "材料分析题"],
+    "key_points": [
+      "近代探索脉络（1840-1919）：太平天国、洋务运动、维新变法、辛亥革命各自纲领、历史意义与阶级局限性",
+      "新民主主义革命关键节点：五四运动、中共一大/二大/三大、大革命、八七/古田/遵义/瓦窑堡/洛川/六届六中/七大/七届二中全会",
+      "土地政策演变全线：井冈山/兴国土地法 → 抗战减租减息 → 解放战争《五四指示》与《中国土地法大纲》 → 建国后《土地改革法》",
+      "周年纪念事件与历史决议（三个历史决议的核心定位）高频出题规律"
+    ],
+    "common_traps": [
+      "混淆关键会议核心成果（如中共二大首次提反帝反封建纲领 vs 中共一大；八七会议确定土地革命和武装反抗 vs 遵义会议军事组织路线转折）",
+      "搞混不同历史阶段的土地政策与统一战线对象（抗战时期保存富农与地主减租减息，解放战争时期没收地主土地）",
+      "将辛亥革命推翻“君主专制制度”误记为推翻“封建土地所有制”或完成反帝反封建任务"
+    ]
+  },
+  {
+    "node_id": "politics.pol_theory.ethics_law",
+    "title": "思想道德与法治核心概念与法律基础",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第五部分 思想道德与法治",
+    "exam_weight": 8.0,
+    "frequency": "high",
+    "difficulty_base": 4.2,
+    "estimated_learn_hours": 10.0,
+    "decay_profile": "rote_fast",
+    "volatility": 0.25,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "dimension_weights": {
+      "depth": 0.3,
+      "proficiency": 0.7
+    },
+    "question_types": ["单项选择题", "多项选择题", "材料分析题"],
+    "key_points": [
+      "人生观（人生目的/态度/价值，评价根本尺度是是否符合社会发展规律与人民利益）与理想信念（特征与个人/社会理想统一）",
+      "中国精神（以爱国主义为核心的民族精神 + 以改革创新为核心的时代精神）与社会主义核心价值观三层面",
+      "道德本质与功能（以经济基础为决定，社会公德、职业道德、家庭美德、个人品德）",
+      "社会主义法治核心：宪法根本法地位、法治思维五内容、全面依法治国格局（立法/执法/司法/守法）及公民基本权利义务"
+    ],
+    "common_traps": [
+      "混淆法治建设四大环节对应主语（科学立法是前提、严格执法是关键、公正司法是重点/防线、全民守法是基础）",
+      "把个人理想与社会理想的关系颠倒，误选“社会理想服从个人理想”或“二者可以相互替代”",
+      "混淆道德与法律的调节方式、产生时间及作用范围（法律依靠国家强制力，道德依靠社会舆论与内心信念）"
+    ]
+  },
+  {
+    "node_id": "politics.pol_theory.mcq_trap_drill",
+    "title": "选择题强化与高频干扰项/帽子题辨析",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 选择题专项强化（50分决胜区）",
+    "exam_weight": 10.0,
+    "frequency": "very_high",
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 16.0,
+    "decay_profile": "skill_steady",
+    "volatility": 0.45,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "politics.pol_theory.marxism",
+      "politics.pol_theory.mao_xi_thought",
+      "politics.pol_theory.modern_history",
+      "politics.pol_theory.ethics_law"
+    ],
+    "dimension_weights": {
+      "depth": 0.35,
+      "proficiency": 0.65
+    },
+    "question_types": ["单项选择题", "多项选择题"],
+    "key_points": [
+      "政治总分差距核心在 50 分选择题（尤其 17 道 2 分多选题，少选/多选/错选均 0 分）",
+      "多选题排错四步：先剔除本身表述错误的选项 → 再剔除与题干主体/时间不符的干扰项 → 核查绝对化字眼（唯一/彻底/消除） → 避免无端过度脑补",
+      "建立“易混帽子词”错题本，集中对比“核心/根本/首要/关键/基础/前提/保证”等高频限定词",
+      "刷题阶段重二刷三刷错题而非盲目铺新题，把每道错题的干扰设坑方式标注归类"
+    ],
+    "common_traps": [
+      "多选题凭语感“看着像好话就全选”，忽略选项虽表述正确但与题干设问主体无关的干扰陷阱",
+      "多选题过度疑神疑鬼把正确选项当成绝对词删掉，导致遗憾少选丢掉整题 2 分",
+      "只看正确答案不复盘错误选项为何错，考场遇到同一知识点换个说法照样踩坑"
+    ]
+  },
+  {
+    "node_id": "politics.pol_sprint.current_affairs",
+    "title": "形势与政策及年度核心时政热点",
+    "subject": "politics",
+    "sub_domain": "pol_sprint",
+    "chapter": "思想政治理论 第六部分 形势与政策及当代世界经济与政治",
+    "exam_weight": 8.0,
+    "frequency": "very_high",
+    "difficulty_base": 4.6,
+    "estimated_learn_hours": 10.0,
+    "decay_profile": "rote_fast",
+    "volatility": 0.5,
+    "unlock_week": 30,
+    "prereq_ids": ["politics.pol_theory.mao_xi_thought"],
+    "dimension_weights": {
+      "depth": 0.2,
+      "proficiency": 0.8
+    },
+    "question_types": ["单项选择题", "多项选择题", "材料分析题"],
+    "key_points": [
+      "年度 1 月至 12 月国内外重大时政会议、全会公报、重要讲话、科技突破与主场外交活动",
+      "当代世界经济与政治主线：人类命运共同体、三大全球倡议、多边主义、大国关系与全球治理变革",
+      "将年度最新时政提法与习思想、史纲周年纪念节点打通，形成单选/多选精准记忆点",
+      "第 38 题当代分析题固定聚焦中国方案、世界担当与人类命运共同体话语体系"
+    ],
+    "common_traps": [
+      "过早花大量时间背零散新闻，考前却未系统过一遍当年 10~11 月定稿的权威时政汇总",
+      "混淆国内外重大会议主题、举办地、周年纪念数字与关键口号",
+      "忽视当代题与中国外交三大全球倡议的新表述，导致第 38 题答题语言陈旧空洞"
+    ]
+  },
+  {
+    "node_id": "politics.pol_sprint.xiao8_mock_sprint",
+    "title": "肖八套卷限时刷题与选择题提分冲刺",
+    "subject": "politics",
+    "sub_domain": "pol_sprint",
+    "chapter": "思想政治理论 冲刺阶段 模拟卷选择题定型",
+    "exam_weight": 12.0,
+    "frequency": "very_high",
+    "difficulty_base": 5.5,
+    "estimated_learn_hours": 14.0,
+    "decay_profile": "rote_fast",
+    "volatility": 0.5,
+    "unlock_week": 31,
+    "prereq_ids": [
+      "politics.pol_theory.mcq_trap_drill",
+      "politics.pol_sprint.current_affairs"
+    ],
+    "dimension_weights": {
+      "depth": 0.25,
+      "proficiency": 0.75
+    },
+    "question_types": ["单项选择题", "多项选择题"],
+    "key_points": [
+      "限时 35~40 分钟完成每套 33 道选择题，模拟考场快速决断节奏",
+      "精研每道题（包括蒙对的题）的解析，回查背后对应的习思想/时政/马原盲区并集中背诵错题考点",
+      "重点消化马原分析题审题思路与当年高频热点的选择题变形考法",
+      "二刷三刷肖八错题直至选择题稳定在 38~42+ 分区间"
+    ],
+    "common_traps": [
+      "只做一遍对个分数就扔掉，不深挖解析里拓展的同族时政与帽题考点",
+      "因为一套卷选择题分数波动而心态崩盘，或者盲目花大量时间死背肖八全部主观题挤占数一和 408 时间",
+      "二刷时只靠记住“选 ACD”的字母顺序，而非真正记住每个选项的判定依据"
+    ]
+  },
+  {
+    "node_id": "politics.pol_sprint.xiao4_essay_cram",
+    "title": "肖四主观分析题押题背诵与材料拆解模板",
+    "subject": "politics",
+    "sub_domain": "pol_sprint",
+    "chapter": "思想政治理论 终局冲刺 50分主观分析题",
+    "exam_weight": 18.0,
+    "frequency": "very_high",
+    "difficulty_base": 5.2,
+    "estimated_learn_hours": 18.0,
+    "decay_profile": "rote_fast",
+    "volatility": 0.55,
+    "unlock_week": 35,
+    "prereq_ids": [
+      "politics.pol_theory.marxism",
+      "politics.pol_sprint.current_affairs",
+      "politics.pol_sprint.xiao8_mock_sprint"
+    ],
+    "dimension_weights": {
+      "depth": 0.2,
+      "proficiency": 0.8
+    },
+    "question_types": ["材料分析题"],
+    "key_points": [
+      "按五道大题（34马原、35习思/毛中特、36史纲、37思修、38当代）分专题梳理核心考点与关键词框架",
+      "背诵策略：抓“总起句 + 关键词句 + 材料改写衔接”，先熟背前两套核心压轴题再拓展后两套补充角度",
+      "马原分析题须训练“读材料定原理范围 → 写原理内容+方法论 → 紧扣材料分析”，避免只背押题忽略审题",
+      "卷面规范：分点序号清晰、关键词前置、每道大题留足 20~25 分钟并写满答题框 80% 以上"
+    ],
+    "common_traps": [
+      "不看设问直接整段默写背过的押题答案，导致答非所问（尤其第 34 题马原原理找偏直接丢大半分数）",
+      "只逐字死背全文不提炼关键词骨架，临场一紧张卡壳就整段忘光",
+      "前期答题节奏失控，最后两道分析题时间不足导致字迹潦草、要点残缺"
+    ]
+  }
+]
