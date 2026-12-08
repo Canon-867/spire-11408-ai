@@ -32,6 +32,7 @@ from spire_sim.exam.math1_solver import (
     SolvingOrder,
     benchmark_math1_strategies,
     build_rubric_for_slot,
+    evaluate_rubric_step_prob,
 )
 from spire_sim.exam.models import (
     CheckpointOutcome,
@@ -79,6 +80,7 @@ __all__ = [
     "build_math1_mini_mock",
     "build_math1_paper",
     "build_rubric_for_slot",
+    "evaluate_rubric_step_prob",
     "get_behavior_profile",
     "get_math1_stem",
     "judge_math1_exam",
