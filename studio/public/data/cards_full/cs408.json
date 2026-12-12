@@ -1,0 +1,3320 @@
+[
+  {
+    "card_id": "cs408.ds.seq_list_shift",
+    "parent_node_id": "cs408.ds.complexity_linear_list",
+    "title": "顺序表插入/删除移动次数与复杂度分析",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第一、二章 绪论与线性表",
+    "exam_weight": 2.5,
+    "difficulty_base": 4.8,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "tags": [
+      "数据结构基础",
+      "复杂度",
+      "顺序表"
+    ],
+    "key_points": [
+      "顺序表支持 O(1) 随机存取；等概率插入第 1..n+1 个位置平均移动 n/2 个元素",
+      "等概率删除顺序表中 n 个元素之一，平均移动 (n-1)/2 个元素",
+      "时间复杂度关注最深层语句执行频度随问题规模 n 的渐近增长阶"
+    ],
+    "common_traps": [
+      "混淆顺序表等概率插入平均移动次数 (n/2) 与删除平均移动次数 ((n-1)/2)",
+      "计算空间复杂度时漏算递归调用栈深度或误将输入数组计入辅助空间"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "n / 2",
+      "latex": "E_{\\text{insert}} = \\frac{n}{2}",
+      "variables": {
+        "n": "当前顺序表长度 (n >= 1)"
+      },
+      "boundary_conditions": [
+        "在长度为 n 的顺序表第 1..n+1 位置等概率插入一个元素"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "n / [MISSING]",
+        "note": "记得插入移动均值与 n 成正比，但分母和是否减 1 记混"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(n - 1) / 2",
+        "trap_name": "混淆插入移动均值与删除移动均值",
+        "note": "把插入平均移动次数 n/2 错套成了删除平均移动次数 (n-1)/2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.ds.seq_list_shift.v1",
+        "prompt_template": "长度为 {n} 的顺序表在所有 {n}+1 个合法位置等概率插入一个新元素，平均需要移动多少个元素？",
+        "param_space": {
+          "n": [
+            10,
+            20,
+            50
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.ds.linked_list_two_ptr",
+    "parent_node_id": "cs408.ds.complexity_linear_list",
+    "title": "单/双链表指针操作与 408 算法大题双指针范式",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第一、二章 绪论与线性表",
+    "exam_weight": 3.5,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "cs408.ds.seq_list_shift"
+    ],
+    "tags": [
+      "408代码大题",
+      "双指针",
+      "链表操作"
+    ],
+    "key_points": [
+      "408 线性表算法大题三大范式：快慢双指针找中点/倒数第k个/判环、原地头插逆置、计数数组空间换时间",
+      "双向链表插入/删除必须遵守“先连新指针再断旧链”防止断链丢失后继",
+      "带头结点单链表可统一空表与非空首元结点操作，简化边界判断"
+    ],
+    "common_traps": [
+      "原地逆置或删除链表结点前忘记先保存 next 指针导致断链",
+      "算法设计大题用嵌套循环 O(n^2) 暴力解而丢掉最优复杂度分数"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.catalan_pop_seq",
+    "parent_node_id": "cs408.ds.stack_queue_matrix",
+    "title": "栈出栈合法序列判定与卡特兰数公式",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第三章 栈、队列和数组",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.0,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "cs408.ds.seq_list_shift"
+    ],
+    "tags": [
+      "卡特兰数",
+      "出栈序列",
+      "高频小题"
+    ],
+    "key_points": [
+      "n 个不同元素按固定次序入栈，合法出栈序列总数等于第 n 个卡特兰数 C(2n,n)/(n+1)",
+      "非法出栈序列口诀：大数先出，其后所有比它小的数必须按降序出栈",
+      "中缀转后缀时遇左括号入栈、右括号弹至左括号，同级或更低优先级运算符先弹出栈顶"
+    ],
+    "common_traps": [
+      "卡特兰数公式 C(2n,n)/(n+1) 错把分母记为 n 或 n-1",
+      "中缀转后缀遇同优先级运算符忘记按左结合原则先弹出栈顶"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "binomial(2 * n, n) / (n + 1)",
+      "latex": "C_n = \\frac{\\binom{2n}{n}}{n+1}",
+      "variables": {
+        "n": "入栈不同元素个数 (n >= 1)"
+      },
+      "boundary_conditions": [
+        "n 个元素顺序依次进栈，合法出栈序列总数"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "binomial(2 * n, n) / [MISSING]",
+        "note": "记得组合数是 C(2n, n)，但分母是 n 还是 n+1 模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "binomial(2 * n, n) / n",
+        "trap_name": "卡特兰数分母漏加 1",
+        "note": "错把卡特兰数分母 n+1 记为 n。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.ds.catalan_pop_seq.v1",
+        "prompt_template": "将 {n} 个互异元素依次入栈，计算全部可能的合法出栈序列总数。",
+        "param_space": {
+          "n": [
+            3,
+            4,
+            5
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.ds.matrix_compress_index",
+    "parent_node_id": "cs408.ds.stack_queue_matrix",
+    "title": "循环队列判满与对称/三角矩阵压缩下标映射",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第三章 栈、队列和数组",
+    "exam_weight": 2.0,
+    "difficulty_base": 4.8,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "cs408.ds.catalan_pop_seq"
+    ],
+    "tags": [
+      "矩阵压缩",
+      "循环队列",
+      "下标偏移"
+    ],
+    "key_points": [
+      "n 阶对称/下三角矩阵按行优先压缩到 0 起始一维数组：A[k][j] (k >= j) 映射到 k(k+1)/2 + j",
+      "三对角带状矩阵按行优先压缩下标公式为 2k + j（均从 0 起算）",
+      "循环队列（数组长 M）牺牲一单元法：队满 (rear+1)%M==front，长度 (rear-front+M)%M"
+    ],
+    "common_traps": [
+      "矩阵压缩求下标时错把前 k 行总元素数算成 k*(k-1)/2 而非 k*(k+1)/2",
+      "未审清矩阵与一维数组下标究竟从 0 开始还是从 1 开始"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "k * (k + 1) / 2 + j",
+      "latex": "\\text{idx}(k,j) = \\frac{k(k+1)}{2} + j\\ (k \\ge j \\ge 0)",
+      "variables": {
+        "k": "矩阵行下标 (0-indexed, k >= j)",
+        "j": "矩阵列下标 (0-indexed, j >= 0)"
+      },
+      "boundary_conditions": [
+        "矩阵与一维压缩数组均从 0 开始编号，且 k >= j"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "k * [MISSING] / 2 + j",
+        "note": "记得按等差数列累加前 k 行元素再加列号 j，但等差和分子记不清"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "k * (k - 1) / 2 + j",
+        "trap_name": "下三角行累加错用 k-1",
+        "note": "把第 0..k-1 行的元素数 1+2+...+k 误算为 1+...+(k-1) = k*(k-1)/2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.ds.matrix_compress_index.v1",
+        "prompt_template": "下三角矩阵按行优先压缩存储于 0 起始一维数组 B，矩阵行列均从 0 编号，求下三角元 A[{k}][{j}] 在 B 中的下标。",
+        "param_space": {
+          "k": [
+            2,
+            4,
+            6
+          ],
+          "j": [
+            0,
+            1,
+            2
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.ds.kmp_next_array",
+    "parent_node_id": "cs408.ds.kmp_string_matching",
+    "title": "KMP 模式匹配原理与 next 数组手工推导",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第六章 查找",
+    "exam_weight": 1.5,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.ds.linked_list_two_ptr"
+    ],
+    "tags": [
+      "KMP",
+      "模式匹配",
+      "next数组"
+    ],
+    "key_points": [
+      "KMP 核心优势：主串指针 i 绝不回溯，最坏时间复杂度 O(n + m)",
+      "408 惯例（下标从 1 起算）：next[1]=0，next[j] = 模式串前 j-1 个字符最长相等真前后缀长度 + 1",
+      "当 j=0 时主串指针 i 与模式串指针 j 同时加 1 进入下一轮比较"
+    ],
+    "common_traps": [
+      "求 next[j] 时误把当前失配字符 p[j] 自身算入前后缀匹配范围",
+      "混淆下标从 0 起算 (next[0]=-1) 与从 1 起算 (next[1]=0) 两套教材体系"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.kmp_nextval_opt",
+    "parent_node_id": "cs408.ds.kmp_string_matching",
+    "title": "KMP nextval 数组优化与比较次数模拟",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第六章 查找",
+    "exam_weight": 1.0,
+    "difficulty_base": 6.6,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.ds.kmp_next_array"
+    ],
+    "tags": [
+      "KMP",
+      "nextval",
+      "填空模拟"
+    ],
+    "key_points": [
+      "nextval 修正规则：若 p[j] == p[next[j]]，则 nextval[j] = nextval[next[j]]，否则取 next[j]",
+      "手工模拟匹配趟数时需逐一记录 i 与 j 指针移动及字符比较次数",
+      "nextval 消除了失配跳转后相同字符的必然二次失配"
+    ],
+    "common_traps": [
+      "求 nextval 时只继承了一步 next[next[j]] 而忘记沿递归路径取 nextval[next[j]]",
+      "手工数字符比较次数时漏算 j=0 回退步之后的重启对比"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.btree_leaf_empty",
+    "parent_node_id": "cs408.ds.binary_tree_traversal",
+    "title": "二叉树结点度数关系、空链域与完全二叉树性质",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第四章 树和二叉树",
+    "exam_weight": 3.0,
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.ds.matrix_compress_index"
+    ],
+    "tags": [
+      "二叉树性质",
+      "空链域",
+      "必考基础"
+    ],
+    "key_points": [
+      "任何非空二叉树叶结点数 n_0 = 度为 2 的结点数 n_2 + 1",
+      "含 n 个结点的二叉链表中必有 n + 1 个空链域（可用于存放线索）",
+      "已知 d_2 与 d_1 时总结点数 n = 2*d_2 + d_1 + 1，故空链域总数为 2*d_2 + d_1 + 2"
+    ],
+    "common_traps": [
+      "计算空链域数时直接写成总结点数 n = 2*d_2 + d_1 + 1，漏掉 +1 个空链域",
+      "完全二叉树度为 1 的结点数最多只能是 0 个或 1 个"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "2 * d_2 + d_1 + 2",
+      "latex": "E_{\\text{null}} = n + 1 = 2 d_2 + d_1 + 2",
+      "variables": {
+        "d_2": "度为 2 的结点数",
+        "d_1": "度为 1 的结点数"
+      },
+      "boundary_conditions": [
+        "非空二叉树采用二叉链表存储"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "2 * d_2 + d_1 + [MISSING]",
+        "note": "记得由度公式推总结点再算空链域，但最后的常数偏置 1 还是 2 模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "2 * d_2 + d_1 + 1",
+        "trap_name": "混淆总结点数 n 与空链域数 n+1",
+        "note": "只算出了总结点数 n = 2*d_2 + d_1 + 1，忘记二叉链表共有 n+1 个空指针。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.ds.btree_leaf_empty.v1",
+        "prompt_template": "某二叉树中度为 2 的结点有 {d_2} 个，度为 1 的结点有 {d_1} 个，采用二叉链表存储时共有多少个空指针域？",
+        "param_space": {
+          "d_2": [
+            3,
+            5,
+            8
+          ],
+          "d_1": [
+            1,
+            2,
+            4
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.ds.btree_recon_threaded",
+    "parent_node_id": "cs408.ds.binary_tree_traversal",
+    "title": "遍历序列重建二叉树与线索二叉树前驱后继",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第四章 树和二叉树",
+    "exam_weight": 3.0,
+    "difficulty_base": 6.6,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.ds.btree_leaf_empty"
+    ],
+    "tags": [
+      "遍历重建",
+      "线索二叉树",
+      "非递归栈"
+    ],
+    "key_points": [
+      "唯一重建二叉树须有中序序列配合先序、后序或层序之一；仅先序+后序无法确定单孩子左右方向",
+      "中序线索二叉树找后继：rtag==1 直接取 rchild；rtag==0 取右子树最左下结点",
+      "先序线索二叉树找前驱与后序线索找后继在无三叉链表时无法直接完成"
+    ],
+    "common_traps": [
+      "误认为给出先序和后序序列即可唯一确定二叉树形态",
+      "中序线索找前驱/后继时未区分 tag 标志位 0 和 1 的指向含义"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.k_ary_huffman_dummy",
+    "parent_node_id": "cs408.ds.tree_forest_huffman_uf",
+    "title": "k 叉正则树、哈夫曼编码 WPL 与补虚结点法则",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第四章 树和二叉树",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.ds.btree_leaf_empty"
+    ],
+    "tags": [
+      "哈夫曼树",
+      "k叉树",
+      "WPL"
+    ],
+    "key_points": [
+      "严格 k 叉树（非叶结点均有 k 个分支）含 m 个非叶结点时，总结点数 = k*m + 1，叶结点数 = (k-1)*m + 1",
+      "构造 k 叉哈夫曼树需满足 (n-1) % (k-1) == 0，不足时须先补充权值为 0 的虚叶结点",
+      "哈夫曼编码满足任意码字不是其他码字的前缀，且总带权路径长度 WPL 等于非叶结点权值之和"
+    ],
+    "common_traps": [
+      "把严格 k 叉树叶结点数 (k-1)*m + 1 错记为总结点数 k*m + 1",
+      "构造 k >= 3 叉哈夫曼树忘记先补 0 权值虚叶结点导致 WPL 非最优"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(k - 1) * m + 1",
+      "latex": "n_0 = (k-1)m + 1",
+      "variables": {
+        "k": "分支度数 (k >= 2)",
+        "m": "度为 k 的非叶结点数 (m >= 1)"
+      },
+      "boundary_conditions": [
+        "严格正则 k 叉树中只存在度为 k 与度为 0 的结点"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "([MISSING] - 1) * m + 1",
+        "note": "记得叶结点数与分支数和非叶结点数成线性关系，但括号内参数模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "k * m + 1",
+        "trap_name": "混淆总结点数 k*m+1 与叶结点数 (k-1)*m+1",
+        "note": "由总分支数 k*m 得总结点数 k*m+1，忘记减去内部结点数 m。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.ds.k_ary_huffman_dummy.v1",
+        "prompt_template": "一棵严格 {k} 叉树（每个非叶结点都有 {k} 个孩子）共有 {m} 个非叶结点，求该树的叶结点总数。",
+        "param_space": {
+          "k": [
+            3,
+            4,
+            5
+          ],
+          "m": [
+            4,
+            7,
+            10
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.ds.forest_uf_heap",
+    "parent_node_id": "cs408.ds.tree_forest_huffman_uf",
+    "title": "树/森林转二叉树、并查集与二叉堆建堆",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第四章 树和二叉树",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.8,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.ds.k_ary_huffman_dummy"
+    ],
+    "tags": [
+      "森林转换",
+      "并查集",
+      "二叉堆"
+    ],
+    "key_points": [
+      "左孩子右兄弟表示法：森林先序/中序对应二叉树先序/中序；森林叶结点数等于二叉树左指针为空的结点数",
+      "并查集按秩合并（小树并大树）保证树高 <= floor(log2 n) + 1，配合路径压缩均摊近似 O(1)",
+      "自底向上筛选建立 n 元素二叉堆严格时间复杂度为 O(n)，单次插入/删除为 O(log n)"
+    ],
+    "common_traps": [
+      "误以为森林叶结点数等于对应二叉树的叶结点数（实际应为无左孩子的结点数）",
+      "把自底向上建堆时间复杂度错记为 O(n log n)"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.graph_complete_edges",
+    "parent_node_id": "cs408.ds.graph_storage_traversal",
+    "title": "图连通性边数下限与邻接矩阵/邻接表存储",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第五章 图",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.0,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.ds.matrix_compress_index",
+      "cs408.ds.btree_leaf_empty"
+    ],
+    "tags": [
+      "图论基础",
+      "连通性",
+      "邻接矩阵"
+    ],
+    "key_points": [
+      "确保 n 个顶点的无向图在任何边分布下必定连通，最少需 (n-1)(n-2)/2 + 1 条边（n-1 阶完全图加 1 边）",
+      "无向图邻接表边表共含 2|E| 个边结点；邻接矩阵 A^k 的 (i,j) 元表示从 i 到 j 长度为 k 的路径条数",
+      "十字链表专用于有向图，邻接多重表专用于无向图方便删边与判重"
+    ],
+    "common_traps": [
+      "混淆“连通图至少需要边数 (n-1)”与“确保任何图一定连通所需最少边数 ((n-1)(n-2)/2 + 1)”",
+      "计算无向图邻接表边结点总数时漏乘 2"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(n - 1) * (n - 2) / 2 + 1",
+      "latex": "E_{\\min} = \\frac{(n-1)(n-2)}{2} + 1",
+      "variables": {
+        "n": "无向简单图顶点数 (n >= 2)"
+      },
+      "boundary_conditions": [
+        "无向简单图，确保任意构造均连通"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(n - 1) * [MISSING] / 2 + 1",
+        "note": "记得先让 n-1 个顶点构成完全图再加一条桥边，但完全图边数分子记混"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "n * (n - 1) / 2",
+        "trap_name": "误记为 n 阶完全图总边数",
+        "note": "直接写了 n 个顶点的完全图边数，忽略只需 n-1 阶完全图加 1 条边即可。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.ds.graph_complete_edges.v1",
+        "prompt_template": "要确保一个含有 {n} 个顶点的无向简单图在任意边的分布下一定是连通图，至少需要多少条边？",
+        "param_space": {
+          "n": [
+            5,
+            6,
+            8
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.ds.graph_traversal_dfs_bfs",
+    "parent_node_id": "cs408.ds.graph_storage_traversal",
+    "title": "图的 DFS/BFS Traversal、生成树与连通分量",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第五章 图",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.4,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.ds.graph_complete_edges"
+    ],
+    "tags": [
+      "DFS",
+      "BFS",
+      "算法设计"
+    ],
+    "key_points": [
+      "BFS 基于队列，求无权图单源最短路径且生成树高最小；DFS 基于递归栈用于判环与拓扑逆后序",
+      "邻接矩阵下 DFS/BFS 时间为 O(|V|^2)，邻接表下为 O(|V| + |E|)",
+      "非连通图外层必须循环扫描所有顶点，调用连通遍历的次数等于无向图连通分量数"
+    ],
+    "common_traps": [
+      "非连通图只从顶点 0 发起一次 BFS/DFS，遗漏孤立连通分量",
+      "误以为调用一次 DFS 就能判定有向图是否强连通"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.graph_mst_topo",
+    "parent_node_id": "cs408.ds.graph_mst_shortest_dag",
+    "title": "最小生成树（Prim/Kruskal）与拓扑排序/AOE 关键路径",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第五章 图",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.4,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.ds.graph_traversal_dfs_bfs",
+      "cs408.ds.forest_uf_heap"
+    ],
+    "tags": [
+      "MST",
+      "拓扑排序",
+      "关键路径"
+    ],
+    "key_points": [
+      "Prim 时间 O(|V|^2) 适稠密图，Kruskal 配并查集时间 O(|E| log |E|) 适稀疏图；边权互异时 MST 唯一",
+      "AOV 拓扑序列唯一 <=> 存在经过全部顶点的有向哈密顿路径，而非简单单链",
+      "AOE 关键路径总工期压缩必须同时缩短所有并行关键路径上的公共活动"
+    ],
+    "common_traps": [
+      "缩短 AOE 工期时只压缩了某一条关键路径上的独立活动而未兼顾并行关键路径",
+      "逆向求活动最迟开始时间 vl 时从源点而非汇点开始或写错余量公式 l-e=0"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.graph_shortest_path",
+    "parent_node_id": "cs408.ds.graph_mst_shortest_dag",
+    "title": "最短路径（Dijkstra/Floyd）算法原理与限制",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第五章 图",
+    "exam_weight": 3.0,
+    "difficulty_base": 7.6,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.ds.graph_mst_topo"
+    ],
+    "tags": [
+      "Dijkstra",
+      "Floyd",
+      "最短路径"
+    ],
+    "key_points": [
+      "Dijkstra 贪心求解非负权图单源最短路 O(|V|^2)，不得用于含负权边的图",
+      "Floyd 动态规划求解全源最短路 O(|V|^3)，支持负权边但不能存在负权回路",
+      "BFS 仅适用于无权图（或边权全相等）单源最短路"
+    ],
+    "common_traps": [
+      "在存在负权边的有向图上盲目套用 Dijkstra 导致已确定集合距离未达全局最优",
+      "手工填 Floyd 矩阵时漏改中间顶点 k 迭代次序导致递推路径不全"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.avl_min_nodes",
+    "parent_node_id": "cs408.ds.search_bst_avl_rb_btree",
+    "title": "AVL 平衡旋转、红黑树高度界与 B 树关键字上限",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第六章 查找",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.8,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.ds.btree_recon_threaded"
+    ],
+    "tags": [
+      "AVL",
+      "红黑树",
+      "B树"
+    ],
+    "key_points": [
+      "高度为 h 的满 m 阶 B 树（每结点最多 m-1 个关键字、m 个分支）最多容纳 m^h - 1 个关键字",
+      "m 阶 B 树非根内部结点最少含 ceil(m/2)-1 个关键字，最少分支 ceil(m/2)",
+      "AVL 四大旋转（LL/RR/LR/RL）与红黑树黑高性质（h <= 2 log2(n+1)）"
+    ],
+    "common_traps": [
+      "把高度 h 的 m 阶 B 树最大关键字数错写成 (m-1)^h - 1 而非等比和 m^h - 1",
+      "B 树最小关键字数混淆 ceil(m/2) 与 ceil(m/2)-1"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "m**h - 1",
+      "latex": "K_{\\max} = (m-1)(1+m+\\cdots+m^{h-1}) = m^h - 1",
+      "variables": {
+        "m": "B 树阶数 (m >= 3)",
+        "h": "B 树高度 (h >= 1)"
+      },
+      "boundary_conditions": [
+        "高度 h 计含关键字结点层数（不含外部失败叶结点）"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING]**h - 1",
+        "note": "记得等比级数求和结果呈指数减 1 形态，但底数是 m 还是 m-1 模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(m - 1)**h - 1",
+        "trap_name": "错将单结点最多关键字数 m-1 当成等比公比",
+        "note": "误以为每层按 (m-1) 倍增，漏掉每结点有 m 棵子树而非 m-1 棵。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.ds.avl_min_nodes.v1",
+        "prompt_template": "一棵高度为 {h} 的 {m} 阶 B 树（不包含外部失败叶结点层），最多可以包含多少个关键字？",
+        "param_space": {
+          "m": [
+            3,
+            4,
+            5
+          ],
+          "h": [
+            2,
+            3,
+            4
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.ds.bsearch_rb_btree_ops",
+    "parent_node_id": "cs408.ds.search_bst_avl_rb_btree",
+    "title": "折半查找判定树与 B/B+ 树分裂合并比较",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第六章 查找",
+    "exam_weight": 2.0,
+    "difficulty_base": 7.4,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.ds.avl_min_nodes"
+    ],
+    "tags": [
+      "折半查找",
+      "B+树",
+      "红黑树插入"
+    ],
+    "key_points": [
+      "折半查找判定树共有 n+1 个失败外部结点，查找失败比较次数等于其父结点所在层数",
+      "B 树插入上溢将中间第 ceil(m/2) 个关键字上移分裂；删除下溢先向相邻兄弟借再父降合并",
+      "B+ 树仅叶结点存全部关键字与记录指针并构成有序链表，适合范围与顺序扫描"
+    ],
+    "common_traps": [
+      "算折半查找失败 ASL 时错把失败叶结点自身层数当作比较次数",
+      "AVL 双旋 LR/RL 时错把孩子而非孙结点升作新子根"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.hashing_open_addr",
+    "parent_node_id": "cs408.ds.hashing_asl",
+    "title": "开放定址法散列探测链与查找失败 ASL 计算",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第六章 查找",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.8,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.ds.seq_list_shift"
+    ],
+    "tags": [
+      "散列表",
+      "线性探测",
+      "ASL计算"
+    ],
+    "key_points": [
+      "除留余数法 H(key)=key % p 选不大于表长 m 的最大质数 p；装填因子 alpha = n / m",
+      "开放定址法查找失败 ASL 分母是散列函数模数 p（非表长 m），分子计入直到遇空槽的总探测次数",
+      "开放定址法删除只能标记墓碑逻辑删除，物理置空会截断后续同义词探测链"
+    ],
+    "common_traps": [
+      "开放定址法算失败 ASL 时错把分母写成表长 m 或元素数 n",
+      "在开放定址散列表中物理清空被删槽位导致同义词无法命中"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.hashing_chaining",
+    "parent_node_id": "cs408.ds.hashing_asl",
+    "title": "拉链法散列表冲突处理与装填因子分析",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第六章 查找",
+    "exam_weight": 1.0,
+    "difficulty_base": 5.2,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.ds.hashing_open_addr"
+    ],
+    "tags": [
+      "拉链法",
+      "散列性能",
+      "ASL对比"
+    ],
+    "key_points": [
+      "拉链法无聚集现象，支持装填因子 alpha >= 1，删除操作可直接物理摘链",
+      "拉链法查找失败 ASL 仅统计与链表中实际存在的关键字的比较次数，不计空指针判空",
+      "成功与失败 ASL 均主要受装填因子 alpha 影响而与表长 m 本身关系较小"
+    ],
+    "common_traps": [
+      "算拉链法查找失败 ASL 时误将遇到空指针 NULL 也计作 1 次关键字比较",
+      "混淆开放定址法聚集现象与拉链法同义词集中分布"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.internal_sort_compare",
+    "parent_node_id": "cs408.ds.sorting_algorithms",
+    "title": "内部排序稳定性、复杂度敏感性与手动模拟",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第七章 排序",
+    "exam_weight": 3.0,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.ds.forest_uf_heap",
+      "cs408.ds.seq_list_shift"
+    ],
+    "tags": [
+      "内部排序",
+      "稳定性",
+      "快排模拟"
+    ],
+    "key_points": [
+      "不稳定排序口诀“快些选堆”（快排、希尔、简单选择、堆排），其余插冒归基均稳定",
+      "快排每趟至少固定一个枢轴最终位置，基本有序时退化 O(n^2)；堆/选择每趟固定一个最值最终位置",
+      "折半插入仅减少比较次数至 O(n log n)，元素移动仍为 O(n^2)；基数排序 O(d(n+r))"
+    ],
+    "common_traps": [
+      "误以为折半插入排序整体时间复杂度为 O(n log n)",
+      "混淆每趟结束后元素是否位于全局最终位置（直接插入与二路归并每趟不保证确定全局最终位置）"
+    ]
+  },
+  {
+    "card_id": "cs408.ds.ext_merge_io",
+    "parent_node_id": "cs408.ds.sorting_algorithms",
+    "title": "外部排序败者树、置换选择与最佳归并树 I/O 次数",
+    "subject": "cs408",
+    "sub_domain": "ds",
+    "chapter": "数据结构 第七章 排序",
+    "exam_weight": 2.0,
+    "difficulty_base": 7.0,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.ds.internal_sort_compare",
+      "cs408.ds.k_ary_huffman_dummy"
+    ],
+    "tags": [
+      "外部排序",
+      "最佳归并树",
+      "磁盘IO"
+    ],
+    "key_points": [
+      "k 路归并败者树使每选一个最小记录的内部比较次数降至 ceil(log2 k)",
+      "置换-选择排序突破内存工作区限制，平均生成 2 倍内存大小的初始归并段",
+      "最佳归并树按 k 叉哈夫曼树补 0 权虚段，每趟读入再写出，磁盘总读写 I/O 次数 = 2 * WPL"
+    ],
+    "common_traps": [
+      "算外部归并磁盘读写总次数时只算了 WPL 而忘记读+写各算一次须乘 2",
+      "构造 k 路最佳归并树时忘记先检查初始段数是否需补虚段"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "2 * w",
+      "latex": "N_{\\text{I/O}} = 2 \\cdot \\text{WPL}",
+      "variables": {
+        "w": "最佳归并树的带权路径长度 WPL（总块·层数）"
+      },
+      "boundary_conditions": [
+        "每块每层均需从磁盘读入内存并归并写回磁盘"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING] * w",
+        "note": "记得磁盘 I/O 与最佳归并树 WPL 成正比，但漏记倍数因子"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "w",
+        "trap_name": "忘记磁盘归并读入写出各计 1 次 I/O",
+        "note": "误把最佳归并树的 WPL 直接当作总读写次数，漏乘 2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.ds.ext_merge_io.v1",
+        "prompt_template": "已知外部 k 路最佳归并树的带权路径长度 WPL={w}（单位：块），计算完成全部归并过程总共需要多少次磁盘块读写 I/O？",
+        "param_space": {
+          "w": [
+            30,
+            45,
+            72
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.co.cpu_exec_time",
+    "parent_node_id": "cs408.co.perf_metrics",
+    "title": "CPU 执行时间、CPI、主频与 MIPS 性能指标",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第一章 计算机系统概述",
+    "exam_weight": 1.5,
+    "difficulty_base": 4.0,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "tags": [
+      "组成基础",
+      "性能指标",
+      "CPI"
+    ],
+    "key_points": [
+      "CPU 执行时间公式：T_CPU = 指令条数 IC * CPI * 时钟周期 = (IC * CPI) / 主频 f",
+      "MIPS = 主频(MHz) / CPI = IC / (T_CPU * 10^6)",
+      "多类指令混合执行时，综合 CPI 按各类指令执行频度占比加权求和"
+    ],
+    "common_traps": [
+      "算 CPU 执行时间时把 CPI 与主频 f 的乘除位置颠倒",
+      "混淆存储容量 2^10=1024 与通信/频率/MIPS 十进制换算 10^3, 10^6"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(c * p) / f",
+      "latex": "T_{\\text{CPU}} = \\frac{\\text{IC} \\cdot \\text{CPI}}{f}",
+      "variables": {
+        "c": "程序总指令数（百万条）",
+        "p": "平均每条指令时钟周期数 CPI",
+        "f": "CPU 主频 (MHz)"
+      },
+      "boundary_conditions": [
+        "指令数以百万条计、主频以 MHz 计，两者 10^6 约去得秒"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(c * p) / [MISSING]",
+        "note": "记得指令数乘以 CPI 为总时钟周期数，但如何转换时间单位记模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(c * f) / p",
+        "trap_name": "主频与 CPI 乘除关系颠倒",
+        "note": "错把执行时间写成指令数乘主频除以 CPI。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.co.cpu_exec_time.v1",
+        "prompt_template": "某程序共包含 {c} x 10^6 条指令，平均 CPI={p}，运行在主频为 {f} MHz 的处理器上，求 CPU 执行时间（秒）。",
+        "param_space": {
+          "c": [
+            100,
+            200
+          ],
+          "p": [
+            2,
+            3
+          ],
+          "f": [
+            500,
+            1000
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.co.system_hierarchy_compile",
+    "parent_node_id": "cs408.co.perf_metrics",
+    "title": "冯·诺依曼结构、字长区分与编译链接全过程",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第一章 计算机系统概述",
+    "exam_weight": 1.0,
+    "difficulty_base": 4.2,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "cs408.co.cpu_exec_time"
+    ],
+    "tags": [
+      "冯诺依曼",
+      "字长概念",
+      "编译链接"
+    ],
+    "key_points": [
+      "冯·诺依曼结构核心：存储程序、二进制统一表示指令与数据并同存主存",
+      "严格区分机器字长（ALU/通用寄存器宽）、指令字长与存储字长，三者无须相等",
+      "高级语言生成可执行文件四阶段：预处理 -> 编译（汇编语言）-> 汇编（目标文件）-> 链接（重定位）"
+    ],
+    "common_traps": [
+      "混淆机器字长、指令字长与存储字长，误以为必须完全一致",
+      "记混汇编阶段与链接阶段各自的输入输出文件格式与作用"
+    ]
+  },
+  {
+    "card_id": "cs408.co.alu_twos_range",
+    "parent_node_id": "cs408.co.fixed_point_alu",
+    "title": "定点数补码/移码表示范围与最小负数特性",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第二章 数据的表示和运算",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "cs408.co.cpu_exec_time"
+    ],
+    "tags": [
+      "补码表示",
+      "移码",
+      "数据表示"
+    ],
+    "key_points": [
+      "n 位定点补码整数表示范围为 [-2^{n-1}, 2^{n-1}-1]，其中最小负数 -2^{n-1} 绝对值为 2^{n-1}",
+      "移码 = 补码符号位取反，便于直接按无符号整数比较浮点数阶码大小",
+      "补码零表示唯一，对最小负数 -2^{n-1} 取相反数会触发有符号溢出"
+    ],
+    "common_traps": [
+      "把 n 位补码最小负数绝对值误记为原/反码下限 2^{n-1}-1",
+      "对最小负数执行取负或求绝对值时忽略其必然溢出"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "2**(n - 1)",
+      "latex": "|x_{\\min}| = 2^{n-1}",
+      "variables": {
+        "n": "定点补码整数总位数（含 1 位符号位，n >= 2）"
+      },
+      "boundary_conditions": [
+        "n 位带符号补码整数"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "2**[MISSING]",
+        "note": "记得最小负数绝对值是 2 的幂次，但指数是 n 还是 n-1 模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "2**(n - 1) - 1",
+        "trap_name": "混淆补码下界与原码/反码对称下界",
+        "note": "误以为补码与原码范围对称，多减了 1 错写成 2^{n-1}-1。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.co.alu_twos_range.v1",
+        "prompt_template": "求 {n} 位带符号定点补码整数所能表示的最小负数的绝对值。",
+        "param_space": {
+          "n": [
+            8,
+            16,
+            32
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.co.alu_adder_flags",
+    "parent_node_id": "cs408.co.fixed_point_alu",
+    "title": "补码加减器实现、ALU 标志位与 C 类型转换",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第二章 数据的表示和运算",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "cs408.co.alu_twos_range"
+    ],
+    "tags": [
+      "ALU标志位",
+      "OF/CF",
+      "C语言转换"
+    ],
+    "key_points": [
+      "补码加减器统一运算：A - B = A + (~B) + 1（Sub=1 时 B 按位取反、Cin=1）",
+      "ALU 四大标志位：ZF(全0)、SF(符号)、OF = C_n xor C_{n-1}(有符号溢出)、CF = C_out xor Sub(无符号进/借位)",
+      "C 语言 int 与 unsigned 混算向 unsigned 隐式提升；短转长按源类型做符号或零扩展"
+    ],
+    "common_traps": [
+      "混淆有符号溢出标志 OF 与无符号进位/借位标志 CF 的判定公式",
+      "减法运算时忘记将最高位进位 C_out 与 Sub=1 异或求借位标志 CF"
+    ]
+  },
+  {
+    "card_id": "cs408.co.ieee754_value",
+    "parent_node_id": "cs408.co.ieee754_float",
+    "title": "IEEE 754 单精度浮点数格式与真值还原",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第二章 数据的表示和运算",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.4,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.co.alu_twos_range"
+    ],
+    "tags": [
+      "IEEE754",
+      "浮点数",
+      "偏置127"
+    ],
+    "key_points": [
+      "IEEE 754 单精度 32 位划分：1 位符号 S + 8 位阶码 E（偏置 127）+ 23 位尾数 M",
+      "当 1 <= E <= 254 时为规格化数，真值 = (-1)^S * (1 + M) * 2^{E - 127}",
+      "E=0,M=0 为 ±0；E=0,M!=0 为非规格化数（指数固定 -126）；E=255 为 ±∞ 或 NaN"
+    ],
+    "common_traps": [
+      "把 IEEE 754 单精度偏置常数 127 错记成 128（或非规格化指数错记为 -127）",
+      "还原真值时忘记规格化尾数隐含前导 1"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(1 + m) * 2**(e - 127)",
+      "latex": "V = (1 + m) \\cdot 2^{e - 127}",
+      "variables": {
+        "e": "8 位无符号阶码值 (1 <= e <= 254)",
+        "m": "23 位尾数对应纯小数真值 (0 <= m < 1)"
+      },
+      "boundary_conditions": [
+        "符号位 S=0，且处于规格化阶码范围 1 <= e <= 254"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(1 + m) * 2**(e - [MISSING])",
+        "note": "记得单精度浮点数真值含隐含前导 1，但阶码偏置常数 127 记模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(1 + m) * 2**(e - 128)",
+        "trap_name": "IEEE 754 单精度偏置 127 误记为 128",
+        "note": "错把 8 位移码偏置 2^{7}-1=127 记成 128。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.co.ieee754_value.v1",
+        "prompt_template": "某 IEEE 754 单精度正规格化浮点数（符号位 S=0）的阶码无符号值为 e={e}，尾数小数真值为 m={m}，求该浮点数的真值。",
+        "param_space": {
+          "e": [
+            127,
+            129,
+            131
+          ],
+          "m": [
+            0.25,
+            0.5
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.co.float_ops_rounding",
+    "parent_node_id": "cs408.co.ieee754_float",
+    "title": "浮点加减运算五步、舍入精度与 C 类型精度丢失",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第二章 数据的表示和运算",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.6,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.co.ieee754_value"
+    ],
+    "tags": [
+      "浮点加减",
+      "对阶规格化",
+      "精度损失"
+    ],
+    "key_points": [
+      "浮点加减五步：对阶（小阶向大阶看齐，尾数右移）-> 尾数加减 -> 规格化（左/右规）-> 舍入 -> 溢出判断",
+      "右规只可能发生 1 次且可引起溢出判断；左规可多次直到最高数值位为 1",
+      "32 位 int 转 float（24 位有效尾数）可能精度舍入但绝不溢出；转 double（53 位尾数）精确无损"
+    ],
+    "common_traps": [
+      "浮点对阶时错把大阶向小阶对齐导致尾数左移丢失高位有效位",
+      "误以为 32 位 int 转 float 会发生范围溢出"
+    ]
+  },
+  {
+    "card_id": "cs408.co.dram_interleave_time",
+    "parent_node_id": "cs408.co.main_memory_dram",
+    "title": "低位交叉多体并行存储器流水访问耗时",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第三章 存储器层次结构",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.8,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.co.cpu_exec_time"
+    ],
+    "tags": [
+      "交叉编址",
+      "主存带宽",
+      "高频计算"
+    ],
+    "key_points": [
+      "低位交叉多体并行存储器用低位地址选体号，相邻连续字分布于不同存储体支持流水线启动",
+      "当体数 m >= t / r 时，连续读取 n 个字耗时 T = t + (n - 1) * r",
+      "高位交叉仅实现顺序容量扩展，无法并行提升连续访问带宽"
+    ],
+    "common_traps": [
+      "算低位交叉读取 n 个连续字耗时直接写成 n*r，漏掉首字完整主存周期 t",
+      "混淆高位交叉与低位交叉的体号地址位划分位置"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "t + (n - 1) * r",
+      "latex": "T = t + (n - 1) r",
+      "variables": {
+        "t": "单个存储体主存存取周期 (ns)",
+        "r": "总线传送周期 (ns)",
+        "n": "连续读取字数 (n >= 1)"
+      },
+      "boundary_conditions": [
+        "低位交叉体数 m >= t / r"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "t + [MISSING] * r",
+        "note": "记得首字需完整周期 t，后续字按流水节奏输出，但后续字个数模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "n * r",
+        "trap_name": "漏算首字完整存取周期 t",
+        "note": "直接按每字 r ns 乘以 n 计算，忽略首个字等待完整主存周期 t。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.co.dram_interleave_time.v1",
+        "prompt_template": "四体低位交叉并行主存（满足体数 >= t/r），主存存取周期 t={t}ns，总线传送周期 r={r}ns，连续读取 {n} 个字共耗时多少 ns？",
+        "param_space": {
+          "t": [
+            40,
+            60
+          ],
+          "r": [
+            10,
+            15
+          ],
+          "n": [
+            4,
+            8
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.co.dram_refresh_expand",
+    "parent_node_id": "cs408.co.main_memory_dram",
+    "title": "SRAM/DRAM 特性、行刷新机制与主存字位扩展",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第三章 存储器层次结构",
+    "exam_weight": 1.5,
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.co.dram_interleave_time"
+    ],
+    "tags": [
+      "DRAM刷新",
+      "字位扩展",
+      "引脚复用"
+    ],
+    "key_points": [
+      "DRAM 用电容存信息需定期按行刷新且采用地址线行/列分时复用，引脚数按 max(行位, 列位) 计",
+      "异步刷新把各行分散在 2ms 内，单次刷新耗时 1 个存取周期且总死时间最小",
+      "主存容量扩展总芯片数 = (目标容量 * 目标字长) / (单片容量 * 单片位宽)"
+    ],
+    "common_traps": [
+      "算 DRAM 地址引脚数时忘记行/列地址分时复用减半",
+      "算异步刷新间隔时忘记用总保持时间 2ms 除以行数而非总存储单元数"
+    ]
+  },
+  {
+    "card_id": "cs408.co.cache_sram_bits",
+    "parent_node_id": "cs408.co.cache_mapping",
+    "title": "Cache 地址映射划分与总 SRAM 容量计算",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第三章 存储器层次结构",
+    "exam_weight": 3.0,
+    "difficulty_base": 7.8,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.co.dram_refresh_expand"
+    ],
+    "tags": [
+      "Cache容量",
+      "Tag位数",
+      "408大题"
+    ],
+    "key_points": [
+      "物理地址三段：Tag（标记） + Index（组号/行号） + Offset（块内字节偏移）",
+      "k 路组相联组数 = 总行数 / k，Index 位数 = log2(组数)",
+      "写回法 Cache 总容量（bit）= 行数 * (1 有效位 + 1 脏位 + Tag 位数 + 8 * 块字节数)"
+    ],
+    "common_traps": [
+      "计算 Cache 总比特容量时只算了数据区而漏加每行的 Tag 位、有效位与写回脏位",
+      "组相联 Index 位数错按总行数而非组数 (行数/k) 取对数"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "c * (2 + t + 8 * b)",
+      "latex": "C_{\\text{SRAM}} = c \\cdot (2 + t + 8b)\\ \\text{bits}",
+      "variables": {
+        "c": "Cache 总行数",
+        "t": "每行 Tag 标记位数",
+        "b": "每主存块字节数 (bytes)"
+      },
+      "boundary_conditions": [
+        "采用写回法（每行含 1 位有效位与 1 位脏位），不计额外替换算法控制位"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "c * ([MISSING] + t + 8 * b)",
+        "note": "记得每行除数据区 8*b 与 Tag 外还有控制标志位，但写回法控制位数记不清"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "c * (t + 8 * b)",
+        "trap_name": "Cache 总容量漏算有效位与脏位",
+        "note": "只统计了 Tag 与数据区容量，漏掉写回法每行必需的 1 位有效位和 1 位脏位。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.co.cache_sram_bits.v1",
+        "prompt_template": "某写回法组相联 Cache 共 {c} 行，每行 Tag 占 {t} 位，数据块大小 {b} 字节（含 1 位有效位和 1 位脏位，不计替换控制位），求 Cache 总 SRAM 容量（bit）。",
+        "param_space": {
+          "c": [
+            64,
+            128
+          ],
+          "t": [
+            16,
+            18
+          ],
+          "b": [
+            32,
+            64
+          ]
+        },
+        "score_points": 3.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.co.cache_spatial_locality",
+    "parent_node_id": "cs408.co.cache_mapping",
+    "title": "数组行/列优先遍历局部性与 Cache 替换/写策略",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第三章 存储器层次结构",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.6,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.co.cache_sram_bits",
+      "cs408.ds.matrix_compress_index"
+    ],
+    "tags": [
+      "空间局部性",
+      "写策略",
+      "LRU替换"
+    ],
+    "key_points": [
+      "写策略黄金搭配：写回法（配脏位，减少主存写次数）搭写分配；全写法（配写缓冲）搭非写分配",
+      "C 语言二维数组按行优先存储，按行遍历充分利用单个 Cache 块内的空间局部性降低缺失率",
+      "LRU 替换在组相联局部顺序访问下表现优于 FIFO，直接映射无须替换控制位"
+    ],
+    "common_traps": [
+      "统计数组遍历 Cache 缺失次数时忘记先算一个主存块能装下多少个数组元素",
+      "混淆写命中策略（写回/全写）与写不命中策略（写分配/非写分配）"
+    ]
+  },
+  {
+    "card_id": "cs408.co.cache_eat_seq",
+    "parent_node_id": "cs408.co.cache_eat",
+    "title": "Cache 命中率与顺序访问有效访存时间（EAT）",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第三章 存储器层次结构",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.4,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.co.cache_spatial_locality"
+    ],
+    "tags": [
+      "EAT计算",
+      "顺序访问",
+      "核心公式"
+    ],
+    "key_points": [
+      "顺序访问模式（先查 Cache，未命中再访主存）：EAT = h*t_c + (1-h)*(t_c + t_m) = t_c + (1-h)*t_m",
+      "同时访问模式（并发发起 Cache 与主存访问）：EAT = h*t_c + (1-h)*t_m",
+      "计算指令与数据分离 Cache 的总体访存时，每条指令均须先计取指访存再计操作数访存"
+    ],
+    "common_traps": [
+      "顺序访问模式下计算 EAT 漏加未命中时先查 Cache 消耗的时间 t_c",
+      "统计综合访存时间时漏算取指令本身导致的 Cache 访问次数"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "h * t_c + (1 - h) * (t_c + t_m)",
+      "latex": "\\text{EAT} = h \\cdot t_c + (1 - h)(t_c + t_m)",
+      "variables": {
+        "h": "Cache 命中率 (0 <= h <= 1)",
+        "t_c": "访问 Cache 时间 (ns)",
+        "t_m": "访问主存时间 (ns)"
+      },
+      "boundary_conditions": [
+        "顺序访问模式：先查 Cache，未命中再访问主存"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "h * t_c + (1 - h) * ([MISSING] + t_m)",
+        "note": "模糊记得顺序访问未命中时好像要加额外开销，但不确定是否包含 t_c"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "h * t_c + (1 - h) * t_m",
+        "trap_name": "混淆顺序访问与同时访问公式",
+        "note": "直接套用了同时访问公式，未命中时漏加先查 Cache 的时间 t_c。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.co.cache_eat_seq.v1",
+        "prompt_template": "某机采用顺序访问方式访问 Cache 与主存，Cache 命中率 h={h}，Cache 存取周期 t_c={t_c}ns，主存存取周期 t_m={t_m}ns，求平均访存时间（ns）。",
+        "param_space": {
+          "h": [
+            0.9,
+            0.92,
+            0.95
+          ],
+          "t_c": [
+            2,
+            5,
+            10
+          ],
+          "t_m": [
+            40,
+            50,
+            80
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.co.cache_tlb_vipt",
+    "parent_node_id": "cs408.co.cache_eat",
+    "title": "Cache 与 TLB/虚拟存储协同访存及 VIPT 并发",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第三章 存储器层次结构",
+    "exam_weight": 2.0,
+    "difficulty_base": 7.6,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.co.cache_eat_seq"
+    ],
+    "tags": [
+      "TLB协同",
+      "VIPT",
+      "访存路径"
+    ],
+    "key_points": [
+      "完整虚拟访存顺序：查 TLB -> 缺失查页表（可能触发缺页）-> 得物理地址查 Cache -> 缺失访主存",
+      "TLB 命中必说明页表命中（页面在主存），但仍需继续查 Cache；缺页时 TLB 与 Cache 必均未命中",
+      "VIPT（虚索引实标记）允许并发查 TLB 与 Cache 的条件：Index 位数 + Offset 位数 <= 页内偏移位数"
+    ],
+    "common_traps": [
+      "误以为 TLB 命中即意味着数据已在 Cache 中命中",
+      "混淆虚地址位数与实地址位数对 Tag 和 Index 划分的约束"
+    ]
+  },
+  {
+    "card_id": "cs408.co.isa_addressing_modes",
+    "parent_node_id": "cs408.co.isa_addressing_asm",
+    "title": "扩展操作码编码与典型寻址方式有效地址",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第四章 指令系统",
+    "exam_weight": 3.0,
+    "difficulty_base": 7.2,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.co.alu_adder_flags"
+    ],
+    "tags": [
+      "指令格式",
+      "寻址方式",
+      "扩展操作码"
+    ],
+    "key_points": [
+      "扩展操作码必须遵循前缀编码原则，每级至少预留一个扩展码供给下级长操作码",
+      "相对寻址 EA = (PC) + A，此时 PC 已自增指向下一条指令地址而非当前指令首址",
+      "基址寻址（面向 OS 程序重定位，基址寄存器对用户不可改）vs 变址寻址（面向数组循环）"
+    ],
+    "common_traps": [
+      "相对寻址算转移目标地址时忘记先把 PC 加上当前指令字长",
+      "按字编址与按字节编址混淆，未判断偏移量 A 是否需乘字长"
+    ]
+  },
+  {
+    "card_id": "cs408.co.isa_stack_frame",
+    "parent_node_id": "cs408.co.isa_addressing_asm",
+    "title": "大小端对齐、C/汇编机器级表示与过程调用栈帧",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第四章 指令系统",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.6,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.co.isa_addressing_modes",
+      "cs408.ds.catalan_pop_seq"
+    ],
+    "tags": [
+      "大小端",
+      "过程栈帧",
+      "C与汇编"
+    ],
+    "key_points": [
+      "小端存储（低有效字节存低地址，x86 常用）vs 大端存储（高字节存低地址，网络序）",
+      "结构体成员按各自对齐模数偏移对齐，总大小为最大成员对齐模数的整数倍",
+      "过程调用帧栈包含实参、返回地址、旧帧指针 EBP/FP 与局部变量，条件跳转由标志位驱动"
+    ],
+    "common_traps": [
+      "混淆 AT&T 汇编（源在左、目的在右）与 Intel 汇编（目的在左、源在右）操作数方向",
+      "计算结构体总字节数时漏补末尾填充字节使总长满足最大对齐模数整除"
+    ]
+  },
+  {
+    "card_id": "cs408.co.cpu_datapath_bus",
+    "parent_node_id": "cs408.co.cpu_datapath_cu",
+    "title": "CPU 可见寄存器划分与单总线数据通路时钟节拍",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第五章 中央处理器（CPU）",
+    "exam_weight": 2.0,
+    "difficulty_base": 7.2,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.co.isa_stack_frame"
+    ],
+    "tags": [
+      "数据通路",
+      "单总线节拍",
+      "寄存器可见性"
+    ],
+    "key_points": [
+      "PC、通用寄存器、PSW 对汇编程序员可见；MAR、MDR、IR、暂存器 Y/Z 对程序员透明",
+      "单总线内部数据通路每个时钟周期只能有一个部件向总线输出，双操作数送 ALU 须经 Y/Z 缓冲",
+      "一条指令周期包含取指、间址（若有）、执行、中断（若有）四个子周期"
+    ],
+    "common_traps": [
+      "写单总线节拍控制信号时在同一时钟周期让两个寄存器同时向内部总线输出引发冲突",
+      "误以为 MAR、MDR、IR 可由汇编指令直接读写"
+    ]
+  },
+  {
+    "card_id": "cs408.co.cpu_cu_microprog",
+    "parent_node_id": "cs408.co.cpu_datapath_cu",
+    "title": "硬布线控制器与微程序控制器字段编码",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第五章 中央处理器（CPU）",
+    "exam_weight": 2.0,
+    "difficulty_base": 7.0,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.co.cpu_datapath_bus"
+    ],
+    "tags": [
+      "微程序",
+      "硬布线",
+      "字段编码"
+    ],
+    "key_points": [
+      "硬布线（组合逻辑快、难扩展、适 RISC）vs 微程序（控存 CM 存微程序、易改、适 CISC）",
+      "一条机器指令通常对应控存中的一段微程序（包含若干条微指令）",
+      "字段直接编码法把互斥微命令分入同组，每组占 ceil(log2(k + 1)) 位（留 1 个全 0 不操作状态）"
+    ],
+    "common_traps": [
+      "计算字段直接编码位数时忘记每组必须预留 1 个“不发微命令”编码状态",
+      "把“一条微指令”错当成“一条机器指令”的同义概念"
+    ]
+  },
+  {
+    "card_id": "cs408.co.pipeline_throughput",
+    "parent_node_id": "cs408.co.pipeline_hazards",
+    "title": "指令流水线时空图、理想执行周期与加速比",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第五章 中央处理器（CPU）",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.8,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.co.cpu_cu_microprog"
+    ],
+    "tags": [
+      "流水线",
+      "加速比",
+      "时空图"
+    ],
+    "key_points": [
+      "k 段等长指令流水线（每段耗时 d）理想执行完 n 条指令总耗时 = (k + n - 1) * d",
+      "吞吐率 TP = n / T_k，加速比 S = T_0 / T_k，理想极限加速比随 n->∞ 趋近段数 k",
+      "流水线时钟周期由最慢流水段耗时加上流水段锁存器延迟决定，而非各段平均值"
+    ],
+    "common_traps": [
+      "把流水线总执行时间错写成非流水串行时间 k*n*d",
+      "按各阶段平均耗时而非最慢阶段最大值设定流水线时钟周期"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(k + n - 1) * d",
+      "latex": "T_k = (k + n - 1)\\Delta t",
+      "variables": {
+        "k": "流水线分段数 (k >= 2)",
+        "n": "指令条数 (n >= 1)",
+        "d": "流水段时钟周期 (ns)"
+      },
+      "boundary_conditions": [
+        "理想无冒险、各流水段耗时相等的 k 段流水线"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(k + n - [MISSING]) * d",
+        "note": "记得装满流水线后每拍出一条指令，但首条装填扣减常数模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "k * n * d",
+        "trap_name": "混淆流水线耗时与串行非流水耗时",
+        "note": "直接按每条指令独占 k 拍串联执行计算总耗时 k*n*d。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.co.pipeline_throughput.v1",
+        "prompt_template": "某 {k} 段等长流水线无任何冒险与停顿，每个时钟周期为 {d}ns，连续执行 {n} 条指令共需多少 ns？",
+        "param_space": {
+          "k": [
+            4,
+            5
+          ],
+          "n": [
+            10,
+            20
+          ],
+          "d": [
+            2,
+            5
+          ]
+        },
+        "score_points": 3.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.co.pipeline_hazards_ctrl",
+    "parent_node_id": "cs408.co.pipeline_hazards",
+    "title": "流水线三大冒险（结构/数据/控制）与超标量多核",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第五章 中央处理器（CPU）",
+    "exam_weight": 3.0,
+    "difficulty_base": 8.4,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.co.pipeline_throughput"
+    ],
+    "tags": [
+      "流水线冒险",
+      "旁路转发",
+      "超标量"
+    ],
+    "key_points": [
+      "结构冒险用哈佛分离 I-Cache/D-Cache 与寄存器堆前半写后半读化解",
+      "RAW 数据冒险可用转发/旁路消除多数停顿，但 Load-Use 冒险在 MEM 末才出数仍需插 1 拍气泡",
+      "控制冒险用动态分支预测/延迟槽缓解，预测失败需冲刷已取入流水线的错误指令"
+    ],
+    "common_traps": [
+      "误以为引入转发旁路机制后可消除全部数据冒险，忽略 Load-Use 的 1 拍停顿",
+      "画流水线时空图时漏算分支跳转指令判断出结果前的控制冒险冲刷惩罚"
+    ]
+  },
+  {
+    "card_id": "cs408.co.bus_bandwidth",
+    "parent_node_id": "cs408.co.bus_interrupt_dma",
+    "title": "系统总线工作频率、宽度与最大带宽计算",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第六章 总线和输入输出系统",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.8,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.co.cpu_datapath_bus"
+    ],
+    "tags": [
+      "总线带宽",
+      "同步定时",
+      "基础计算"
+    ],
+    "key_points": [
+      "总线带宽 = 总线数据宽度(B) * 总线工作频率(Hz) / 每总线传输事务所需时钟周期数",
+      "同步总线靠统一时钟定界；异步总线采用请求-应答握手（全互锁最可靠）",
+      "I/O 端口统一编址直接用访存指令访问，独立编址须使用专用 IN/OUT 指令"
+    ],
+    "common_traps": [
+      "把已知字节宽度 w 误当成比特宽度而错误除以 8",
+      "忘记除以每总线事务消耗的多个时钟周期数 c"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(w * f) / c",
+      "latex": "BW = \\frac{w \\cdot f}{c}\\ \\text{MB/s}",
+      "variables": {
+        "w": "总线数据线宽度（字节 Byte）",
+        "f": "总线工作频率 (MHz)",
+        "c": "每次传送占用时钟周期数"
+      },
+      "boundary_conditions": [
+        "宽度按字节计、频率按 MHz 计，直接产出 MB/s"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(w * f) / [MISSING]",
+        "note": "记得带宽等于宽度乘频率再除以每事务拍数，但分母项记混"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(w * f) / (8 * c)",
+        "trap_name": "字节宽度误再除以 8",
+        "note": "错把以字节为单位的总线宽度 w 当作比特宽度多除了 8。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.co.bus_bandwidth.v1",
+        "prompt_template": "某同步系统总线数据线宽 {w} 字节，工作频率 {f} MHz，每个总线事务传输占用 {c} 个时钟周期，求最大数据传输率（MB/s）。",
+        "param_space": {
+          "w": [
+            4,
+            8
+          ],
+          "f": [
+            100,
+            200
+          ],
+          "c": [
+            1,
+            2
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.co.bus_dma_transfer",
+    "parent_node_id": "cs408.co.bus_interrupt_dma",
+    "title": "程序中断响应过程、屏蔽字与 DMA 周期挪用",
+    "subject": "cs408",
+    "sub_domain": "co",
+    "chapter": "计算机组成原理 第六章 总线和输入输出系统",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.4,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.co.bus_bandwidth"
+    ],
+    "tags": [
+      "中断隐指令",
+      "中断屏蔽",
+      "DMA传送"
+    ],
+    "key_points": [
+      "中断隐指令（硬件）：关中断 -> 保存断点 PC -> 引出服务程序入口；保护现场/开中断（软件）",
+      "硬件排队决定“响应优先级”，中断屏蔽字动态改变“实际处理优先级”（开中断实现嵌套）",
+      "DMA 仅块头初始化与块尾发中断占 CPU，成批数据经周期挪用直传，响应时机在存取周期结束"
+    ],
+    "common_traps": [
+      "混淆中断隐指令（硬件存断点 PC）与中断服务程序（软件保存通用寄存器现场）职责",
+      "把 DMA 响应时机错记成指令执行完毕（实际在主存存取周期末且优先级高于普通中断）"
+    ]
+  },
+  {
+    "card_id": "cs408.os.kernel_trap_modes",
+    "parent_node_id": "cs408.os.kernel_syscall_trap",
+    "title": "内核态/用户态切换、中断异常分类与特权指令",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第一章 操作系统基础",
+    "exam_weight": 1.5,
+    "difficulty_base": 5.0,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.co.bus_dma_transfer"
+    ],
+    "tags": [
+      "内核态",
+      "内中断",
+      "系统调用"
+    ],
+    "key_points": [
+      "异常（内中断）：故障（如缺页，处理后返回原指令重执）、陷阱（系统调用，返回下条指令）、终止",
+      "用户态切内核态唯一途径是中断/异常/访管指令 trap（硬件自动切特权级）；内核切用户靠改 PSW",
+      "关中断、置时钟、清内存、修改页表基址寄存器均为特权指令，只允许在内核态运行"
+    ],
+    "common_traps": [
+      "混淆缺页故障（返回重执当前指令）与系统调用陷阱（返回下一条指令）的断点",
+      "误以为用户程序可以直接用普通指令改写 PSW 切换到内核态"
+    ]
+  },
+  {
+    "card_id": "cs408.os.kernel_arch_syscall",
+    "parent_node_id": "cs408.os.kernel_syscall_trap",
+    "title": "宏内核 vs 微内核与系统调用库函数执行流",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第一章 操作系统基础",
+    "exam_weight": 1.5,
+    "difficulty_base": 4.8,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.os.kernel_trap_modes"
+    ],
+    "tags": [
+      "系统结构",
+      "微内核",
+      "库函数"
+    ],
+    "key_points": [
+      "宏内核集成度高、性能佳但模块耦合重；微内核可靠性高、易扩展但频繁消息传递切换开销大",
+      "并发（微观交替、宏观同时）区分于并行（多核物理同时执行）",
+      "C 标准库封装函数（如 read/fork）在用户态准备参数后执行 trap 陷入内核执行真正服务例程"
+    ],
+    "common_traps": [
+      "把纯用户态库函数（如 strlen/数学算术）误当成会触发内核态切换的系统调用",
+      "误认为微内核由于核心代码少所以系统调用性能一定高于宏内核"
+    ]
+  },
+  {
+    "card_id": "cs408.os.process_thread_model",
+    "parent_node_id": "cs408.os.process_thread_ipc",
+    "title": "进程五态转换约束与用户级/内核级线程模型",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第二章 进程管理",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.2,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.os.kernel_trap_modes",
+      "cs408.co.isa_addressing_modes"
+    ],
+    "tags": [
+      "进程状态",
+      "线程模型",
+      "资源共享"
+    ],
+    "key_points": [
+      "五态转换禁区：阻塞态不能直接转运行态（必须先入就绪队列），就绪态不能直接转阻塞态",
+      "进程是资源分配基本单位，线程是调度基本单位；同进程线程共享地址空间/文件，独享栈/寄存器/PC",
+      "用户级线程（内核无感、一阻全阻、无法多核并行）vs 内核级线程（内核调度、真多核并行）"
+    ],
+    "common_traps": [
+      "状态转换题误选“就绪态因等待 I/O 转为阻塞态”或“阻塞态直接恢复运行”",
+      "混淆同进程内线程共享资源与私有资源（线程栈和局部变量私有，堆和全局变量共享）"
+    ]
+  },
+  {
+    "card_id": "cs408.os.ipc_mechanisms",
+    "parent_node_id": "cs408.os.process_thread_ipc",
+    "title": "进程间通信（IPC）：共享内存、管道与消息传递",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第二章 进程管理",
+    "exam_weight": 1.5,
+    "difficulty_base": 5.0,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.os.process_thread_model"
+    ],
+    "tags": [
+      "IPC通信",
+      "共享内存",
+      "管道"
+    ],
+    "key_points": [
+      "共享内存速度最快（映射同一物理页框后无需反复内核拷贝），但须进程自加同步互斥机制",
+      "匿名管道半双工基于内核循环缓冲区，读空阻塞写满阻塞；命名管道 FIFO 支持无亲缘进程",
+      "消息传递通过 send/receive 系统调用完成内核缓冲区数据拷贝，分直接通信与信箱间接通信"
+    ],
+    "common_traps": [
+      "误以为匿名管道是全双工且数据写完后不会因缓冲区满而阻塞",
+      "忽略共享内存虽然通信快但 OS 不自动保障并发读写互斥安全"
+    ]
+  },
+  {
+    "card_id": "cs408.os.turnaround_time",
+    "parent_node_id": "cs408.os.cpu_scheduling",
+    "title": "周转时间、带权周转时间与等待时间口径",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第二章 进程管理",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.2,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.os.process_thread_model"
+    ],
+    "tags": [
+      "CPU调度",
+      "周转时间",
+      "带权周转"
+    ],
+    "key_points": [
+      "周转时间 = 完成时刻 t_c - 到达时刻 t_a；等待时间 = 周转时间 - 服务时间 t_s",
+      "带权周转时间 = 周转时间 / 服务时间 = (t_c - t_a) / t_s（恒 >= 1）",
+      "禁止进程调度时机：处理中断过程、内核临界区内、原子屏蔽中断期间"
+    ],
+    "common_traps": [
+      "算周转时间忘记减去作业到达时刻 t_a，直接把完成时刻 t_c 当周转时间",
+      "算带权周转时间时分母错用到达时刻或总等待时间"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(t_c - t_a) / t_s",
+      "latex": "W = \\frac{t_c - t_a}{t_s}",
+      "variables": {
+        "t_c": "作业完成时刻",
+        "t_a": "作业到达时刻 (t_c >= t_a + t_s)",
+        "t_s": "CPU 服务时长 (t_s > 0)"
+      },
+      "boundary_conditions": [
+        "t_s > 0 且 t_c > t_a"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING] / t_s",
+        "note": "记得带权周转是周转时间除以服务时间，但周转时间分子是否减去到达时刻模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "t_c / t_s",
+        "trap_name": "周转时间漏减到达时刻 t_a",
+        "note": "直接用完成时刻 t_c 当作周转时间除以服务时间 t_s。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.os.turnaround_time.v1",
+        "prompt_template": "某作业在 t={t_a} 时刻到达系统，要求 CPU 服务时长 {t_s}，最终在 t={t_c} 时刻完成，求该作业的带权周转时间。",
+        "param_space": {
+          "t_a": [
+            2,
+            4
+          ],
+          "t_s": [
+            4,
+            5
+          ],
+          "t_c": [
+            12,
+            16
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.os.cpu_sched_algos",
+    "parent_node_id": "cs408.os.cpu_scheduling",
+    "title": "经典调度算法对比（FCFS/SJF/HRRN/RR/多级反馈）",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第二章 进程管理",
+    "exam_weight": 1.5,
+    "difficulty_base": 5.8,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.os.turnaround_time",
+      "cs408.ds.matrix_compress_index"
+    ],
+    "tags": [
+      "调度算法",
+      "抢占式",
+      "响应比"
+    ],
+    "key_points": [
+      "FCFS 无饥饿但护航效应对短作业不利；SJF/SRTF 平均等待与周转理论最优但长作业可能饥饿",
+      "HRRN 响应比 = (等待时间 + 服务时间)/服务时间，兼顾短作业与长作业防饥饿",
+      "时间片轮转 RR 与多级反馈队列 MLFQ 实现分时交互响应；不同进程切换须切页表基址并冲刷 TLB"
+    ],
+    "common_traps": [
+      "RR 模拟中新到达进程与时间片耗尽进程同时入队时未审清题干先后约定",
+      "忽略非抢占式 SJF 在已运行长作业中途新来短作业时不会立刻打断"
+    ]
+  },
+  {
+    "card_id": "cs408.os.sync_mutex_critical",
+    "parent_node_id": "cs408.os.sync_pv_semaphores",
+    "title": "临界区互斥四准则、硬件自旋锁与信号量语义",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第二章 进程管理",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.os.process_thread_model",
+      "cs408.co.pipeline_hazards_ctrl"
+    ],
+    "tags": [
+      "互斥同步",
+      "让权等待",
+      "信号量"
+    ],
+    "key_points": [
+      "临界区互斥四准则：空闲让进、忙则等待、有限等待、让权等待",
+      "硬件 TestAndSet/Swap 指令及单标志软件法因循环检测不满足“让权等待”",
+      "记录型信号量 S<0 时 |S| 表示等待队列阻塞进程数；P 先减 1 再判阻塞，V 先加 1 再判唤醒"
+    ],
+    "common_traps": [
+      "错把忙等自旋锁（TSL/Peterson）判为满足“让权等待”",
+      "混淆阻塞态进程出让 CPU 进入等待队列与自旋忙等消耗时间片"
+    ]
+  },
+  {
+    "card_id": "cs408.os.sync_pv_classic",
+    "parent_node_id": "cs408.os.sync_pv_semaphores",
+    "title": "PV 操作大题黄金法则与三大经典同步模型",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第二章 进程管理",
+    "exam_weight": 3.5,
+    "difficulty_base": 8.2,
+    "estimated_learn_hours": 13.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.os.sync_mutex_critical"
+    ],
+    "tags": [
+      "PV操作",
+      "408大题",
+      "死锁顺序"
+    ],
+    "key_points": [
+      "PV 大题黄金步骤：画前驱图与资源约束 -> 互斥信号量初值 1 且同进程成对 P/V -> 同步 P 必先于互斥 P",
+      "生产者-消费者、读者-写者（读者优先 vs 读写公平排队防写者饥饿）、哲学家进餐破环路",
+      "多类并发前驱依赖关系务必按有向边数量一一设置独立初始为 0 的同步信号量"
+    ],
+    "common_traps": [
+      "把互斥操作 P(mutex) 写在同步操作 P(empty/full) 之前引发持锁阻塞死锁",
+      "读者-写者问题忘记用 mutex 保护共享计数器 read_count 的自增自减"
+    ]
+  },
+  {
+    "card_id": "cs408.os.deadlock_min_res",
+    "parent_node_id": "cs408.os.deadlock_banker",
+    "title": "死锁四必要条件与不死锁最少同类资源数公式",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第二章 进程管理",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.os.sync_pv_classic"
+    ],
+    "tags": [
+      "死锁预防",
+      "鸽巢原理",
+      "高频小题"
+    ],
+    "key_points": [
+      "死锁四必要条件：互斥、不可剥夺、请求并保持、循环等待",
+      "p 个进程各最多需要 m 个同类不可剥夺资源，绝不死锁的最少资源总数 R_min = p*(m - 1) + 1",
+      "破坏任一必要条件（如资源有序分配破坏循环等待）即可预防死锁"
+    ],
+    "common_traps": [
+      "算绝对不死锁的最小资源数错写为 p*m（给足最大需求浪费资源）或 p*(m-1)",
+      "混淆死锁避免（银行家）与死锁预防（破坏四条件）"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "p * (m - 1) + 1",
+      "latex": "R_{\\min} = p(m - 1) + 1",
+      "variables": {
+        "p": "并发进程总数 (p >= 1)",
+        "m": "单进程最大同类资源需求 (m >= 1)"
+      },
+      "boundary_conditions": [
+        "同类不可剥夺资源，每进程最大需求均为 m"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "p * (m - 1) + [MISSING]",
+        "note": "记得最坏先让每个进程持 m-1 个资源卡住，再补最关键资源，但最后加几模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "p * m",
+        "trap_name": "未按鸽巢临界值估算而直接给足 p*m",
+        "note": "多分配了无谓资源，未扣除每进程先占 m-1 的极值情形。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.os.deadlock_min_res.v1",
+        "prompt_template": "系统中有 {p} 个并发进程竞争同类不可剥夺资源，每个进程最多需要 {m} 个该资源，系统至少配备多少个资源才能保证绝对不发生死锁？",
+        "param_space": {
+          "p": [
+            3,
+            4,
+            5
+          ],
+          "m": [
+            2,
+            3,
+            4
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.os.banker_rag",
+    "parent_node_id": "cs408.os.deadlock_banker",
+    "title": "安全状态、银行家安全序列算法与资源分配图",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第二章 进程管理",
+    "exam_weight": 1.5,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.os.deadlock_min_res"
+    ],
+    "tags": [
+      "银行家算法",
+      "安全序列",
+      "资源分配图"
+    ],
+    "key_points": [
+      "安全状态必无死锁；不安全状态未必立刻死锁，但存在死锁风险（安全 ⊂ 无死锁）",
+      "银行家三步：Request <= Need -> Request <= Available -> 试探分配后找满足 Need_i <= Work 的完成序列",
+      "资源分配图化简法：消去可满足阻塞的非孤立进程全部边；多实例资源有环不一定死锁"
+    ],
+    "common_traps": [
+      "误以为“进入不安全状态”等价于“已经发生死锁”",
+      "银行家安全算法验证 Need_i <= Work 通过后忘记把 Allocation_i 加回 Work"
+    ]
+  },
+  {
+    "card_id": "cs408.os.multilevel_page_access",
+    "parent_node_id": "cs408.os.paging_address_trans",
+    "title": "多级页表设计约束与无快表访存次数",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第三章 内存管理",
+    "exam_weight": 2.0,
+    "difficulty_base": 7.0,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "cs408.os.kernel_trap_modes",
+      "cs408.co.cache_sram_bits"
+    ],
+    "tags": [
+      "多级页表",
+      "地址变换",
+      "访存次数"
+    ],
+    "key_points": [
+      "无快表 TLB 时，k 级页表每读取一次逻辑地址对应数据需访问 k 次页表 + 1 次数据 = k + 1 次主存",
+      "多级页表核心目的：消除连续大块物理内存存放整张页表的刚性需求并支持次级页表按需调入",
+      "单页可存页表项数 = 页面大小 / 页表项大小，页表项记录物理页框号而非虚页号"
+    ],
+    "common_traps": [
+      "算 k 级页表访存总次数时只算了查 k 级页表而漏掉最后取目标数据的 +1 次",
+      "误以为多级页表能减小页表总占用空间或加快单次地址变换速度"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "k + 1",
+      "latex": "N_{\\text{mem}} = k + 1",
+      "variables": {
+        "k": "页表级数 (k >= 1)"
+      },
+      "boundary_conditions": [
+        "无 TLB 快表，且目标数据与各级页表均在主存中（不发生缺页）"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "k + [MISSING]",
+        "note": "记得既要逐级查页表又要取目标数据，但最后数据访存次数不确定"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "k",
+        "trap_name": "漏算读取目标数据本身的主存访问",
+        "note": "只统计了 k 级页表的 k 次访存，忘记拿到物理地址后还需访存读数据。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.os.multilevel_page_access.v1",
+        "prompt_template": "在无 TLB 快表且页面均已在内存的 {k} 级页表分页系统中，CPU 读取一条数据指令中的操作数需访问主存几次（仅计地址变换到取得该操作数）？",
+        "param_space": {
+          "k": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.os.tlb_eat_paging",
+    "parent_node_id": "cs408.os.paging_address_trans",
+    "title": "TLB 快表有效访存时间与动态分区/段页式对比",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第三章 内存管理",
+    "exam_weight": 2.0,
+    "difficulty_base": 7.2,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "cs408.os.multilevel_page_access",
+      "cs408.co.cache_eat_seq"
+    ],
+    "tags": [
+      "TLB快表",
+      "有效访存",
+      "分段分页"
+    ],
+    "key_points": [
+      "顺序查 TLB + 一级页表（不缺页）：EAT = a*(t_k + t_m) + (1-a)*(t_k + 2*t_m)",
+      "分页对用户透明（无外部碎片但有页内碎片）；分段对用户可见二维空间（便于共享保护但有外部碎片）",
+      "动态分区分配：首次适应按低址排序综合表现最好，最佳适应易产极细外部碎片"
+    ],
+    "common_traps": [
+      "计算 TLB 未命中分支耗时时漏掉先查 TLB 本身消耗的 t_k",
+      "混淆页表项位数中的物理页框号与虚拟页号"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "a * (t_k + t_m) + (1 - a) * (t_k + 2 * t_m)",
+      "latex": "\\text{EAT} = \\alpha(t_{\\text{TLB}} + t_m) + (1-\\alpha)(t_{\\text{TLB}} + 2 t_m)",
+      "variables": {
+        "a": "TLB 命中率 (0 <= a <= 1)",
+        "t_k": "查找 TLB 快表时间 (ns)",
+        "t_m": "访问主存时间 (ns)"
+      },
+      "boundary_conditions": [
+        "一级页表且页面全部在主存（不缺页），先查 TLB 未命中再查主存页表"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "a * (t_k + t_m) + (1 - a) * ([MISSING] + 2 * t_m)",
+        "note": "记得 TLB 未命中需访存两次（页表+数据），但前面是否再计 TLB 查询耗时模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "a * (t_k + t_m) + (1 - a) * (2 * t_m)",
+        "trap_name": "TLB 未命中分支漏计先查 TLB 时间 t_k",
+        "note": "未命中分支直接算作 2*t_m，漏加先查询 TLB 的开销 t_k。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.os.tlb_eat_paging.v1",
+        "prompt_template": "某一级页表系统采用先查 TLB 再访页表方式（不缺页），TLB 命中率 a={a}，查 TLB 耗时 t_k={t_k}ns，访存耗时 t_m={t_m}ns，求有效访存时间（ns）。",
+        "param_space": {
+          "a": [
+            0.8,
+            0.9,
+            0.95
+          ],
+          "t_k": [
+            5,
+            10
+          ],
+          "t_m": [
+            80,
+            100
+          ]
+        },
+        "score_points": 3.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.os.page_replace_algos",
+    "parent_node_id": "cs408.os.virtual_mem_replacement",
+    "title": "请求分页缺页中断流程与页面置换算法模拟",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第三章 内存管理",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.4,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "cs408.os.tlb_eat_paging"
+    ],
+    "tags": [
+      "页面置换",
+      "Clock算法",
+      "LRU模拟"
+    ],
+    "key_points": [
+      "OPT（理论最优）vs FIFO（存在 Belady 异常）vs LRU（栈类算法无异常）",
+      "改进型 Clock 算法四轮扫描优先级：(R=0,M=0) -> (R=0,M=1)（沿途将 R 置 0）-> 重扫 (0,0) -> (0,1)",
+      "缺页次数不等于置换次数：冷启动装入空页框计缺页但不计置换；仅脏页 M=1 换出需写盘"
+    ],
+    "common_traps": [
+      "把冷启动装入空物理页框误计作页面置换次数",
+      "改进型 Clock 扫描第二轮找 (0,1) 时忘记将经过页面的访问位 R 清零"
+    ]
+  },
+  {
+    "card_id": "cs408.os.thrashing_working_set",
+    "parent_node_id": "cs408.os.virtual_mem_replacement",
+    "title": "驻留集分配策略、工作集模型与系统抖动（颠簸）",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第三章 内存管理",
+    "exam_weight": 2.0,
+    "difficulty_base": 7.0,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "cs408.os.page_replace_algos"
+    ],
+    "tags": [
+      "工作集",
+      "抖动颠簸",
+      "虚存容量"
+    ],
+    "key_points": [
+      "工作集 W(t, Delta) 表示最近 Delta 次访存涉及的活跃页面集合",
+      "系统抖动（颠簸）根本原因：分配给进程的物理页框数小于其当前工作集大小",
+      "虚拟内存实际最大容量受限于 min(2^虚拟地址位数, 物理内存 + 磁盘对换区容量)"
+    ],
+    "common_traps": [
+      "处理“字节访问地址序列”置换题时未先除以页面大小转为页号",
+      "误以为局部置换策略会抢占其他进程已分配的物理页框"
+    ]
+  },
+  {
+    "card_id": "cs408.os.inode_max_file_blocks",
+    "parent_node_id": "cs408.os.file_system_inode",
+    "title": "UNIX 混合索引 inode 结构与最大文件容量计算",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第四章 文件管理",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.6,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 7,
+    "prereq_ids": [
+      "cs408.os.kernel_trap_modes",
+      "cs408.ds.btree_leaf_empty"
+    ],
+    "tags": [
+      "混合索引",
+      "inode",
+      "文件容量"
+    ],
+    "key_points": [
+      "UNIX 混合索引 inode 同时包含直接指针、一次间接、二次间接与三次间接地址项",
+      "设单索引块存 p = B/d 个盘块号，含 n_d 直接 + 1 一次 + 1 二次间接的最大盘块数为 n_d + p + p^2",
+      "访问指定偏移字节时必须分别统计逐级读取索引块所需的额外磁盘 I/O 次数"
+    ],
+    "common_traps": [
+      "计算二次间接索引容量时误算成 2*p 而非 p^2",
+      "算按路径打开并读某偏移字节的磁盘 I/O 时漏算索引块读取"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "n_d + p + p**2",
+      "latex": "B_{\\max} = n_d + p + p^2",
+      "variables": {
+        "n_d": "直接地址项个数",
+        "p": "每个索引块可容纳的盘块地址项数 (B/d)"
+      },
+      "boundary_conditions": [
+        "inode 含 n_d 个直接项、1 个一次间接、1 个二次间接（不含三次间接）"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "n_d + p + [MISSING]",
+        "note": "记得直接项加一次间接项后再加二次间接，但二次间接索引块乘法次方模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "n_d + p + 2 * p",
+        "trap_name": "二次间接块数错算成 2*p 而非 p^2",
+        "note": "误把二级索引当成两块并列的一级索引相加写成 2*p。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.os.inode_max_file_blocks.v1",
+        "prompt_template": "某 UNIX 文件系统 inode 设 {n_d} 个直接地址项、1 个一级间接索引项与 1 个二级间接索引项，每个索引块可存放 {p} 个盘块号，求支持的最大文件盘块数。",
+        "param_space": {
+          "n_d": [
+            10,
+            12
+          ],
+          "p": [
+            128,
+            256
+          ]
+        },
+        "score_points": 3.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.os.dir_hard_soft_link",
+    "parent_node_id": "cs408.os.file_system_inode",
+    "title": "目录项分离、软硬链接机制与文件打开表",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第四章 文件管理",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.4,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 7,
+    "prereq_ids": [
+      "cs408.os.inode_max_file_blocks",
+      "cs408.ds.avl_min_nodes",
+      "cs408.ds.hashing_open_addr"
+    ],
+    "tags": [
+      "软硬链接",
+      "打开文件表",
+      "目录检索"
+    ],
+    "key_points": [
+      "目录项仅存“文件名 + inode 号”（FCB 分离），可大幅增加单盘块目录项密度加速目录检索",
+      "硬链接共享同一 inode（递增链接计数，不可跨文件系统）；软链接拥有独立 inode 存目标路径字符串",
+      "两进程分别 open 同一文件拥有各自独立的读写指针；fork/dup 才共享系统打开文件表偏移量"
+    ],
+    "common_traps": [
+      "删除硬链接原文件目录项时误判文件数据即刻释放（须等链接计数归 0 且无人打开）",
+      "误以为两个进程独立 open 同一文件会共享同一读写位置指针"
+    ]
+  },
+  {
+    "card_id": "cs408.os.single_buffer_pipeline",
+    "parent_node_id": "cs408.os.io_spooling_disk",
+    "title": "单/双缓冲流水线处理时间与 SPOOLing 技术",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第五章 输入/输出（I/O）管理",
+    "exam_weight": 1.5,
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "cs408.co.bus_bandwidth"
+    ],
+    "tags": [
+      "单缓冲",
+      "双缓冲",
+      "SPOOLing"
+    ],
+    "key_points": [
+      "单缓冲模式：缓冲区同一时刻仅能读写其一，稳态每块平均处理耗时为 Max(t_d, t_c) + t_m",
+      "双缓冲模式：两缓冲区交替并发，稳态每块平均耗时降至 Max(t_d, t_c + t_m)",
+      "SPOOLing 假脱机技术利用磁盘输入/输出井将独占慢速设备（如打印机）虚拟成共享设备"
+    ],
+    "common_traps": [
+      "混淆单缓冲 Max(t_d, t_c) + t_m 与双缓冲 Max(t_d, t_c + t_m) 公式",
+      "算处理 N 块数据总时间时忘记单缓冲首块与末块的串行阶段"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "Max(t_d, t_c) + t_m",
+      "latex": "T_{\\text{single}} = \\max(t_d, t_c) + t_m",
+      "variables": {
+        "t_d": "外设输入一块数据到缓冲区耗时",
+        "t_m": "缓冲区数据传送到用户区耗时",
+        "t_c": "CPU 计算处理一块数据耗时"
+      },
+      "boundary_conditions": [
+        "单缓冲稳态流水处理单块平均时间"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "Max(t_d, t_c) + [MISSING]",
+        "note": "记得外设输入和 CPU 处理可并行取最大值，但无法并行的内存传送项漏记"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "Max(t_d, t_c + t_m)",
+        "trap_name": "混淆单缓冲与双缓冲公式",
+        "note": "错把双缓冲的 Max(t_d, t_c + t_m) 套用到单缓冲，忽略单缓冲 t_m 与 t_d 不能并行。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.os.single_buffer_pipeline.v1",
+        "prompt_template": "单缓冲系统中，磁盘读一块入缓冲区耗时 t_d={t_d}ms，缓冲区拷入用户区耗时 t_m={t_m}ms，CPU 处理耗时 t_c={t_c}ms，求稳态下每块数据的平均处理时间（ms）。",
+        "param_space": {
+          "t_d": [
+            10,
+            15
+          ],
+          "t_m": [
+            2,
+            4
+          ],
+          "t_c": [
+            6,
+            12
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.os.disk_ssd_sched",
+    "parent_node_id": "cs408.os.io_spooling_disk",
+    "title": "I/O 软件四层、磁盘调度算法与 SSD 磨损均衡",
+    "subject": "cs408",
+    "sub_domain": "os",
+    "chapter": "操作系统 第五章 输入/输出（I/O）管理",
+    "exam_weight": 1.5,
+    "difficulty_base": 5.4,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 7,
+    "prereq_ids": [
+      "cs408.os.single_buffer_pipeline",
+      "cs408.ds.ext_merge_io",
+      "cs408.co.bus_dma_transfer"
+    ],
+    "tags": [
+      "磁盘调度",
+      "SSD闪存",
+      "IO层次"
+    ],
+    "key_points": [
+      "I/O 四层：用户层 -> 设备独立性软件 -> 设备驱动程序 -> 中断处理程序",
+      "SCAN（电梯算法）必须走到磁道物理最两端再掉头，LOOK 走到当前方向最后一个请求即掉头",
+      "SSD 以页为单位读写、以块为单位擦除，写前必须先整块擦除故依靠 FTL 与磨损均衡延长寿命"
+    ],
+    "common_traps": [
+      "混淆 SCAN（走到边界磁道）与 LOOK（走到末请求磁道）的寻道总移动距离",
+      "误以为 SSD Flash 可以像机械磁盘一样对任意扇区直接原地覆盖写"
+    ]
+  },
+  {
+    "card_id": "cs408.cn.shannon_capacity",
+    "parent_node_id": "cs408.cn.osi_tcpip_physical",
+    "title": "香农有噪信道极限定理与分贝信噪比换算",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第一、二章 概述与物理层",
+    "exam_weight": 1.5,
+    "difficulty_base": 4.8,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "tags": [
+      "香农定理",
+      "信噪比dB",
+      "物理层"
+    ],
+    "key_points": [
+      "香农定理：受随机热噪声干扰信道极限信息传输速率 C = W log2(1 + S/N) (bps)",
+      "题目给定信噪比单位为分贝 dB 时，必须先换算线性比值 S/N = 10^{d_db / 10}",
+      "当信道同时受限宽与噪声时，实际极限取奈奎斯特与香农二者中的较小值"
+    ],
+    "common_traps": [
+      "直接把分贝值（如 30 dB）代进香农公式的 S/N 而未做 10^{d_db/10} 换算",
+      "混淆通信速率十进制换算 10^3/10^6/10^9 与存储容量二进制换算"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "w * log(1 + 10**(d_db / 10), 2)",
+      "latex": "C_S = W \\log_2\\left(1 + 10^{\\text{dB}/10}\\right)",
+      "variables": {
+        "w": "信道带宽 (Hz)",
+        "d_db": "信噪比分贝值 (dB)"
+      },
+      "boundary_conditions": [
+        "高斯白噪声信道，d_db 为分贝表示的信噪比"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "w * log(1 + [MISSING], 2)",
+        "note": "记得香农定理是带宽乘 log2(1+S/N)，但分贝转线性信噪比指数公式模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "w * log(1 + d_db, 2)",
+        "trap_name": "分贝值未转换直接代入 S/N",
+        "note": "漏做 dB = 10*log10(S/N) 反算，直接将分贝数字 d_db 代入香农公式。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.cn.shannon_capacity.v1",
+        "prompt_template": "已知某有噪信道带宽为 {w} Hz，信噪比为 {d_db} dB，利用香农定理求该信道的极限数据传输速率（bps）。",
+        "param_space": {
+          "w": [
+            3000,
+            4000
+          ],
+          "d_db": [
+            20,
+            30
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.cn.nyquist_baud_rate",
+    "parent_node_id": "cs408.cn.osi_tcpip_physical",
+    "title": "OSI/TCP-IP 参考模型、时延带宽积与奈奎斯特定理",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第一、二章 概述与物理层",
+    "exam_weight": 1.5,
+    "difficulty_base": 4.6,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "cs408.cn.shannon_capacity",
+      "cs408.co.cpu_exec_time"
+    ],
+    "tags": [
+      "奈奎斯特",
+      "参考模型",
+      "时延带宽积"
+    ],
+    "key_points": [
+      "奈奎斯特定理：理想低通信道最高码元速率为 2W 波特，v 进制码元下极限比特率 = 2*W*log2(v)",
+      "曼彻斯特编码波特率为比特率 2 倍；时延带宽积 = 传播时延 * 带宽（在途比特数）",
+      "集线器不隔离冲突域、交换机隔冲突不隔广播、路由器双隔离（TCP/IP 四层模型）"
+    ],
+    "common_traps": [
+      "奈奎斯特极限速率公式 2*W*log2(v) 漏乘前面的因子 2",
+      "混淆发送时延 (L/R) 与传播时延 (d/v) 的决定因素"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "2 * w * log(v, 2)",
+      "latex": "C_N = 2W\\log_2 V",
+      "variables": {
+        "w": "理想低通信道带宽 (Hz)",
+        "v": "码元离散电平状态数 (V >= 2)"
+      },
+      "boundary_conditions": [
+        "无噪声理想低通信道"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING] * w * log(v, 2)",
+        "note": "记得比特率与带宽和对数电平比特数成正比，但奈奎斯特首系数模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "w * log(v, 2)",
+        "trap_name": "奈奎斯特公式漏乘 2",
+        "note": "忘记理想低通信道最高码元传输速率为 2W 波特，少乘 2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.cn.nyquist_baud_rate.v1",
+        "prompt_template": "理想无噪声低通信道带宽为 {w} Hz，采用 {v} 相位调制码元，求奈奎斯特极限数据传输速率（bps）。",
+        "param_space": {
+          "w": [
+            2000,
+            3000
+          ],
+          "v": [
+            4,
+            8,
+            16
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.cn.sliding_window_util",
+    "parent_node_id": "cs408.cn.dll_arq_crc",
+    "title": "滑动窗口协议（停等/GBN/SR）窗口限制与信道利用率",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第三章 数据链路层",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.4,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.cn.nyquist_baud_rate"
+    ],
+    "tags": [
+      "滑动窗口",
+      "ARQ协议",
+      "信道利用率"
+    ],
+    "key_points": [
+      "n 位序号限制：GBN 发送窗口 <= 2^n - 1 (W_R=1)；SR 对称收发窗口均 <= 2^{n-1}",
+      "非饱和滑动窗口信道利用率 U = (w * t_d) / (t_d + 2*t_p + t_a)，注意 RTT = 2*t_p",
+      "打满信道所需最小发送窗口需满足 w * t_d >= t_d + 2*t_p + t_a"
+    ],
+    "common_traps": [
+      "计算信道利用率分母时误把单程传播时延 t_p 当成往返时延 RTT，忘记乘 2",
+      "混淆 GBN 最大发送窗口 (2^n-1) 与 SR 对称最大发送窗口 (2^{n-1})"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(w * t_d) / (t_d + 2 * t_p + t_a)",
+      "latex": "U = \\frac{W \\cdot T_d}{T_d + 2 T_p + T_a}",
+      "variables": {
+        "w": "发送窗口帧数",
+        "t_d": "单数据帧发送时延 (ms)",
+        "t_p": "链路单程传播时延 (ms)",
+        "t_a": "确认帧发送时延 (ms)"
+      },
+      "boundary_conditions": [
+        "信道未达饱和：w * t_d <= t_d + 2*t_p + t_a，无误码丢包"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(w * t_d) / (t_d + [MISSING] + t_a)",
+        "note": "记得分母是一轮发送加往返确认时间，但传播时延是否翻倍记混"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(w * t_d) / (t_d + t_p + t_a)",
+        "trap_name": "分母 RTT 漏乘 2",
+        "note": "只加了单程传播时延 t_p 而非往返传播时延 2*t_p。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.cn.sliding_window_util.v1",
+        "prompt_template": "滑动窗口发送窗口大小为 {w}，每数据帧发送时延 {t_d}ms，单程传播时延 {t_p}ms，ACK 发送时延 {t_a}ms（未打满信道），求理想信道利用率。",
+        "param_space": {
+          "w": [
+            1,
+            2
+          ],
+          "t_d": [
+            2
+          ],
+          "t_p": [
+            8,
+            10
+          ],
+          "t_a": [
+            1
+          ]
+        },
+        "score_points": 3.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.cn.crc_framing_check",
+    "parent_node_id": "cs408.cn.dll_arq_crc",
+    "title": "透明传输组帧与 CRC 循环冗余校验/海明码",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第三章 数据链路层",
+    "exam_weight": 1.5,
+    "difficulty_base": 6.0,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "cs408.cn.sliding_window_util",
+      "cs408.co.alu_twos_range"
+    ],
+    "tags": [
+      "CRC校验",
+      "零比特填充",
+      "海明码"
+    ],
+    "key_points": [
+      "HDLC/PPP 面向比特透明传输采用“遇连续 5 个 1 立即插 0”规则",
+      "r 阶 CRC 生成多项式（k=r+1 位除数）在数据末尾补 r 个 0 做模 2 除法得 r 位 FCS",
+      "最小海明距 d 可检错 d-1 位、纠错 floor((d-1)/2) 位；CRC 仅用于检错"
+    ],
+    "common_traps": [
+      "k+1 位 CRC 除数末尾误补 k+1 个 0（正确只补生成多项式最高次数 r=k 个 0）",
+      "误以为 802.3 以太网数据链路层 CRC 检验出错后负责硬件重传纠错"
+    ]
+  },
+  {
+    "card_id": "cs408.cn.csmacd_min_frame",
+    "parent_node_id": "cs408.cn.lan_csma_switch_vlan",
+    "title": "CSMA/CD 争用期最短帧长与截断二进制指数退避",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第三章 数据链路层",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.cn.sliding_window_util"
+    ],
+    "tags": [
+      "CSMA/CD",
+      "最短帧长",
+      "以太网"
+    ],
+    "key_points": [
+      "CSMA/CD 争用期为往返传播时延 2*t_p，最短帧长必须满足 L_min = (2 * t_p * r) / 8 字节",
+      "传统 10Mbps 以太网争用期 51.2us -> 最短帧长 64 字节（数据载荷 46~1500 字节）",
+      "截断二进制指数退避：k = min(重传次数, 10)，从 [0, 2^k - 1] 随机取倍退避，超 16 次丢弃"
+    ],
+    "common_traps": [
+      "算 CSMA/CD 最短帧长时漏乘往返系数 2（错用单程 t_p 而非争用期 2*t_p）",
+      "混淆有线 CSMA/CD（边发边听碰撞检测）与无线 CSMA/CA（SIFS/DIFS+ACK 确认）"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(2 * t_p * r) / 8",
+      "latex": "L_{\\min} = \\frac{2 \\tau R}{8}\\ \\text{Bytes}",
+      "variables": {
+        "t_p": "总线最远两端单程传播时延 (s)",
+        "r": "以太网发送速率 (bps)"
+      },
+      "boundary_conditions": [
+        "半双工总线型以太网 CSMA/CD"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "([MISSING] * t_p * r) / 8",
+        "note": "记得最小发送时长决定最短帧长，但单程传播时延前面倍数记不清"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(t_p * r) / 8",
+        "trap_name": "争用期 2*t_p 漏乘 2",
+        "note": "仅保证单程传播时延未冲突就发完，忘记冲突信号传回发送端还需第二个 t_p。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.cn.csmacd_min_frame.v1",
+        "prompt_template": "某半双工 CSMA/CD 总线单程最大传播时延为 {t_p} 秒，发送速率 {r} bps，求该网络规定的最小帧长（字节）。",
+        "param_space": {
+          "t_p": [
+            2.56e-05,
+            1e-05
+          ],
+          "r": [
+            10000000,
+            100000000
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.cn.lan_switch_vlan",
+    "parent_node_id": "cs408.cn.lan_csma_switch_vlan",
+    "title": "CSMA/CA 无线接入、交换机自学习与 802.1Q VLAN",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第三章 数据链路层",
+    "exam_weight": 1.5,
+    "difficulty_base": 5.8,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "cs408.cn.csmacd_min_frame",
+      "cs408.ds.graph_mst_topo"
+    ],
+    "tags": [
+      "CSMA/CA",
+      "交换机自学习",
+      "VLAN"
+    ],
+    "key_points": [
+      "802.11 无线网采用 CSMA/CA：DIFS 退避 + RTS/CTS 预约破除隐蔽站 + SIFS 后必须收 ACK",
+      "以太网交换机永远按收到帧的“源 MAC 地址”学习入端口表项，按“目的 MAC”查表转发/泛洪",
+      "802.1Q VLAN 插入 4B 标签（含 12 位 VID）隔离广播域，跨 VLAN 通信须经三层路由器"
+    ],
+    "common_traps": [
+      "填交换机自学习转发表时误按目的 MAC 地址学习入端口",
+      "忘记 802.11 MAC 帧最多包含 4 个地址字段且无法边发边检测碰撞"
+    ]
+  },
+  {
+    "card_id": "cs408.cn.cidr_usable_hosts",
+    "parent_node_id": "cs408.cn.ipv4_cidr_subnet_nat",
+    "title": "CIDR 子网划分、可用主机数与最长前缀匹配",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第四章 网络层",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.4,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.cn.lan_switch_vlan"
+    ],
+    "tags": [
+      "CIDR",
+      "子网划分",
+      "主机数"
+    ],
+    "key_points": [
+      "CIDR 网络前缀占 p 位时主机号占 32-p 位，可分配给主机的可用 IP 地址数为 2^{32-p} - 2",
+      "路由聚合取所有前缀相同二进制位的最长公共前缀，路由器查表遵循最长前缀匹配原则",
+      "逐跳转发时源/目的 IP（无 NAT）保持不变，源/目的 MAC 每经过路由器重写一跳"
+    ],
+    "common_traps": [
+      "算子网可用主机数时忘记扣除全 0 网络地址和全 1 广播地址（未减 2）",
+      "路由聚合只看点分十进制表面数字而不展开二进制核对 2 的幂次对齐"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "2**(32 - p) - 2",
+      "latex": "H_{\\text{usable}} = 2^{32 - p} - 2",
+      "variables": {
+        "p": "CIDR 网络前缀位数 (1 <= p <= 30)"
+      },
+      "boundary_conditions": [
+        "标准 IPv4 主机分配须排除全 0 网络号与全 1 广播地址"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "2**(32 - p) - [MISSING]",
+        "note": "记得主机地址总数是 2^{32-p}，但需要扣减几个特殊保留地址模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "2**(32 - p)",
+        "trap_name": "可用主机数漏减网络地址与广播地址",
+        "note": "直接把总地址数 2^{32-p} 当作可分配给主机使用的最大 IP 数。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.cn.cidr_usable_hosts.v1",
+        "prompt_template": "某 IPv4 子网采用 CIDR 表示为 192.168.10.0/{p}，最多能为多少台主机分配可用 IP 地址？",
+        "param_space": {
+          "p": [
+            24,
+            26,
+            28
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.cn.ipv4_frag_arp_nat",
+    "parent_node_id": "cs408.cn.ipv4_cidr_subnet_nat",
+    "title": "IPv4 分片偏移、ARP 跨网段解析与 DHCP/NAT",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第四章 网络层",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "cs408.cn.cidr_usable_hosts"
+    ],
+    "tags": [
+      "IP分片",
+      "ARP",
+      "NAT"
+    ],
+    "key_points": [
+      "IPv4 分片：每片载荷 <= MTU - 首部且非末片载荷必须为 8 字节整数倍，片偏移 = 起始载荷字节 / 8",
+      "跨网段发送时，源主机用 ARP 广播解析“默认网关接口 MAC”，而非远端目的主机 MAC",
+      "DHCP 基于 UDP 67/68 广播发现；NAPT 同时改写内网私有 IP 与传输层端口号"
+    ],
+    "common_traps": [
+      "IP 分片未先扣除 20B 首部或非末片载荷未向下取整为 8 的倍数导致片偏移出现小数",
+      "误以为本网段主机能跨路由器收到远程 ARP 广播请求"
+    ]
+  },
+  {
+    "card_id": "cs408.cn.routing_rip_dv",
+    "parent_node_id": "cs408.cn.routing_rip_ospf_bgp",
+    "title": "RIP 距离向量路由表更新规则与慢收敛缺陷",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第四章 网络层",
+    "exam_weight": 1.5,
+    "difficulty_base": 6.4,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.cn.ipv4_frag_arp_nat",
+      "cs408.ds.graph_traversal_dfs_bfs"
+    ],
+    "tags": [
+      "RIP协议",
+      "距离向量",
+      "路由更新"
+    ],
+    "key_points": [
+      "RIP 封装于应用层 UDP 520，度量值为跳数（最大 15，16 不可达），存在“坏消息传得慢”慢收敛",
+      "RIP 更新铁律：不在表中加 (+1)；同下一跳无论跳数大小无条件更新；不同下一跳仅更小才更新",
+      "Bellman-Ford 算法思想按邻居通告逐跳迭代收敛"
+    ],
+    "common_traps": [
+      "来自同一个邻居下一跳的路由跳数变大时误判“不更小就不更新”（同下一跳必须覆盖）",
+      "记混 RIP 底层走 UDP 而非 IP 直接封装"
+    ]
+  },
+  {
+    "card_id": "cs408.cn.routing_ospf_bgp",
+    "parent_node_id": "cs408.cn.routing_rip_ospf_bgp",
+    "title": "OSPF 链路状态协议与 BGP 域间路径向量路由",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第四章 网络层",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.cn.routing_rip_dv",
+      "cs408.ds.graph_shortest_path"
+    ],
+    "tags": [
+      "OSPF",
+      "BGP",
+      "协议封装"
+    ],
+    "key_points": [
+      "OSPF 直接封装于 IP 数据报（不走 UDP/TCP），全网洪泛链路状态后各节点用 Dijkstra 算最短路",
+      "OSPF 支持划分层次区域减少洪泛开销且收敛极快无环路",
+      "BGP（走 TCP 179）是 AS 域间基于商业策略的路径向量协议，通告完整 AS-PATH 避免环路"
+    ],
+    "common_traps": [
+      "记混三大路由协议封装层次：RIP(UDP)、BGP(TCP)、OSPF(直接封装在 IP 中)",
+      "误以为 BGP 也是按最小跳数或最小带宽代价做全局最短路计算"
+    ]
+  },
+  {
+    "card_id": "cs408.cn.tcp_handshake_seq",
+    "parent_node_id": "cs408.cn.tcp_reliable_congestion",
+    "title": "TCP 三次握手/四次挥手序号推进与 TIME_WAIT",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第五章 传输层",
+    "exam_weight": 2.0,
+    "difficulty_base": 7.4,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.cn.ipv4_frag_arp_nat",
+      "cs408.cn.sliding_window_util"
+    ],
+    "tags": [
+      "三次握手",
+      "四次挥手",
+      "TCP序号"
+    ],
+    "key_points": [
+      "SYN 与 FIN 标志位各消耗 1 个字节序号，不含应用层数据的纯 ACK 报文段不消耗序号",
+      "确认号 ack 永远等于期望收到的下一个字节序号；累计确认支持捎带发送",
+      "主动关闭方进入 TIME_WAIT 等待 2MSL，确保最后 ACK 送达并使网络滞留报文过期消散"
+    ],
+    "common_traps": [
+      "手工填握手挥手 seq/ack 时忘记给 SYN/FIN 加 1，或给纯 ACK 错加了 1",
+      "忽略 TIME_WAIT=2MSL 的双向最坏报文生存时间含义"
+    ]
+  },
+  {
+    "card_id": "cs408.cn.tcp_congestion_ctrl",
+    "parent_node_id": "cs408.cn.tcp_reliable_congestion",
+    "title": "TCP 流量控制 rwnd 与慢开始/拥塞避免/快重传",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第五章 传输层",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.8,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "cs408.cn.tcp_handshake_seq"
+    ],
+    "tags": [
+      "拥塞控制",
+      "慢开始",
+      "快恢复"
+    ],
+    "key_points": [
+      "发送方实际允许发送窗口上限受双约束：swnd = min(rwnd 接收方流控, cwnd 拥塞控制)",
+      "慢开始每 RTT 翻倍 cwnd 至 ssthresh 后切拥塞避免（每 RTT +1 MSS）",
+      "超时事件：ssthresh=cwnd/2、cwnd=1 重走慢开始；3 个冗余 ACK 快恢复：ssthresh=cwnd/2、cwnd=ssthresh"
+    ],
+    "common_traps": [
+      "混淆超时重传（cwnd 重置为 1 MSS）与 3 个冗余 ACK 快恢复（cwnd 减半至新 ssthresh）",
+      "算发送窗口变化时忘记检查接收方 rwnd 上限钳制"
+    ]
+  },
+  {
+    "card_id": "cs408.cn.http_persistent_rtt",
+    "parent_node_id": "cs408.cn.app_dns_http_email",
+    "title": "HTTP 持久/非持久/流水线 RTT 计算",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第六章 应用层",
+    "exam_weight": 1.5,
+    "difficulty_base": 4.8,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "cs408.cn.tcp_congestion_ctrl"
+    ],
+    "tags": [
+      "HTTP协议",
+      "RTT计算",
+      "应用层"
+    ],
+    "key_points": [
+      "HTTP/1.0 非持久连接每对象需 2 RTT（1 TCP 建连 + 1 请求）；从零起算含 1 主页 + n 对象共 2*(1+n)",
+      "HTTP/1.1 持久非流水线连接从零建连获取主 HTML + 串行获取 n 个对象共需 2 + n 个 RTT",
+      "HTTP/1.1 持久流水线连接并行发请求最短仅需 1 TCP + 1 HTML + 1 批对象 = 3 RTT（不含前置 DNS）"
+    ],
+    "common_traps": [
+      "持久非流水线从零获取主页与 n 个对象时漏掉初始 TCP 握手 1 RTT，错算为 1 + n",
+      "审题未分清是否已计算前置 DNS 解析或初始 TCP 连接是否已存在"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "2 + n",
+      "latex": "\\text{RTT}_{\\text{total}} = 2 + n",
+      "variables": {
+        "n": "HTML 内嵌对象总数 (n >= 1)"
+      },
+      "boundary_conditions": [
+        "已通过 DNS 获知 IP，从建立初始 TCP 连接开始，持久非流水线串行请求 1 个主页和 n 个对象"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING] + n",
+        "note": "记得每个串行对象耗时 1 RTT，但初始 TCP 建连与主页请求共占几个 RTT 模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "1 + n",
+        "trap_name": "持久连接漏算初始 TCP 建连 RTT",
+        "note": "只算了主页 1 RTT 与 n 个对象 n RTT，忘记第一次 TCP 三次握手也占 1 RTT。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "cs408.cn.http_persistent_rtt.v1",
+        "prompt_template": "已知浏览器已获知服务器 IP，现采用 HTTP/1.1 持久非流水线方式从建立初始 TCP 连接起串行获取 1 个主 HTML 文档及其中引用的 {n} 张图片，共需多少个 RTT？",
+        "param_space": {
+          "n": [
+            3,
+            5,
+            8
+          ]
+        },
+        "score_points": 2.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "cs408.cn.dns_ftp_email",
+    "parent_node_id": "cs408.cn.app_dns_http_email",
+    "title": "DNS 递归/迭代解析、FTP 双连接与电子邮件协议",
+    "subject": "cs408",
+    "sub_domain": "cn",
+    "chapter": "计算机网络 第六章 应用层",
+    "exam_weight": 1.0,
+    "difficulty_base": 4.5,
+    "estimated_learn_hours": 4.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "cs408.cn.http_persistent_rtt"
+    ],
+    "tags": [
+      "DNS解析",
+      "FTP/SMTP",
+      "熟知端口"
+    ],
+    "key_points": [
+      "DNS (UDP 53 查询 / TCP 53 区域传送)：主机到本地 DNS 常用递归，本地向上（根->顶级->权限）用迭代",
+      "FTP 双 TCP 连接：控制连接（端口 21）全程保持，数据连接（端口 20 主动）按文件传输临时建立",
+      "SMTP（TCP 25 + MIME）负责发送方到服务器及服务器间推送；POP3（TCP 110）/IMAP 负责客户端拉取"
+    ],
+    "common_traps": [
+      "记反浏览器到本地 DNS（递归）与本地 DNS 向根域（迭代）的查询方式",
+      "混淆 SMTP 推送（发信与中继）与 POP3/IMAP 拉取（收信）的方向"
+    ]
+  }
+]

@@ -23,6 +23,7 @@ studio/.vite/
 
 # Generated run artifacts (keep sample/tracked logs explicitly if needed)
 runs/*.json
+runs/*.md
 !runs/.gitkeep
 
 # OS / IDE

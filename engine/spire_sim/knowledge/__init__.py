@@ -1,5 +1,6 @@
 """WS-1: 11408 structured canonical knowledge base models, loader, and DAG validator."""
 
+from spire_sim.knowledge.card_qc import CardQCReport, run_card_qc
 from spire_sim.knowledge.curriculum import (
     DEFAULT_CURRICULA_DIR,
     DEFAULT_MATH1_CURRICULA_PATH,
@@ -15,6 +16,13 @@ from spire_sim.knowledge.curriculum import (
     MonologueStyle,
     RouteKind,
     load_math1_curricula,
+)
+from spire_sim.knowledge.full_pool import (
+    DEFAULT_CARDS_FULL_DIR,
+    FullCardPool,
+    FullKnowledgeCard,
+    FullPoolValidationError,
+    load_full_card_pool,
 )
 from spire_sim.knowledge.loader import (
     DEFAULT_CARDS_DIR,
@@ -37,12 +45,14 @@ from spire_sim.knowledge.models import (
 
 __all__ = [
     "DEFAULT_CARDS_DIR",
+    "DEFAULT_CARDS_FULL_DIR",
     "DEFAULT_CURRICULA_DIR",
     "DEFAULT_MATH1_CURRICULA_PATH",
     "EXPECTED_CS408_SUBDOMAIN_WEIGHTS",
     "EXPECTED_SUBJECT_WEIGHTS",
     "STAGE_SEQUENCE",
     "SUBJECT_SUBDOMAINS",
+    "CardQCReport",
     "CurriculumCatalog",
     "CurriculumRoute",
     "CurriculumStage",
@@ -52,6 +62,9 @@ __all__ = [
     "DimensionWeights",
     "DrillPack",
     "Frequency",
+    "FullCardPool",
+    "FullKnowledgeCard",
+    "FullPoolValidationError",
     "GainProfile",
     "KnowledgeBase",
     "KnowledgeNode",
@@ -60,8 +73,10 @@ __all__ = [
     "MonologueStyle",
     "RouteKind",
     "compute_topological_order",
+    "load_full_card_pool",
     "load_knowledge_base",
     "load_math1_curricula",
     "load_subject_cards",
+    "run_card_qc",
     "topological_sort",
 ]

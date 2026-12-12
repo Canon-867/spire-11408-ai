@@ -1,0 +1,4667 @@
+[
+  {
+    "card_id": "math1.calculus.limit_equiv_taylor",
+    "parent_node_id": "math1.calculus.limit_equiv",
+    "title": "泰勒展开与三阶无穷小主项抵消极限",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第一章 函数、极限、连续",
+    "exam_weight": 3.0,
+    "difficulty_base": 5.8,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "tags": [
+      "高数基础",
+      "极限计算",
+      "泰勒展开"
+    ],
+    "key_points": [
+      "遇到 tan x - sin x、x - sin x 等加减抵消结构，必须展开至首个非零三阶主项",
+      "tan(ax) - sin(ax) = (a^3/2)x^3 + o(x^3)，不可直接等价替换成 ax - ax = 0",
+      "上下同阶原则：分母为 bx^3 时分子同步保留至 x^3 阶系数"
+    ],
+    "common_traps": [
+      "加减运算中错误套用等价无穷小替换导致低阶主项相消误得 0",
+      "把 tan u - sin u 的三阶系数 1/2 误记为 1 或 1/6"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "a**3 / (2 * b)",
+      "latex": "\\lim_{x\\to 0}\\frac{\\tan(ax)-\\sin(ax)}{bx^3}=\\frac{a^3}{2b}",
+      "variables": {
+        "a": "三角函数自变量系数",
+        "b": "分母三次项非零系数 (b != 0)"
+      },
+      "boundary_conditions": [
+        "x -> 0 且 b != 0",
+        "加减项必须保持泰勒展开至 x^3 阶"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "a**3 / ([MISSING] * b)",
+        "note": "记得 tan u - sin u 主项是 u^3 的某个分数倍，但模糊了分母系数"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "a**3 / b",
+        "trap_name": "遗漏 tan u - sin u 泰勒展开系数 1/2",
+        "note": "印象中 tan(ax)-sin(ax) 主项直接等于 (ax)^3，漏掉系数 1/2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.limit_equiv_taylor.v1",
+        "prompt_template": "求极限 lim_{{x->0}} [tan({a}*x) - sin({a}*x)] / ({b}*x^3) 的值。",
+        "param_space": {
+          "a": [
+            1,
+            2,
+            3
+          ],
+          "b": [
+            1,
+            2,
+            4
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.limit_one_to_inf",
+    "parent_node_id": "math1.calculus.limit_equiv",
+    "title": "1^∞ 型未定式极限标准指数转化",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第一章 函数、极限、连续",
+    "exam_weight": 2.5,
+    "difficulty_base": 5.0,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "math1.calculus.limit_equiv_taylor"
+    ],
+    "tags": [
+      "未定式",
+      "重要极限",
+      "高频小题"
+    ],
+    "key_points": [
+      "遇到 lim u(x)^v(x) 为 1^∞ 型未定式，统一化归为 exp(lim (u(x) - 1) * v(x))",
+      "若 u(x) = 1 + a/x 且 v(x) = kx + c，幂次常数偏置 c 对无穷远极限贡献为 0",
+      "化简 (u-1)v 后可继续结合等价无穷小或泰勒展开求指数极限"
+    ],
+    "common_traps": [
+      "把 1^∞ 型底数 u-1 与指数 v 误作相加而非相乘",
+      "未验证底数极限是否为 1、指数极限是否为 ∞ 就直接套用 e^{...} 公式"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "exp(a * k)",
+      "latex": "\\lim_{x\\to\\infty}\\left(1+\\frac{a}{x}\\right)^{kx}=\\exp(ak)",
+      "variables": {
+        "a": "底数无穷小增量系数",
+        "k": "指数线性增长斜率"
+      },
+      "boundary_conditions": [
+        "x -> infinity",
+        "属于 1^infinity 型未定式"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "exp(a * [MISSING])",
+        "note": "知道结果是指数形式 e^{a * ...}，但对指数斜率项出现遗忘"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "exp(a + k)",
+        "trap_name": "1^∞ 型极限指数项误作相加",
+        "note": "印象中 (1+a/x)^(kx) 的极限等于 exp(a + k)。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.limit_one_to_inf.v1",
+        "prompt_template": "求重要极限变形 lim_{{x->infinity}} (1 + {a}/x)^({k}*x) 的精确值。",
+        "param_space": {
+          "a": [
+            1,
+            2,
+            -1
+          ],
+          "k": [
+            1,
+            2,
+            3
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.limit_lhopital_equiv",
+    "parent_node_id": "math1.calculus.limit_equiv",
+    "title": "乘除等价无穷小替换与二阶余弦因子",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第一章 函数、极限、连续",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.2,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "math1.calculus.limit_equiv_taylor"
+    ],
+    "tags": [
+      "等价无穷小",
+      "洛必达",
+      "小题速算"
+    ],
+    "key_points": [
+      "乘除因子中非零常数极限可先拆出，等价无穷小可直接替换整体乘除因子",
+      "1 - cos(cx) ~ (1/2)c^2 x^2 (x->0)，分母出现 1 - cos 时务必保留 1/2",
+      "若同时用洛必达法则，必须先核验 0/0 或 ∞/∞ 形态"
+    ],
+    "common_traps": [
+      "把 1 - cos(cx) 误等价为 c^2 x^2 而漏掉 1/2 系数",
+      "在乘积求极限前未拆去非零因子，导致洛必达求导过程冗长算错"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(2 * a * b) / c**2",
+      "latex": "\\lim_{x\\to 0}\\frac{(e^{ax}-1)\\sin(bx)}{1-\\cos(cx)}=\\frac{2ab}{c^2}",
+      "variables": {
+        "a": "指数因子系数",
+        "b": "正弦因子系数",
+        "c": "分母余弦角频率 (c != 0)"
+      },
+      "boundary_conditions": [
+        "x -> 0 且 c != 0",
+        "分子分母均为乘除型等价无穷小结构"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "([MISSING] * a * b) / c**2",
+        "note": "模糊记得分子乘积要乘一个整数倍数，但忘记 1-cos 倒数翻倍系数"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(a * b) / c**2",
+        "trap_name": "1 - cos(cx) 等价无穷小漏掉 1/2 因子",
+        "note": "印象中 1 - cos(cx) 直接等价于 (cx)^2，导致结果少乘 2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.limit_lhopital_equiv.v1",
+        "prompt_template": "求极限 lim_{{x->0}} [(exp({a}*x) - 1) * sin({b}*x)] / [1 - cos({c}*x)]。",
+        "param_space": {
+          "a": [
+            1,
+            2,
+            3
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "c": [
+            1,
+            2
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.seq_monotone_bound",
+    "parent_node_id": "math1.calculus.sequence_limit_continuity",
+    "title": "递推数列单调有界准则与正不动点求解",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第一章 函数、极限、连续",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "math1.calculus.limit_equiv_taylor"
+    ],
+    "tags": [
+      "数列极限",
+      "单调有界",
+      "证明计算"
+    ],
+    "key_points": [
+      "先由不动点方程 A = f(A) 猜出极限值与上下界，再归纳证明单调性与有界性",
+      "对 x_{n+1} = sqrt(c + a x_n) (a>0, c>0)，极限为方程 x^2 - ax - c = 0 的正根",
+      "仅证明有界且单调递增/递减后，才能对递推式两端取极限"
+    ],
+    "common_traps": [
+      "未证明数列极限存在就直接对递推关系两端取极限解方程",
+      "二次求根公式漏除 2 或漏乘判别式里的 4"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(a + sqrt(a**2 + 4 * c)) / 2",
+      "latex": "\\lim_{n\\to\\infty} x_n = \\frac{a+\\sqrt{a^2+4c}}{2}",
+      "variables": {
+        "a": "线性系数 (a > 0)",
+        "c": "根号内正数常数项 (c > 0)"
+      },
+      "boundary_conditions": [
+        "x_1 > 0 且 x_{n+1} = sqrt(c + a*x_n)",
+        "极限为正根"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(a + sqrt(a**2 + [MISSING] * c)) / 2",
+        "note": "记得二次求根判别式是 a^2 + k*c，但忘记 c 前面的常数系数"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(a + sqrt(a**2 + c)) / 2",
+        "trap_name": "二次方程求根公式判别式漏乘 4",
+        "note": "误把 x^2 - a*x - c = 0 的正根判别式记成 a^2 + c。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.seq_monotone_bound.v1",
+        "prompt_template": "已知 x_1 > 0 且递推数列满足 x_{{n+1}} = sqrt({c} + {a}*x_n)，证明收敛并求极限 lim x_n。",
+        "param_space": {
+          "a": [
+            1,
+            2,
+            3
+          ],
+          "c": [
+            2,
+            6,
+            12
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.discontinuity_ivt",
+    "parent_node_id": "math1.calculus.sequence_limit_continuity",
+    "title": "分段函数间断点单侧极限与跳跃高度",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第一章 函数、极限、连续",
+    "exam_weight": 2.5,
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "math1.calculus.limit_equiv_taylor"
+    ],
+    "tags": [
+      "连续性",
+      "间断点",
+      "零点定理"
+    ],
+    "key_points": [
+      "第一类间断点要求左右极限均存在，若左极限不等于右极限则为跳跃间断点",
+      "跳跃高度为 |f(x0+) - f(x0-)|，分段点两侧需分别代入对应分支求极限",
+      "闭区间连续函数零点定理常用于验证至少存在一个实根"
+    ],
+    "common_traps": [
+      "求 x->0- 左极限时漏掉分段表达式里的常数偏置项或错记 cos(0)=0",
+      "把可去间断点（左右极限相等）与跳跃间断点（左右极限不等）混淆"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "Abs(a - (b + c))",
+      "latex": "|f(0^+)-f(0^-)| = |a-(b+c)|",
+      "variables": {
+        "a": "右侧极限 (exp(a*x)-1)/x 的系数",
+        "b": "左侧 b*cos(x) 系数",
+        "c": "左侧常数项"
+      },
+      "boundary_conditions": [
+        "x > 0 时 f(x) = (exp(a*x)-1)/x",
+        "x <= 0 时 f(x) = b*cos(x) + c"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "Abs(a - ([MISSING] + c))",
+        "note": "模糊记得右极限为 a，但左侧 cos(0) 贡献的项不确定"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "Abs(a - b)",
+        "trap_name": "计算单侧极限漏掉常数项 c",
+        "note": "算 x->0- 极限时忘记加上分段表达式中的常数 c。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.discontinuity_ivt.v1",
+        "prompt_template": "设 x>0 时 f(x)=(exp({a}*x)-1)/x，x<=0 时 f(x)={b}*cos(x)+{c}，求 x=0 处的跳跃高度 |f(0+)-f(0-)|。",
+        "param_space": {
+          "a": [
+            2,
+            4
+          ],
+          "b": [
+            1,
+            3
+          ],
+          "c": [
+            1,
+            2
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.diff_def_symmetric",
+    "parent_node_id": "math1.calculus.diff_concept_calc",
+    "title": "导数定义广义差商系数与可导性判定",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第二章 一元函数微分学",
+    "exam_weight": 2.0,
+    "difficulty_base": 4.8,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "math1.calculus.limit_equiv_taylor"
+    ],
+    "tags": [
+      "导数定义",
+      "一动一定",
+      "基础高频"
+    ],
+    "key_points": [
+      "可导必连续，且导数定义须满足“一动点一定点”及左右导数存在且相等",
+      "当 f(x) 在 x0 处可导时，lim_{h->0} [f(x0+ah)-f(x0-bh)]/h = (a+b)f'(x0)",
+      "对称差商存在但未说明可导时，不能反推 f'(x0) 存在"
+    ],
+    "common_traps": [
+      "把 [f(x0+ah)-f(x0-bh)]/h 的系数误算为 a - b 而非 a + b",
+      "忽略绝对值或分段点处左右导数不一致导致不可导"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(a + b) * d",
+      "latex": "\\lim_{h\\to 0}\\frac{f(x_0+ah)-f(x_0-bh)}{h}=(a+b)f'(x_0)",
+      "variables": {
+        "a": "正向步长倍率",
+        "b": "负向步长倍率",
+        "d": "已知导数值 f'(x_0)"
+      },
+      "boundary_conditions": [
+        "f(x) 在 x_0 处可导"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(a + [MISSING]) * d",
+        "note": "记得要乘导数值 d，但负向步长增量 b 的符号和系数出现模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(a - b) * d",
+        "trap_name": "导数差商增量符号相减出错",
+        "note": "误把 f(x0+ah) - f(x0-bh) 的总跨度步长记成 (a - b)h。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.diff_def_symmetric.v1",
+        "prompt_template": "已知 f(x) 在 x_0 处可导且 f'(x_0)={d}，求 lim_{{h->0}} [f(x_0+{a}*h) - f(x_0-{b}*h)] / h。",
+        "param_space": {
+          "a": [
+            1,
+            2,
+            3
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "d": [
+            2,
+            3,
+            5
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.diff_parametric_second",
+    "parent_node_id": "math1.calculus.diff_concept_calc",
+    "title": "参数方程一阶与二阶导数公式",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第二章 一元函数微分学",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.2,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "math1.calculus.diff_def_symmetric"
+    ],
+    "tags": [
+      "参数方程",
+      "二阶导数",
+      "必会计算"
+    ],
+    "key_points": [
+      "参数方程一阶导 dy/dx = y'_t / x'_t (x'_t != 0)",
+      "二阶导 d^2y/dx^2 = [d(y'_t/x'_t)/dt] / x'_t = (y''_t x'_t - y'_t x''_t) / (x'_t)^3",
+      "反函数二阶导 d^2x/dy^2 = -y'' / (y')^3 同样源于链式法则再除以 dx/dy"
+    ],
+    "common_traps": [
+      "求参数方程二阶导时漏再除以一次 x'_t，分母错写成 (x'_t)^2",
+      "商的求导法则分子减号顺序颠倒导致整体符号反号"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(v2 * u1 - v1 * u2) / u1**3",
+      "latex": "\\frac{d^2 y}{dx^2}=\\frac{y''_t x'_t - y'_t x''_t}{(x'_t)^3}",
+      "variables": {
+        "u1": "x 对参数 t 的一阶导 x'_t (u1 != 0)",
+        "u2": "x 对参数 t 的二阶导 x''_t",
+        "v1": "y 对参数 t 的一阶导 y'_t",
+        "v2": "y 对参数 t 的二阶导 y''_t"
+      },
+      "boundary_conditions": [
+        "x'_t != 0",
+        "x(t), y(t) 在对应点二阶可导"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(v2 * u1 - v1 * u2) / u1**[MISSING]",
+        "note": "记得分子是商的求导形式，但分母 u1 的幂次在 2 次和 3 次间拿不准"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(v2 * u1 - v1 * u2) / u1**2",
+        "trap_name": "参数方程二阶导漏除以 dx/dt",
+        "note": "只对 y'_t/x'_t 关于 t 求了商导，忘记链式法则再除以 u1。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.diff_parametric_second.v1",
+        "prompt_template": "参数方程某点处 x'_t={u1}, x''_t={u2}, y'_t={v1}, y''_t={v2}，求该点二阶导数 d^2y/dx^2。",
+        "param_space": {
+          "u1": [
+            1,
+            2
+          ],
+          "u2": [
+            1,
+            3
+          ],
+          "v1": [
+            2,
+            4
+          ],
+          "v2": [
+            1,
+            5
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.diff_leibniz_higher",
+    "parent_node_id": "math1.calculus.diff_concept_calc",
+    "title": "莱布尼茨公式求乘积函数 n 阶导数",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第二章 一元函数微分学",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.4,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "math1.calculus.diff_def_symmetric"
+    ],
+    "tags": [
+      "高阶导数",
+      "莱布尼茨公式",
+      "填空高频"
+    ],
+    "key_points": [
+      "莱布尼茨公式 (uv)^{(n)} = sum_{k=0}^n C(n,k) u^{(k)} v^{(n-k)}",
+      "挑选多项式作为 u 可在求导 2~3 次后截断为 0，极大简化高阶导计算",
+      "含 (ax+b)e^{kx} 在 x=0 处的 n 阶导等于 a*n*k^{n-1} + b*k^n"
+    ],
+    "common_traps": [
+      "漏乘组合数系数 C(n, 1) = n",
+      "对 (ax+b) 求 0 阶导和 1 阶导时混淆 k^{n} 与 k^{n-1} 的指数次幂"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "a * n * k**(n - 1) + b * k**n",
+      "latex": "f^{(n)}(0) = a n k^{n-1} + b k^n",
+      "variables": {
+        "a": "一次项系数",
+        "b": "常数项",
+        "k": "指数参数",
+        "n": "求导阶数 (n >= 2)"
+      },
+      "boundary_conditions": [
+        "f(x) = (a*x + b)*exp(k*x)",
+        "求 x=0 处的 n 阶导数"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "a * n * k**(n - 1) + [MISSING]",
+        "note": "记得第一项含 n 倍，但对 x=0 代入常数项 b 的高阶导贡献记忆模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "a * k**(n - 1) + b * k**n",
+        "trap_name": "莱布尼茨公式遗漏组合数系数 n",
+        "note": "展开 (uv)^(n) 时第一项漏乘组合系数 C(n,1)=n。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.diff_leibniz_higher.v1",
+        "prompt_template": "设 f(x) = ({a}*x + {b}) * exp({k}*x)，利用莱布尼茨公式求 f^({n})(0) 的值。",
+        "param_space": {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            1,
+            3
+          ],
+          "k": [
+            2,
+            3
+          ],
+          "n": [
+            3,
+            4,
+            5
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.rolle_aux_function",
+    "parent_node_id": "math1.calculus.mean_value_theorems",
+    "title": "罗尔与柯西中值定理中值点精确求解",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第二章 一元函数微分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 8.2,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "math1.calculus.diff_def_symmetric",
+      "math1.calculus.seq_monotone_bound"
+    ],
+    "tags": [
+      "中值定理",
+      "罗尔定理",
+      "证明压轴"
+    ],
+    "key_points": [
+      "罗尔定理辅助函数构造口诀：把证明结论中的 xi 替换为 x，再用积分因子反推原函数",
+      "柯西中值定理 [f(b)-f(a)]/[g(b)-g(a)] = f'(xi)/g'(xi) 要求 g'(x) != 0",
+      "对 f(x)=x^3, g(x)=x^2 在 [a, b] 上应用柯西定理可得 xi = 2(b^2+ab+a^2)/[3(a+b)]"
+    ],
+    "common_traps": [
+      "书写中值定理证明时遗漏闭区间连续、开区间可导前提条件",
+      "柯西中值导数比值 f'/g' 分子分母顺序写反"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "2 * (b**2 + a * b + a**2) / (3 * (a + b))",
+      "latex": "\\xi = \\frac{2(b^2+ab+a^2)}{3(a+b)}",
+      "variables": {
+        "a": "区间左端点 (a > 0)",
+        "b": "区间右端点 (b > a)"
+      },
+      "boundary_conditions": [
+        "0 < a < b",
+        "f(x)=x^3, g(x)=x^2 在 [a, b] 上满足柯西中值定理"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "2 * (b**2 + [MISSING] + a**2) / (3 * (a + b))",
+        "note": "记得约去 (b-a) 后分子还有一项交叉乘积项，但不确定具体形式"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "3 * (b**2 + a * b + a**2) / (2 * (a + b))",
+        "trap_name": "柯西中值定理导数比值分子分母颠倒",
+        "note": "把 f'(xi)/g'(xi) = 3*xi/2 误倒置为 2*xi/3。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.rolle_aux_function.v1",
+        "prompt_template": "对 f(x)=x^3 与 g(x)=x^2 在区间 [{a}, {b}] 上应用柯西中值定理，求唯一中值点 xi。",
+        "param_space": {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            3,
+            4,
+            5
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.taylor_lagrange_rem",
+    "parent_node_id": "math1.calculus.mean_value_theorems",
+    "title": "带拉格朗日余项的泰勒展开与二阶导下界估计",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第二章 一元函数微分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 9.0,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "math1.calculus.rolle_aux_function"
+    ],
+    "tags": [
+      "泰勒中值定理",
+      "高阶导证明",
+      "压轴题"
+    ],
+    "key_points": [
+      "题目同时出现高阶导数与端点值时，首选在区间中点或最值点做带拉格朗日余项的泰勒展开",
+      "已知 f(0)=f(a)=0 且极小值处 f(c)=-d，在 c 处向端点 0 与 a 展开可直接消去一阶导项 f'(c)=0",
+      "利用 min(c^2, (a-c)^2) <= (a/2)^2 得 f''(xi) >= 2d / (a/2)^2 = 8d / a^2"
+    ],
+    "common_traps": [
+      "泰勒展开区间半长 (a/2)^2 时忘记乘 2! 因子导致下界算成 4d/a^2",
+      "死磕罗尔辅助函数而未想到在极值点处泰勒展开消去一阶导数"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "8 * d / a**2",
+      "latex": "f''(\\xi) \\ge \\frac{8d}{a^2}",
+      "variables": {
+        "d": "函数在区间内最小值的绝对值 (d > 0)",
+        "a": "区间长度 (a > 0)"
+      },
+      "boundary_conditions": [
+        "f(0)=f(a)=0 且在 [0,a] 二阶可导",
+        "min f = -d"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING] * d / a**2",
+        "note": "记得二阶导下界与 d/a^2 成正比，但忘记最坏中点半长平方与 2! 合并后的系数"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "4 * d / a**2",
+        "trap_name": "泰勒余项分母漏乘 2! 因子",
+        "note": "把 f(x)-f(c) = (1/2)f''(xi)(x-c)^2 中的 1/2 遗漏，错得 4d/a^2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.taylor_lagrange_rem.v1",
+        "prompt_template": "设 f(x) 在 [0, {a}] 二阶可导，f(0)=f({a})=0 且 min f(x) = -{d}，求保证存在 xi 使 f''(xi) >= M 的最优下界 M。",
+        "param_space": {
+          "d": [
+            1,
+            2,
+            3
+          ],
+          "a": [
+            1,
+            2,
+            4
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.cauchy_double_mvt",
+    "parent_node_id": "math1.calculus.mean_value_theorems",
+    "title": "对数均值与双中值区间切分技巧",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第二章 一元函数微分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 8.6,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "math1.calculus.rolle_aux_function"
+    ],
+    "tags": [
+      "双中值",
+      "柯西中值",
+      "证明技巧"
+    ],
+    "key_points": [
+      "双中值问题常拆分原区间 [a, b] 为 [a, c] 与 [c, b] 或先柯西再拉格朗日",
+      "对 f(x)=ln x 与 g(x)=1/x 在 [a, b] 用柯西定理，得出对数均值 xi = ab(ln b - ln a)/(b - a)",
+      "证明不等式时常用几何平均 < 对数平均 < 算术平均链"
+    ],
+    "common_traps": [
+      "同一区间上两次直接使用拉格朗日定理却不能保证两个中值点不相等",
+      "化简 1/b - 1/a = -(b-a)/(ab) 时分母漏写乘积 ab 错写为 a+b"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(a * b * log(b / a)) / (b - a)",
+      "latex": "\\xi = \\frac{ab\\ln(b/a)}{b-a}",
+      "variables": {
+        "a": "正区间左端点 (0 < a < b)",
+        "b": "正区间右端点"
+      },
+      "boundary_conditions": [
+        "0 < a < b",
+        "对 ln(x) 与 1/x 应用柯西中值定理"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "([MISSING] * b * log(b / a)) / (b - a)",
+        "note": "记得分子含对数比 log(b/a) 与端点乘积项，但丢失了一侧端点变量"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(a + b) * log(b / a) / (b - a)",
+        "trap_name": "分母通分 1/b - 1/a 错记乘积为和",
+        "note": "误把 1/b - 1/a 化简成 (a-b)/(a+b)，得到错误的算术和系数。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.cauchy_double_mvt.v1",
+        "prompt_template": "对 f(x)=ln(x) 与 g(x)=1/x 在 [{a}, {b}] 上应用柯西中值定理，求满足定理的中值 xi。",
+        "param_space": {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            3,
+            4,
+            6
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.asymptote_oblique",
+    "parent_node_id": "math1.calculus.diff_geometry_extrema",
+    "title": "曲线铅直、水平与斜渐近线求解",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第二章 一元函数微分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 5.2,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "math1.calculus.diff_def_symmetric"
+    ],
+    "tags": [
+      "渐近线",
+      "有理分式",
+      "高频小题"
+    ],
+    "key_points": [
+      "渐近线排查顺序：铅直（无穷间断点）-> 水平（分 x->+∞ 与 x->-∞）-> 斜渐近线",
+      "斜渐近线 y = kx + b 中 k = lim f(x)/x，b = lim [f(x) - kx]（仅在无水平渐近线方向求解）",
+      "有理函数 (ax^2 + cx + d)/(x + p) 做长除法立得斜渐近线截距 b = c - ap"
+    ],
+    "common_traps": [
+      "计算 b = lim [f(x) - kx] 时通分符号弄反，误算成 c + ap",
+      "忽略 x->+∞ 与 x->-∞ 两侧可能存在不同渐近线（尤其含 e^x, arctan x, |x|）"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "c - a * p",
+      "latex": "b = \\lim_{x\\to\\infty}\\left(\\frac{ax^2+cx+d}{x+p}-ax\\right) = c - ap",
+      "variables": {
+        "a": "分子二次项系数",
+        "c": "分子一次项系数",
+        "p": "分母常数偏移量"
+      },
+      "boundary_conditions": [
+        "x -> infinity",
+        "y = a*x + b 为斜渐近线"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "c - [MISSING] * p",
+        "note": "记得截距由 c 减去某项构成，但漏掉了二次项系数 a"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "c + a * p",
+        "trap_name": "减 kx 通分符号错误",
+        "note": "计算 f(x) - a*x 通分时把 -a*p*x 的符号搞反成 +a*p*x。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.asymptote_oblique.v1",
+        "prompt_template": "求曲线 y = ({a}*x^2 + {c}*x + 5) / (x + {p}) 的斜渐近线 y = k*x + b 在 y 轴上的截距 b。",
+        "param_space": {
+          "a": [
+            1,
+            2,
+            3
+          ],
+          "c": [
+            2,
+            5
+          ],
+          "p": [
+            1,
+            2,
+            4
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.curvature_radius",
+    "parent_node_id": "math1.calculus.diff_geometry_extrema",
+    "title": "数一专属平面曲线曲率与曲率半径公式",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第二章 一元函数微分学",
+    "exam_weight": 3.0,
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "math1.calculus.diff_def_symmetric"
+    ],
+    "tags": [
+      "数一专属",
+      "曲率半径",
+      "高频填空"
+    ],
+    "key_points": [
+      "直角坐标下曲率公式 K = |y''| / (1 + y'^2)^{3/2}，曲率半径 R = 1 / K",
+      "曲率圆圆心在凹侧法线上，半径等于曲率半径 R",
+      "参数方程曲率公式分子为 |x'y'' - y'x''|，分母为 (x'^2 + y'^2)^{3/2}"
+    ],
+    "common_traps": [
+      "把分母/分子幂次 (1 + y'^2)^{3/2} 误记为 (1 + y'^2)^{1/2}",
+      "忘记对二阶导 y2 取绝对值导致曲率半径算出负数"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(1 + y1**2)**Rational(3, 2) / Abs(y2)",
+      "latex": "R = \\frac{(1+y'^2)^{3/2}}{|y''|}",
+      "variables": {
+        "y1": "该点一阶导数值 y'",
+        "y2": "该点非零二阶导数值 y'' (y2 != 0)"
+      },
+      "boundary_conditions": [
+        "y2 != 0",
+        "直角坐标显函数曲率半径公式"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(1 + y1**2)**[MISSING] / Abs(y2)",
+        "note": "记得弧长微分因子含有 (1+y'^2) 的分数次幂，但指数是 1/2 还是 3/2 记混了"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(1 + y1**2)**Rational(1, 2) / Abs(y2)",
+        "trap_name": "曲率半径指数 3/2 误记为 1/2",
+        "note": "把弧长与倾角求导合成的 3/2 次幂错记成单纯弧长微元 1/2 次幂。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.curvature_radius.v1",
+        "prompt_template": "已知曲线在某点处切线斜率 y'={y1}，二阶导数 y''={y2}，求该点处的曲率半径 R。",
+        "param_space": {
+          "y1": [
+            0,
+            1,
+            2
+          ],
+          "y2": [
+            1,
+            2,
+            -4
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.integral_parts_exp_trig",
+    "parent_node_id": "math1.calculus.indefinite_integral",
+    "title": "指数三角乘积型分部积分回代公式",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第三章 一元函数积分学",
+    "exam_weight": 3.0,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 14.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "math1.calculus.diff_def_symmetric"
+    ],
+    "tags": [
+      "分部积分",
+      "回代法",
+      "计算核心"
+    ],
+    "key_points": [
+      "分部积分 u 选取顺序遵从“反对幂指三”，指数与三角相乘连续两次分部构造循环方程",
+      "∫ e^{ax}sin(bx) dx = e^{ax}[a sin(bx) - b cos(bx)] / (a^2 + b^2) + C",
+      "定积分代入上下限 [0, t] 时，下限 x=0 处贡献 +b/(a^2+b^2)"
+    ],
+    "common_traps": [
+      "两次分部积分后 cos(bx) 前的负号记成正号",
+      "求定积分时忘记代入下限 x=0 时的非零值 -b/(a^2+b^2)"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(exp(a * t) * (a * sin(b * t) - b * cos(b * t)) + b) / (a**2 + b**2)",
+      "latex": "\\int_0^t e^{ax}\\sin(bx)\\,dx = \\frac{e^{at}(a\\sin(bt)-b\\cos(bt))+b}{a^2+b^2}",
+      "variables": {
+        "a": "指数衰减/增长率",
+        "b": "正弦角频率",
+        "t": "积分上限"
+      },
+      "boundary_conditions": [
+        "a^2 + b^2 > 0",
+        "连续两次分部积分回代"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(exp(a * t) * (a * sin(b * t) - [MISSING]) + b) / (a**2 + b**2)",
+        "note": "记得分母为 a^2+b^2 且含 a*sin(bt)，但减号后的余弦项记忆缺失"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(exp(a * t) * (a * sin(b * t) + b * cos(b * t)) - b) / (a**2 + b**2)",
+        "trap_name": "两次分部积分余弦项符号反转",
+        "note": "套用公式时错将 -b*cos(bt) 记成 +b*cos(bt) 且下限符号随之颠倒。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.integral_parts_exp_trig.v1",
+        "prompt_template": "利用两次分部积分回代计算定积分 int_0^{t} exp({a}*x)*sin({b}*x) dx。",
+        "param_space": {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "t": [
+            1,
+            2
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.integral_rational_decomp",
+    "parent_node_id": "math1.calculus.indefinite_integral",
+    "title": "有理函数部分分式拆分与反正切积分",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第三章 一元函数积分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.0,
+    "estimated_learn_hours": 14.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "math1.calculus.diff_def_symmetric"
+    ],
+    "tags": [
+      "有理函数积分",
+      "基础公式",
+      "凑微分"
+    ],
+    "key_points": [
+      "真分式分解为一次因式与不可约二次因式，配方法配合 ln|.| 与 arctan 积分",
+      "核心标准公式：∫ dx/(x^2 + a^2) = (1/a) arctan(x/a) + C",
+      "定积分 ∫_0^t dx/(x^2 + a^2) = (1/a) arctan(t/a)"
+    ],
+    "common_traps": [
+      "套用 ∫ dx/(x^2+a^2) 时漏乘最前面的 1/a 系数（尤其 a != 1 时高频丢分）",
+      "部分分式通分求待定系数时遗漏交叉项系数对比"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "atan(t / a) / a",
+      "latex": "\\int_0^t \\frac{dx}{x^2+a^2}=\\frac{1}{a}\\arctan\\left(\\frac{t}{a}\\right)",
+      "variables": {
+        "a": "正尺度参数 (a > 0)",
+        "t": "积分上限"
+      },
+      "boundary_conditions": [
+        "a > 0",
+        "x=0 时 arctan(0)=0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "atan(t / a) / [MISSING]",
+        "note": "记得结果是 arctan(t/a) 的倍数，但忘记前面除的是 a 还是 a^2"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "atan(t / a)",
+        "trap_name": "基本积分公式漏乘 1/a",
+        "note": "直接套用 1/(1+x^2) 的原函数 arctan(t/a) 而漏除系数 a。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.integral_rational_decomp.v1",
+        "prompt_template": "计算定积分 int_0^{t} 1 / (x^2 + {a}^2) dx 的精确值。",
+        "param_space": {
+          "a": [
+            2,
+            3,
+            4
+          ],
+          "t": [
+            1,
+            2,
+            3
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.def_int_leibniz_upper",
+    "parent_node_id": "math1.calculus.definite_improper_integral",
+    "title": "变上限积分求导与上下限复合链式法则",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第三章 一元函数积分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.4,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "math1.calculus.integral_rational_decomp",
+      "math1.calculus.limit_equiv_taylor"
+    ],
+    "tags": [
+      "变上限积分",
+      "链式法则",
+      "核心考点"
+    ],
+    "key_points": [
+      "变限积分求导公式：[∫_{phi(x)}^{psi(x)} f(t)dt]' = f(psi(x))psi'(x) - f(phi(x))phi'(x)",
+      "当被积函数内部同时含有求导变量 x 时，必须先换元 u = x - t 拆出再求导",
+      "连续函数的变上限积分必可导，且奇函数的偶次对称变限积分呈奇偶规律"
+    ],
+    "common_traps": [
+      "代入上下限后漏乘复合限函数的导数因子 psi'(x) 与 phi'(x)",
+      "被积函数含 x 时未先做变量替换就直接代入上限求导"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(2 * k * u) / (1 + k**2 * u**4) - 1 / (1 + u**2)",
+      "latex": "F'(u)=\\frac{2ku}{1+k^2 u^4}-\\frac{1}{1+u^2}",
+      "variables": {
+        "k": "上限二次项系数",
+        "u": "求导目标点 x=u"
+      },
+      "boundary_conditions": [
+        "F(x) = int_{x}^{k*x^2} 1/(1+t^2) dt",
+        "对上下限分别应用链式求导"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "([MISSING] * k * u) / (1 + k**2 * u**4) - 1 / (1 + u**2)",
+        "note": "记得上限求导后要乘上限导数，但系数 2 记不清"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "1 / (1 + k**2 * u**4) - 1 / (1 + u**2)",
+        "trap_name": "变限积分求导漏乘上下限导数因子",
+        "note": "仅把上限 k*u^2 代入被积函数，忘记乘上限导数 2*k*u。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.def_int_leibniz_upper.v1",
+        "prompt_template": "设变限积分 F(x) = int_{{x}}^{{{k}*x^2}} 1/(1+t^2) dt，求其在 x={u} 处的导数值 F'({u})。",
+        "param_space": {
+          "k": [
+            1,
+            2,
+            3
+          ],
+          "u": [
+            1,
+            2
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.improper_p_convergence",
+    "parent_node_id": "math1.calculus.definite_improper_integral",
+    "title": "无穷限反常积分敛散性与 p-积分计算",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第三章 一元函数积分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.6,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "math1.calculus.integral_rational_decomp"
+    ],
+    "tags": [
+      "反常积分",
+      "p积分",
+      "高频小题"
+    ],
+    "key_points": [
+      "无穷限 ∫_a^{+∞} dx/x^p 当 p > 1 时收敛于 a^{1-p}/(p-1)，p <= 1 时发散",
+      "无界瑕点 ∫_a^b dx/(x-a)^q 当 q < 1 时收敛，q >= 1 时发散",
+      "若区间内部隐含瑕点，严禁直接套用牛顿-莱布尼茨公式，须先拆分为多段反常积分"
+    ],
+    "common_traps": [
+      "代入无穷上限后计算反常积分结果符号弄反（分母写成 1-p 而非 p-1）",
+      "混淆无穷限收敛条件 (p>1) 与瑕积分收敛条件 (q<1)"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(c * a**(1 - p)) / (p - 1)",
+      "latex": "\\int_a^{+\\infty}\\frac{c}{x^p}\\,dx = \\frac{c a^{1-p}}{p-1}\\ (p>1)",
+      "variables": {
+        "a": "正下限 (a > 0)",
+        "c": "被积常数分子",
+        "p": "幂指数 (p > 1)"
+      },
+      "boundary_conditions": [
+        "a > 0 且 p > 1",
+        "无穷限反常积分收敛"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(c * a**(1 - p)) / ([MISSING] - 1)",
+        "note": "记得结果正比于 a^{1-p}，但分母中的幂指数关系写模糊了"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(c * a**(1 - p)) / (1 - p)",
+        "trap_name": "无穷上限牛顿-莱布尼茨代值正负号反号",
+        "note": "把下限代入时的负号漏掉，导致分母错成 1-p 算出负值。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.improper_p_convergence.v1",
+        "prompt_template": "计算收敛的无穷限反常积分 int_{{{a}}}^{{+infinity}} ({c} / x^{p}) dx。",
+        "param_space": {
+          "a": [
+            1,
+            2
+          ],
+          "c": [
+            3,
+            6
+          ],
+          "p": [
+            2,
+            3,
+            4
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.solid_revolution_vol",
+    "parent_node_id": "math1.calculus.definite_improper_integral",
+    "title": "定积分微元法与旋转体体积（圆盘法/柱壳法）",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第三章 一元函数积分学",
+    "exam_weight": 3.0,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "math1.calculus.integral_rational_decomp"
+    ],
+    "tags": [
+      "定积分应用",
+      "旋转体体积",
+      "柱壳法"
+    ],
+    "key_points": [
+      "绕 y 轴旋转（柱壳法）：V_y = ∫_a^b 2π |x| |f(x)| dx",
+      "绕 x 轴旋转（圆盘法）：V_x = ∫_a^b π [f(x)]^2 dx",
+      "绕平行于坐标轴直线 x=x0 或 y=y0 旋转时，半径必须改写为 |x-x0| 或 |y-y0|"
+    ],
+    "common_traps": [
+      "柱壳法积分 2π x * kx^2 = 2πk x^3 后忘记除以 4 而写成 πk r^4",
+      "混淆绕 x 轴和绕 y 轴旋转的微元半径与积分变量"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "Rational(1, 2) * pi * k * r**4",
+      "latex": "V_y = \\int_0^r 2\\pi x(kx^2)\\,dx = \\frac{1}{2}\\pi k r^4",
+      "variables": {
+        "k": "抛物线开口系数 (k > 0)",
+        "r": "右边界横坐标 (r > 0)"
+      },
+      "boundary_conditions": [
+        "由 y=k*x^2, y=0, x=r 围成区域绕 y 轴旋转"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING] * pi * k * r**4",
+        "note": "记得体积与 pi*k*r^4 成正比，但柱壳法积分后的有理系数模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "pi * k * r**4",
+        "trap_name": "柱壳法漏掉 1/2 系数",
+        "note": "套柱壳法 2*pi 系数后积分 x^3 误按 1/2 而非 1/4 计算，得到 pi*k*r^4。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.solid_revolution_vol.v1",
+        "prompt_template": "求由曲线 y={k}*x^2、直线 y=0 与 x={r} 围成的平面图形绕 y 轴旋转一周所得旋转体体积。",
+        "param_space": {
+          "k": [
+            1,
+            2,
+            3
+          ],
+          "r": [
+            1,
+            2,
+            3
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.ode_first_order_linear",
+    "parent_node_id": "math1.calculus.ode_methods",
+    "title": "一阶线性非齐次微分方程积分因子通解",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第八章 常微分方程",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.5,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "math1.calculus.integral_parts_exp_trig"
+    ],
+    "tags": [
+      "微分方程",
+      "一阶线性",
+      "必会公式"
+    ],
+    "key_points": [
+      "标准型 y' + P(x)y = Q(x) 通解公式：y = e^{-∫Pdx}[∫Q e^{∫Pdx}dx + C]",
+      "常系数情形 y' + py = q 与 y(0)=y0 的初值特解为 (y0 - q/p)e^{-pt} + q/p",
+      "伯努利方程 y' + P(x)y = Q(x)y^n 须同除 y^n 并令 z = y^{1-n} 线性化"
+    ],
+    "common_traps": [
+      "积分因子 e^{-∫Pdx} 与 e^{∫Pdx} 指数正负号记反",
+      "代入初始条件 y(0)=y0 求常数 C 时忘记减去特解常数 q/p"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(y_0 - q / p) * exp(-p * t) + q / p",
+      "latex": "y(t) = \\left(y_0-\\frac{q}{p}\\right)e^{-pt}+\\frac{q}{p}",
+      "variables": {
+        "p": "一阶线性项非零系数 (p != 0)",
+        "q": "右端常自由项",
+        "y_0": "初值 y(0)",
+        "t": "求值时刻"
+      },
+      "boundary_conditions": [
+        "p != 0",
+        "满足初值问题 y' + p*y = q, y(0) = y_0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(y_0 - q / p) * exp(-[MISSING] * t) + q / p",
+        "note": "记得特解渐近趋近于 q/p，但衰减指数里的系数 p 记模糊了"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(y_0 - q / p) * exp(p * t) + q / p",
+        "trap_name": "一阶线性方程通解指数负号遗漏",
+        "note": "把积分因子通解里的 e^{-p*t} 误记为 e^{p*t}。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.ode_first_order_linear.v1",
+        "prompt_template": "求解微分方程初值问题 y' + {p}*y = {q}, y(0) = {y_0} 在 x={t} 处的函数值 y({t})。",
+        "param_space": {
+          "p": [
+            1,
+            2
+          ],
+          "q": [
+            2,
+            4
+          ],
+          "y_0": [
+            0,
+            3
+          ],
+          "t": [
+            1,
+            2
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.ode_second_const_char",
+    "parent_node_id": "math1.calculus.ode_methods",
+    "title": "二阶常系数线性微分方程重根通解与初值",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第八章 常微分方程",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.0,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "math1.calculus.ode_first_order_linear"
+    ],
+    "tags": [
+      "二阶常系数",
+      "特征根",
+      "初值问题"
+    ],
+    "key_points": [
+      "特征方程有二重实根 r 时，齐次通解为 (C1 + C2 x) e^{rx}",
+      "共轭复根 alpha ± i beta 时，通解为 e^{alpha x}(C1 cos(beta x) + C2 sin(beta x))",
+      "由 y(0)=c1, y'(0)=v0 解得重根特解系数 C2 = v0 - r*c1"
+    ],
+    "common_traps": [
+      "求导 y'(0) 确定 C2 时忘记乘积求导对 e^{rt} 求导产生的 r*c1 项",
+      "二阶非齐次设特解时忘记根据自由项指数是否为特征根重数补乘 x^k"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(c_1 + (v_0 - r * c_1) * t) * exp(r * t)",
+      "latex": "y(t) = \\left[c_1+(v_0-r c_1)t\\right]e^{rt}",
+      "variables": {
+        "c_1": "初值 y(0)",
+        "v_0": "初值导数 y'(0)",
+        "r": "二重特征根",
+        "t": "目标时刻"
+      },
+      "boundary_conditions": [
+        "特征方程 (lambda - r)^2 = 0 有二重实根 r"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(c_1 + (v_0 - r * c_1) * [MISSING]) * exp(r * t)",
+        "note": "记得指数前有关于 t 的一次项，但重根补充的因子 t 遗漏"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(c_1 + v_0 * t) * exp(r * t)",
+        "trap_name": "初值代入漏减 r*c_1",
+        "note": "误把 y'(0) 直接当成 C2 系数，漏掉 r*c_1*e^{rt} 的导数贡献。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.ode_second_const_char.v1",
+        "prompt_template": "已知二阶常系数齐次方程特征方程有二重根 r={r}，且 y(0)={c_1}, y'(0)={v_0}，求 y({t})。",
+        "param_space": {
+          "c_1": [
+            1,
+            2
+          ],
+          "v_0": [
+            2,
+            5
+          ],
+          "r": [
+            1,
+            -1
+          ],
+          "t": [
+            1,
+            2
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.ode_euler_reduction",
+    "parent_node_id": "math1.calculus.ode_methods",
+    "title": "数一专属欧拉方程变换与重根通解",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第八章 常微分方程",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.5,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "math1.calculus.ode_second_const_char"
+    ],
+    "tags": [
+      "数一专属",
+      "欧拉方程",
+      "变量代换"
+    ],
+    "key_points": [
+      "欧拉方程 x^2 y'' + a x y' + b y = f(x) (x>0) 令 x=e^t 化为常系数方程",
+      "算子对应关系：xD = D_t，x^2 D^2 = D_t(D_t - 1)，特征方程为 r(r-1)+ar+b=0",
+      "若特征方程有二重根 k 且 y(1)=c1, y'(1)=v1，通解回代为 x^k[c1 + (v1 - k*c1)ln x]"
+    ],
+    "common_traps": [
+      "重根项 C2*t*e^{kt} 回代时把 t=ln x 误写成 x 而非 ln x",
+      "把特征方程误记为 r^2 + a*r + b = 0，忘记 x^2 y'' 产生的是 r(r-1)"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "x**k * (c_1 + (v_1 - k * c_1) * log(x))",
+      "latex": "y(x)=x^k\\left[c_1+(v_1-k c_1)\\ln x\\right]",
+      "variables": {
+        "k": "欧拉特征方程二重根",
+        "c_1": "初值 y(1)",
+        "v_1": "初值导数 y'(1)",
+        "x": "正自变量 (x > 0)"
+      },
+      "boundary_conditions": [
+        "x > 0",
+        "令 x = exp(t) 后特征方程有二重根 k"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "x**k * (c_1 + (v_1 - k * c_1) * [MISSING])",
+        "note": "记得欧拉方程重根要乘对数因子，但对自变量是否取 ln 记模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "x**k * (c_1 + (v_1 - k * c_1) * x)",
+        "trap_name": "欧拉方程重根因子未回代为 ln x",
+        "note": "把常系数特征根的 t 因子直接写成了 x，忘记代换关系 t = ln x。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.ode_euler_reduction.v1",
+        "prompt_template": "欧拉方程特征方程有二重根 k={k}，且满足 y(1)={c_1}, y'(1)={v_1}，求 y({x}) (x>0)。",
+        "param_space": {
+          "k": [
+            1,
+            2
+          ],
+          "c_1": [
+            1,
+            2
+          ],
+          "v_1": [
+            3,
+            4
+          ],
+          "x": [
+            2,
+            3
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.point_plane_dist",
+    "parent_node_id": "math1.calculus.vector_analytic_geometry",
+    "title": "点到平面距离与空间法向量投影",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第四章 向量代数和空间解析几何",
+    "exam_weight": 2.0,
+    "difficulty_base": 4.8,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 2,
+    "prereq_ids": [],
+    "tags": [
+      "数一专属",
+      "空间几何",
+      "点面距"
+    ],
+    "key_points": [
+      "平面 ax+by+cz+d=0 的法向量为 n=(a, b, c)，点到平面距离即向量投影长度",
+      "距离公式 D = |a x0 + b y0 + c z0 + d| / sqrt(a^2 + b^2 + c^2)",
+      "两平行平面间距离可将其中一平面上任意点代入另一平面距离公式"
+    ],
+    "common_traps": [
+      "点面距离分母漏开平方根，错写为 a^2 + b^2 + c^2",
+      "分子漏取绝对值导致距离算出负值"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "Abs(a * x_0 + b * y_0 + c * z_0 + d) / sqrt(a**2 + b**2 + c**2)",
+      "latex": "D = \\frac{|a x_0 + b y_0 + c z_0 + d|}{\\sqrt{a^2+b^2+c^2}}",
+      "variables": {
+        "a": "平面法向量 x 分量",
+        "b": "平面法向量 y 分量",
+        "c": "平面法向量 z 分量",
+        "d": "平面方程常数项",
+        "x_0": "点横坐标",
+        "y_0": "点纵坐标",
+        "z_0": "点竖坐标"
+      },
+      "boundary_conditions": [
+        "a^2 + b^2 + c^2 > 0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "Abs(a * x_0 + b * y_0 + c * z_0 + d) / [MISSING]",
+        "note": "记得分子是平面方程代入点坐标的绝对值，但分母法向量模长形式模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "Abs(a * x_0 + b * y_0 + c * z_0 + d) / (a**2 + b**2 + c**2)",
+        "trap_name": "点面距离分母漏开根号",
+        "note": "分母只写了法向量各分量平方和，忘记开平方根。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.point_plane_dist.v1",
+        "prompt_template": "求点 ({x_0}, {y_0}, {z_0}) 到平面 {a}*x + {b}*y + {c}*z + ({d}) = 0 的距离。",
+        "param_space": {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            2
+          ],
+          "c": [
+            2
+          ],
+          "d": [
+            1,
+            -3
+          ],
+          "x_0": [
+            1,
+            2
+          ],
+          "y_0": [
+            0,
+            1
+          ],
+          "z_0": [
+            1,
+            -1
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.skew_lines_angle",
+    "parent_node_id": "math1.calculus.vector_analytic_geometry",
+    "title": "空间线面夹角正弦与方向/法向量点积",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第四章 向量代数和空间解析几何",
+    "exam_weight": 1.5,
+    "difficulty_base": 5.2,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "math1.calculus.point_plane_dist"
+    ],
+    "tags": [
+      "数一专属",
+      "线面夹角",
+      "向量代数"
+    ],
+    "key_points": [
+      "线面夹角 theta in [0, pi/2] 与直线方向向量和平面法向量夹角互余",
+      "因此 sin(theta) = |s · n| / (|s| |n|)，而非 cos(theta)",
+      "点到直线距离则用叉积模长 |(P0-P1) x s| / |s| 计算"
+    ],
+    "common_traps": [
+      "混淆线面夹角与向量夹角，把 |s·n|/(|s||n|) 错当成 cos(theta)",
+      "线面平行判据（s·n = 0）与两平面垂直判据（n1·n2 = 0）混用"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "Abs(a_1 * b_1 + a_2 * b_2 + a_3 * b_3) / (sqrt(a_1**2 + a_2**2 + a_3**2) * sqrt(b_1**2 + b_2**2 + b_3**2))",
+      "latex": "\\sin\\theta = \\frac{|a_1 b_1 + a_2 b_2 + a_3 b_3|}{\\sqrt{a_1^2+a_2^2+a_3^2}\\sqrt{b_1^2+b_2^2+b_3^2}}",
+      "variables": {
+        "a_1": "直线方向向量 x 分量",
+        "a_2": "直线方向向量 y 分量",
+        "a_3": "直线方向向量 z 分量",
+        "b_1": "平面法向量 x 分量",
+        "b_2": "平面法向量 y 分量",
+        "b_3": "平面法向量 z 分量"
+      },
+      "boundary_conditions": [
+        "方向向量与法向量均非零"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "Abs(a_1 * b_1 + a_2 * b_2 + a_3 * b_3) / (sqrt(a_1**2 + a_2**2 + a_3**2) * [MISSING])",
+        "note": "记得是方向向量和法向量点积除以模长积，但漏了第二组模长表达式"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "sqrt(1 - (a_1 * b_1 + a_2 * b_2 + a_3 * b_3)**2 / ((a_1**2 + a_2**2 + a_3**2) * (b_1**2 + b_2**2 + b_3**2)))",
+        "trap_name": "混淆线面夹角正弦与向量夹角余弦",
+        "note": "错把 |s·n|/(|s||n|) 当作 cos(theta) 后反推 sin(theta)=sqrt(1-cos^2)。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.skew_lines_angle.v1",
+        "prompt_template": "直线方向向量为 ({a_1}, {a_2}, {a_3})，平面法向量为 ({b_1}, {b_2}, {b_3})，求线面夹角的正弦值 sin(theta)。",
+        "param_space": {
+          "a_1": [
+            1,
+            2
+          ],
+          "a_2": [
+            0,
+            1
+          ],
+          "a_3": [
+            0,
+            2
+          ],
+          "b_1": [
+            1
+          ],
+          "b_2": [
+            2
+          ],
+          "b_3": [
+            2
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.directional_deriv_grad",
+    "parent_node_id": "math1.calculus.multivar_diff_extrema",
+    "title": "数一专属方向导数与梯度投影公式",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第五章 多元函数微分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "math1.calculus.asymptote_oblique",
+      "math1.calculus.point_plane_dist"
+    ],
+    "tags": [
+      "数一专属",
+      "方向导数",
+      "梯度"
+    ],
+    "key_points": [
+      "方向导数存在的前提是函数在该点可微，计算公式为 grad u · e_l",
+      "方向向量 v = (vx, vy, vz) 必须先单位化 e_l = v / |v| 再与梯度点积",
+      "沿着梯度方向的方向导数达到最大值 |grad u|，沿负梯度方向最小"
+    ],
+    "common_traps": [
+      "计算方向导数时直接用梯度与未单位化的方向向量做点积",
+      "误以为方向导数存在等价于函数在该点可微（应是可微推方向导数存在）"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(g_x * v_x + g_y * v_y + g_z * v_z) / sqrt(v_x**2 + v_y**2 + v_z**2)",
+      "latex": "\\frac{\\partial u}{\\partial l} = \\frac{g_x v_x + g_y v_y + g_z v_z}{\\sqrt{v_x^2+v_y^2+v_z^2}}",
+      "variables": {
+        "g_x": "梯度 x 分量",
+        "g_y": "梯度 y 分量",
+        "g_z": "梯度 z 分量",
+        "v_x": "方向向量 x 分量",
+        "v_y": "方向向量 y 分量",
+        "v_z": "方向向量 z 分量"
+      },
+      "boundary_conditions": [
+        "函数在该点可微",
+        "方向向量非零"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(g_x * v_x + g_y * v_y + g_z * v_z) / [MISSING]",
+        "note": "记得是梯度点乘方向向量，但方向向量是否单位化记忆模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "g_x * v_x + g_y * v_y + g_z * v_z",
+        "trap_name": "方向向量未单位化",
+        "note": "直接拿梯度和方向向量作点积，忘记除以方向向量模长。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.directional_deriv_grad.v1",
+        "prompt_template": "可微函数在某点梯度为 ({g_x}, {g_y}, {g_z})，求其沿方向向量 ({v_x}, {v_y}, {v_z}) 的方向导数。",
+        "param_space": {
+          "g_x": [
+            2,
+            4
+          ],
+          "g_y": [
+            1,
+            3
+          ],
+          "g_z": [
+            -1,
+            2
+          ],
+          "v_x": [
+            1,
+            2
+          ],
+          "v_y": [
+            2
+          ],
+          "v_z": [
+            2
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.implicit_multivar_chain",
+    "parent_node_id": "math1.calculus.multivar_diff_extrema",
+    "title": "多元隐函数偏导数公式与全微分不变性",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第五章 多元函数微分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.6,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "math1.calculus.directional_deriv_grad"
+    ],
+    "tags": [
+      "隐函数求导",
+      "偏导数",
+      "全微分"
+    ],
+    "key_points": [
+      "由 F(x, y, z)=0 确定隐函数 z(x, y) 时，∂z/∂x = -F_x / F_z (F_z != 0)",
+      "一阶全微分形式不变性 dF = F_x dx + F_y dy + F_z dz = 0 最不容易漏项",
+      "求二阶混合偏导时切记 z 也是 x, y 的函数，须继续对 z 应用链式法则"
+    ],
+    "common_traps": [
+      "套用偏导公式 -F_x / F_z 时漏掉前面至关重要的负号",
+      "求复合二阶偏导时漏掉中间变量的交叉求导项"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "-(2 * a * x - k * z) / (2 * c * z - k * x)",
+      "latex": "\\frac{\\partial z}{\\partial x} = -\\frac{2ax-kz}{2cz-kx}",
+      "variables": {
+        "a": "x^2 项系数",
+        "c": "z^2 项系数",
+        "k": "交叉项 xz 减系数",
+        "x": "点横坐标",
+        "z": "点竖坐标"
+      },
+      "boundary_conditions": [
+        "隐式方程 a*x^2 + b*y^2 + c*z^2 - k*x*z - d = 0 且 2*c*z - k*x != 0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING] * (2 * a * x - k * z) / (2 * c * z - k * x)",
+        "note": "记得是 F_x 除以 F_z 的分式，但符号系数正负模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(2 * a * x - k * z) / (2 * c * z - k * x)",
+        "trap_name": "隐函数求导公式漏掉负号",
+        "note": "直接按 F_x / F_z 计算而忘记移项产生的负号。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.implicit_multivar_chain.v1",
+        "prompt_template": "由方程 {a}*x^2 + 3*y^2 + {c}*z^2 - {k}*x*z - 1 = 0 确定 z=z(x,y)，求点 (x={x}, z={z}) 处的偏导数 dz/dx。",
+        "param_space": {
+          "a": [
+            2,
+            3
+          ],
+          "c": [
+            3,
+            4
+          ],
+          "k": [
+            1
+          ],
+          "x": [
+            1,
+            2
+          ],
+          "z": [
+            1,
+            2
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.hessian_lagrange_extrema",
+    "parent_node_id": "math1.calculus.multivar_diff_extrema",
+    "title": "条件极值拉格朗日乘数法与二元最值",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第五章 多元函数微分学",
+    "exam_weight": 3.0,
+    "difficulty_base": 7.0,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "math1.calculus.directional_deriv_grad"
+    ],
+    "tags": [
+      "拉格朗日乘数法",
+      "条件极值",
+      "大题高频"
+    ],
+    "key_points": [
+      "有界闭区域最值必须兼顾内部驻点（偏导为零）和边界条件极值（拉格朗日乘数法）",
+      "无条件极值判别：AC - B^2 > 0 有极值（A>0 极小，A<0 极大），AC - B^2 < 0 非极值",
+      "在约束 x+y=s 下极小化 a x^2 + b y^2 (a,b>0)，由 2ax=2by 得最小值 abs^2/(a+b)"
+    ],
+    "common_traps": [
+      "误把约束条件 x+y=s 直接按对称点 x=y=s/2 代入非对称目标函数",
+      "求有界闭区域最值时漏掉边界角点或拉格朗日乘数无解情形检验"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(a * b * s**2) / (a + b)",
+      "latex": "\\min_{x+y=s}(ax^2+by^2) = \\frac{abs^2}{a+b}",
+      "variables": {
+        "a": "x^2 正系数 (a > 0)",
+        "b": "y^2 正系数 (b > 0)",
+        "s": "线性约束和值"
+      },
+      "boundary_conditions": [
+        "a > 0 且 b > 0",
+        "约束 x + y = s"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(a * b * s**2) / [MISSING]",
+        "note": "记得目标极小值分子含 a*b*s^2，但分母的组合形式记不清"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(a + b) * s**2 / 4",
+        "trap_name": "非对称二次函数误按对称点 x=y=s/2 代值",
+        "note": "未列拉格朗日方程 2ax=2by，盲目代入 x=y=s/2 计算。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.hessian_lagrange_extrema.v1",
+        "prompt_template": "在约束条件 x + y = {s} 下，求二元二次函数 f(x, y) = {a}*x^2 + {b}*y^2 的条件极小值。",
+        "param_space": {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "s": [
+            2,
+            3,
+            4
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.double_int_polar",
+    "parent_node_id": "math1.calculus.double_triple_integral",
+    "title": "极坐标二重积分与高斯型圆域积分",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第六章 多元函数积分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "math1.calculus.improper_p_convergence",
+      "math1.calculus.point_plane_dist"
+    ],
+    "tags": [
+      "二重积分",
+      "极坐标",
+      "雅可比"
+    ],
+    "key_points": [
+      "极坐标变换 dxdy = r dr dtheta，切记雅可比行列式因子 r",
+      "偏心圆 (x-a)^2+y^2<=a^2 化极坐标范围为 theta in [-pi/2, pi/2], r in [0, 2a cos theta]",
+      "圆域 x^2+y^2<=r^2 上 ∫∫ e^{-a(x^2+y^2)} dxdy = (pi/a)(1 - e^{-ar^2})"
+    ],
+    "common_traps": [
+      "极坐标积分 2*pi * r * e^{-a r^2} 时忘记凑微分 d(r^2) 产生 1/2 因子与 2*pi 抵消",
+      "偏心圆极角范围错写为 [0, 2*pi]"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(pi / a) * (1 - exp(-a * r**2))",
+      "latex": "\\iint_{x^2+y^2\\le r^2} e^{-a(x^2+y^2)}\\,dx\\,dy = \\frac{\\pi}{a}(1-e^{-ar^2})",
+      "variables": {
+        "a": "指数衰减正系数 (a > 0)",
+        "r": "积分圆盘半径 (r > 0)"
+      },
+      "boundary_conditions": [
+        "a > 0 且 r > 0",
+        "极坐标积分 0<=theta<=2*pi, 0<=rho<=r"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "([MISSING] / a) * (1 - exp(-a * r**2))",
+        "note": "记得结果与 (1-exp(-a*r^2))/a 成比例，但前面的 pi 倍数模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(2 * pi / a) * (1 - exp(-a * r**2))",
+        "trap_name": "极坐标凑微分漏除 2",
+        "note": "计算 2*pi * int rho*exp(-a*rho^2) d_rho 时忘记 d(rho^2)=2*rho*d_rho 产生 1/2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.double_int_polar.v1",
+        "prompt_template": "利用极坐标变换计算圆域 D: x^2 + y^2 <= {r}^2 上的二重积分 int_D exp(-{a}*(x^2+y^2)) dxdy。",
+        "param_space": {
+          "a": [
+            1,
+            2
+          ],
+          "r": [
+            1,
+            2,
+            3
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.triple_cylindrical",
+    "parent_node_id": "math1.calculus.double_triple_integral",
+    "title": "数一专属柱面坐标三重积分与旋转锥体",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第六章 多元函数积分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.2,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "math1.calculus.double_int_polar"
+    ],
+    "tags": [
+      "数一专属",
+      "三重积分",
+      "柱面坐标"
+    ],
+    "key_points": [
+      "柱面坐标体微元 dv = rho d_rho d_theta dz，适合围绕 z 轴的圆柱或圆锥区域",
+      "也可使用“先二后一”截面法或“先一后二”投影法降维处理",
+      "圆锥体 (h/r)*sqrt(x^2+y^2) <= z <= h 上 ∫∫∫ (x^2+y^2) dv = (1/10) pi h r^4"
+    ],
+    "common_traps": [
+      "柱面坐标转换时漏乘雅可比因子 rho，使被积项少了一次方",
+      "定 z 的上下限时把锥面底和平面顶顺序写反"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "Rational(1, 10) * pi * h * r**4",
+      "latex": "\\iiint_\\Omega (x^2+y^2)\\,dV = \\frac{1}{10}\\pi h r^4",
+      "variables": {
+        "h": "圆锥顶面高度 (h > 0)",
+        "r": "顶圆半径 (r > 0)"
+      },
+      "boundary_conditions": [
+        "区域由锥面 z=(h/r)*sqrt(x^2+y^2) 与 z=h 围成"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING] * pi * h * r**4",
+        "note": "记得结果为 pi*h*r^4 的分数倍，但有理分数系数记模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "Rational(1, 6) * pi * h * r**3",
+        "trap_name": "柱面坐标漏乘雅可比因子 rho",
+        "note": "柱面坐标 dv 误写成 d_rho*d_theta*dz 漏乘 rho，导致幂次与系数全偏。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.triple_cylindrical.v1",
+        "prompt_template": "利用柱面坐标计算由锥面 z = ({h}/{r})*sqrt(x^2+y^2) 与平面 z = {h} 围成的闭区域上的三重积分 int (x^2+y^2) dV。",
+        "param_space": {
+          "h": [
+            2,
+            3,
+            5
+          ],
+          "r": [
+            1,
+            2,
+            3
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.triple_spherical",
+    "parent_node_id": "math1.calculus.double_triple_integral",
+    "title": "数一专属球面坐标三重积分与雅可比行列式",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第六章 多元函数积分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.2,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "math1.calculus.double_int_polar"
+    ],
+    "tags": [
+      "数一专属",
+      "三重积分",
+      "球面坐标"
+    ],
+    "key_points": [
+      "球面坐标体微元 dv = r^2 sin(phi) dr d_phi d_theta (phi in [0, pi], theta in [0, 2pi])",
+      "适用于球体、球壳与圆锥围成区域，尤其是被积函数含 x^2+y^2+z^2 时极简",
+      "球体 x^2+y^2+z^2 <= r^2 上 ∫∫∫ (x^2+y^2+z^2) dv = (4/5) pi r^5"
+    ],
+    "common_traps": [
+      "球坐标体积微元漏乘 r^2 sin(phi)，或把被积函数当成常数 1 误算成球体积 (4/3)pi r^3",
+      "混淆天顶角 phi (0~pi) 与方位角 theta (0~2pi) 的积分上下限"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "Rational(4, 5) * pi * r**5",
+      "latex": "\\iiint_{x^2+y^2+z^2\\le r^2}(x^2+y^2+z^2)\\,dV = \\frac{4}{5}\\pi r^5",
+      "variables": {
+        "r": "球体半径 (r > 0)"
+      },
+      "boundary_conditions": [
+        "球面坐标下 r^2*sin(phi) 乘以被积函数 r^2 得 r^4"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING] * pi * r**5",
+        "note": "记得半径幂次是 r^5，但前面的分数系数 4/5 与 4/3 混记"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "Rational(4, 3) * pi * r**3",
+        "trap_name": "误套用球体积公式或漏计被积函数 r^2",
+        "note": "把三重积分直接误算成球体体积 (4/3)*pi*r^3。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.triple_spherical.v1",
+        "prompt_template": "利用球面坐标计算球体 x^2 + y^2 + z^2 <= {r}^2 上的三重积分 int (x^2+y^2+z^2) dV。",
+        "param_space": {
+          "r": [
+            1,
+            2,
+            3
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.green_theorem_hole",
+    "parent_node_id": "math1.calculus.line_surface_integral",
+    "title": "数一专属格林公式、椭圆面积与奇点挖洞法",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第六章 多元函数积分学",
+    "exam_weight": 3.0,
+    "difficulty_base": 8.4,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 7,
+    "prereq_ids": [
+      "math1.calculus.double_int_polar",
+      "math1.calculus.directional_deriv_grad"
+    ],
+    "tags": [
+      "数一专属",
+      "格林公式",
+      "曲线积分"
+    ],
+    "key_points": [
+      "正向封闭曲线 L 围成单连通无奇点区域 D 时，∮_L P dx + Q dy = ∫∫_D (Q_x - P_y) dxdy",
+      "若区域内部存在奇点 (0,0)，必须挖洞作反向小圆/小椭圆构成复连通域再用格林公式",
+      "沿正向椭圆 (x/a)^2+(y/b)^2=1 计算 ∮ (-py dx + qx dy) = (p + q) pi a b"
+    ],
+    "common_traps": [
+      "计算 Q_x - P_y 时漏看 P=-py 本身自带的负号，把 q - (-p) 错算为 q - p",
+      "区域内部存在奇点时未先检验偏导连续性就直接套用格林公式"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(p + q) * pi * a * b",
+      "latex": "\\oint_L (-py\\,dx + qx\\,dy) = (p+q)\\pi a b",
+      "variables": {
+        "p": "dx 前系数参数",
+        "q": "dy 前系数参数",
+        "a": "椭圆半长轴 (a > 0)",
+        "b": "椭圆半短轴 (b > 0)"
+      },
+      "boundary_conditions": [
+        "L 为椭圆 (x/a)^2 + (y/b)^2 = 1 正向边界",
+        "区域内无奇点"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(p + q) * pi * [MISSING]",
+        "note": "记得旋度为常数 (p+q) 乘上椭圆面积，但椭圆面积半轴项模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(q - p) * pi * a * b",
+        "trap_name": "格林公式偏导相减负负得正遗漏",
+        "note": "套公式 dQ/dx - dP/dy 时误将 P=-p*y 的偏导记成 +p，算出 (q-p)*pi*a*b。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.green_theorem_hole.v1",
+        "prompt_template": "计算沿椭圆 (x/{a})^2 + (y/{b})^2 = 1 正向边界的第二类曲线积分 int_L (-{p}*y dx + {q}*x dy)。",
+        "param_space": {
+          "p": [
+            1,
+            2
+          ],
+          "q": [
+            2,
+            3
+          ],
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            2,
+            3
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.gauss_divergence_flux",
+    "parent_node_id": "math1.calculus.line_surface_integral",
+    "title": "数一专属高斯散度公式与通量定向积分",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第六章 多元函数积分学",
+    "exam_weight": 3.0,
+    "difficulty_base": 8.6,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 7,
+    "prereq_ids": [
+      "math1.calculus.triple_spherical",
+      "math1.calculus.directional_deriv_grad"
+    ],
+    "tags": [
+      "数一专属",
+      "高斯公式",
+      "曲面积分"
+    ],
+    "key_points": [
+      "封闭曲面外侧通量 ∯_Σ P dydz + Q dzdx + R dxdy = ∫∫∫_Ω (P_x + Q_y + R_z) dv",
+      "若曲面不封闭须先补平面再用高斯公式减去补面通量；若含奇点需挖小球面",
+      "球面 x^2+y^2+z^2=r^2 外侧通量 ∯ (ax dydz + by dzdx + cz dxdy) = (4/3)(a+b+c)pi r^3"
+    ],
+    "common_traps": [
+      "曲面积分忽视外侧/内侧法向量定向导致结果整体差一个负号",
+      "补面使用高斯公式后忘记减去所补平面的通量积分"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "Rational(4, 3) * (a + b + c) * pi * r**3",
+      "latex": "\\oiint_\\Sigma (ax\\,dydz + by\\,dzdx + cz\\,dxdy) = \\frac{4}{3}(a+b+c)\\pi r^3",
+      "variables": {
+        "a": "x 项系数",
+        "b": "y 项系数",
+        "c": "z 项系数",
+        "r": "球面半径 (r > 0)"
+      },
+      "boundary_conditions": [
+        "Sigma 为封闭球面外侧",
+        "区域内部无奇点"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING] * (a + b + c) * pi * r**3",
+        "note": "记得等于散度乘球体体积，但球体体积系数模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "-(Rational(4, 3) * (a + b + c) * pi * r**3)",
+        "trap_name": "第二类曲面积分外侧/内侧定向反号",
+        "note": "误将外侧封闭曲面定向按内侧处理，使结果整体多出负号。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.gauss_divergence_flux.v1",
+        "prompt_template": "利用高斯公式计算通过球面 x^2+y^2+z^2={r}^2 外侧的曲面积分 int_Sigma ({a}*x dydz + {b}*y dzdx + {c}*z dxdy)。",
+        "param_space": {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            2,
+            3
+          ],
+          "c": [
+            1,
+            3
+          ],
+          "r": [
+            1,
+            2
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.stokes_circulation",
+    "parent_node_id": "math1.calculus.line_surface_integral",
+    "title": "数一专属斯托克斯公式与空间环量积分",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第六章 多元函数积分学",
+    "exam_weight": 2.5,
+    "difficulty_base": 8.8,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 7,
+    "prereq_ids": [
+      "math1.calculus.green_theorem_hole",
+      "math1.calculus.gauss_divergence_flux"
+    ],
+    "tags": [
+      "数一专属",
+      "斯托克斯公式",
+      "压轴大题"
+    ],
+    "key_points": [
+      "斯托克斯公式将空间闭合曲线环量转为张成曲面上的旋度通量：∮_Γ F·dr = ∫∫_Σ (rot F)·n dS",
+      "计算时常取平面圆盘作为 Σ，此时方向余弦 n=(n1, n2, n3) 必须先单位化",
+      "当 rot F=(c1,c2,c3) 且平面法向平行于 (1,1,1) 取上侧时，积分等于 (c1+c2+c3)pi r^2 / sqrt(3)"
+    ],
+    "common_traps": [
+      "计算旋度在平面法向上的投影时忘记将法向量 (1, 1, 1) 除以 sqrt(3) 单位化",
+      "空间曲线正向与曲面法向之间的右手螺旋定则搞反导致差负号"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(c_1 + c_2 + c_3) * pi * r**2 / sqrt(3)",
+      "latex": "\\oint_\\Gamma \\mathbf{F}\\cdot d\\mathbf{r} = \\frac{c_1+c_2+c_3}{\\sqrt{3}}\\pi r^2",
+      "variables": {
+        "c_1": "旋度 x 分量",
+        "c_2": "旋度 y 分量",
+        "c_3": "旋度 z 分量",
+        "r": "圆盘半径 (r > 0)"
+      },
+      "boundary_conditions": [
+        "平面 x+y+z=0 上半径为 r 的圆盘取上侧定向 (1,1,1)/sqrt(3)",
+        "边界按右手定则正向"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(c_1 + c_2 + c_3) * pi * r**2 / [MISSING]",
+        "note": "记得用旋度和乘圆盘面积，但平面法向单位化的归一化分母记不清"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(c_1 + c_2 + c_3) * pi * r**2",
+        "trap_name": "法向量未单位化漏除 sqrt(3)",
+        "note": "直接用旋度分量与未单位化的法向量 (1,1,1) 做内积，忘记除以 sqrt(3)。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.stokes_circulation.v1",
+        "prompt_template": "矢量场旋度为常向量 ({c_1}, {c_2}, {c_3})，求其沿平面 x+y+z=0 上半径 {r} 的圆周正向（从上侧看逆时针）的环量积分。",
+        "param_space": {
+          "c_1": [
+            1,
+            2
+          ],
+          "c_2": [
+            2,
+            3
+          ],
+          "c_3": [
+            1,
+            2
+          ],
+          "r": [
+            1,
+            2
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.series_p_ratio_root",
+    "parent_node_id": "math1.calculus.numerical_series",
+    "title": "常数项等比级数与截断起始下标求和",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第七章 无穷级数",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 7,
+    "prereq_ids": [
+      "math1.calculus.seq_monotone_bound",
+      "math1.calculus.improper_p_convergence"
+    ],
+    "tags": [
+      "常数项级数",
+      "等比级数",
+      "敛散性"
+    ],
+    "key_points": [
+      "等比级数 ∑_{n=k}^{∞} a r^n 当 |r| < 1 时绝对收敛于首项除以 (1 - 公比) = a r^k / (1 - r)",
+      "正项级数判敛优先顺序：一般项极限 -> 比值/根值 -> 比较/极限比较 -> 积分判别",
+      "比值/根值极限等于 1 时判别法失效，须改用比较或泰勒展开"
+    ],
+    "common_traps": [
+      "级数从 n=k 而非 n=0 开始求和时忘记把首项系数 r^k 乘在分子上",
+      "把一般项极限趋于 0 误作级数收敛的充分条件"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(a * r**k) / (1 - r)",
+      "latex": "\\sum_{n=k}^{\\infty} a r^n = \\frac{a r^k}{1-r}\\ (|r|<1)",
+      "variables": {
+        "a": "通项常数因子",
+        "r": "公比 (|r| < 1)",
+        "k": "求和起始下标 (k >= 1)"
+      },
+      "boundary_conditions": [
+        "|r| < 1",
+        "级数从 n=k 开始求和"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(a * r**[MISSING]) / (1 - r)",
+        "note": "记得分母是 1-r，但分子首项幂次起始指数不确定"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "a / (1 - r)",
+        "trap_name": "漏乘首项公比幂次 r^k",
+        "note": "未注意求和下限从 n=k 开始，直接套用了从 n=0 开始的和公式 a/(1-r)。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.series_p_ratio_root.v1",
+        "prompt_template": "计算绝对收敛无穷等比级数 sum_{{n={k}}}^{{+infinity}} {a} * ({r})^n 的精确和。",
+        "param_space": {
+          "a": [
+            2,
+            3
+          ],
+          "r": [
+            0.25,
+            0.5
+          ],
+          "k": [
+            1,
+            2,
+            3
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.series_leibniz_abs",
+    "parent_node_id": "math1.calculus.numerical_series",
+    "title": "交错级数莱布尼茨判别与余项截断上界",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第七章 无穷级数",
+    "exam_weight": 2.0,
+    "difficulty_base": 7.2,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 7,
+    "prereq_ids": [
+      "math1.calculus.series_p_ratio_root"
+    ],
+    "tags": [
+      "交错级数",
+      "莱布尼茨",
+      "截断误差"
+    ],
+    "key_points": [
+      "莱布尼茨判别法两条件缺一不可：u_n 单调递减且 lim u_n = 0",
+      "截断定理：若满足莱布尼茨条件，前 n 项和余项绝对值 |R_n| <= u_{n+1}",
+      "绝对收敛级数重排和不变，条件收敛级数不能直接整体做非正项等价代换"
+    ],
+    "common_traps": [
+      "交错级数余项界错记为第 n 项 u_n 而非首被舍弃项 u_{n+1}",
+      "使用莱布尼茨判别法时漏检通项的单调递减性"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "a / (n + 1 + c)**p",
+      "latex": "|R_n| \\le u_{n+1} = \\frac{a}{(n+1+c)^p}",
+      "variables": {
+        "a": "通项正分子系数",
+        "c": "分母平移常数",
+        "n": "保留部分和项数",
+        "p": "正幂次 (p > 0)"
+      },
+      "boundary_conditions": [
+        "a > 0, p > 0, c >= 0",
+        "满足莱布尼茨交错级数截断误差估计"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "a / (n + [MISSING] + c)**p",
+        "note": "记得余项上界是通项在某一项的值，但下标是 n 还是 n+1 记忆模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "a / (n + c)**p",
+        "trap_name": "交错级数余项界错取第 n 项而非第 n+1 项",
+        "note": "误把前 n 项部分和的截断误差上界写成了 u_n 而非 u_{n+1}。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.series_leibniz_abs.v1",
+        "prompt_template": "对交错级数 sum_{{k=1}}^{{+infinity}} (-1)^(k-1) * {a} / (k + {c})^{p} 取前 {n} 项部分和，求莱布尼茨定理给出的余项绝对误差上界 |R_{n}|。",
+        "param_space": {
+          "a": [
+            1,
+            4
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "n": [
+            3,
+            5
+          ],
+          "p": [
+            1,
+            2
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.power_series_radius_sum",
+    "parent_node_id": "math1.calculus.power_fourier_series",
+    "title": "幂级数收敛域与逐项求导/积分求和函数",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第七章 无穷级数",
+    "exam_weight": 3.5,
+    "difficulty_base": 7.8,
+    "estimated_learn_hours": 16.0,
+    "unlock_week": 8,
+    "prereq_ids": [
+      "math1.calculus.series_p_ratio_root",
+      "math1.calculus.ode_first_order_linear"
+    ],
+    "tags": [
+      "幂级数",
+      "和函数",
+      "大题核心"
+    ],
+    "key_points": [
+      "幂级数收敛域必须先求收敛半径再单独检验两个端点的敛散性",
+      "求和手段：先导后积消去分母 n，先积后导消去分子 n，或者构造微分方程",
+      "由 ∑_{n=1}^∞ x^n = x/(1-x) 逐项求导再乘 x，得 ∑_{n=1}^∞ a n x^n = a x / (1 - x)^2"
+    ],
+    "common_traps": [
+      "对 ∑ x^n 逐项求导得到 1/(1-x)^2 后忘记乘回提出来的因子 x",
+      "逐项求导/积分时忽略求和下标起始值的变化或收敛区间端点检验"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(a * x) / (1 - x)**2",
+      "latex": "\\sum_{n=1}^{\\infty} a n x^n = \\frac{ax}{(1-x)^2}\\ (|x|<1)",
+      "variables": {
+        "a": "级数系数",
+        "x": "自变量取值 (|x| < 1)"
+      },
+      "boundary_conditions": [
+        "|x| < 1",
+        "逐项求导后须回乘 x"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(a * x) / (1 - x)**[MISSING]",
+        "note": "记得分子是 a*x，但分母 (1-x) 的幂次记混了"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "a / (1 - x)**2",
+        "trap_name": "逐项求导后漏乘回因子 x",
+        "note": "把 ∑ n*x^{n-1} = 1/(1-x)^2 直接当成 ∑ n*x^n 的和函数，漏乘 x。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.power_series_radius_sum.v1",
+        "prompt_template": "求幂级数 sum_{{n=1}}^{{+infinity}} {a} * n * x^n 在 x={x} 处的和函数值。",
+        "param_space": {
+          "a": [
+            1,
+            2,
+            3
+          ],
+          "x": [
+            0.2,
+            0.5,
+            -0.5
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.calculus.fourier_dirichlet_ext",
+    "parent_node_id": "math1.calculus.power_fourier_series",
+    "title": "数一专属傅里叶级数狄利克雷定理与直流项",
+    "subject": "math1",
+    "sub_domain": "calculus",
+    "chapter": "高等数学 第七章 无穷级数",
+    "exam_weight": 3.0,
+    "difficulty_base": 7.6,
+    "estimated_learn_hours": 14.0,
+    "unlock_week": 8,
+    "prereq_ids": [
+      "math1.calculus.series_leibniz_abs"
+    ],
+    "tags": [
+      "数一专属",
+      "傅里叶级数",
+      "狄利克雷"
+    ],
+    "key_points": [
+      "狄利克雷收敛定理：连续点收敛于 f(x)，第一类间断点收敛于 [f(x-0)+f(x+0)]/2",
+      "将 [0, pi] 上的函数偶延拓展开为余弦级数时，b_n=0 且直流常数项为 a_0 / 2",
+      "对 f(x)=ax+b 在 [0, pi] 偶延拓，a_0 = (2/pi)∫_0^pi (ax+b)dx = a*pi + 2b，故常数项 a_0/2 = a*pi/2 + b"
+    ],
+    "common_traps": [
+      "写出傅里叶展开式时忘记将系数 a_0 除以 2（写成 a_0 而非 a_0/2）",
+      "在区间端点或跳跃间断点未取左右极限平均值而直接代原函数值"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(a * pi) / 2 + b",
+      "latex": "\\frac{a_0}{2} = \\frac{a\\pi}{2}+b",
+      "variables": {
+        "a": "一次项斜率",
+        "b": "常数偏置"
+      },
+      "boundary_conditions": [
+        "f(x) = a*x + b 在 [0, pi] 上作偶延拓展开为周期 2*pi 的余弦级数"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(a * pi) / [MISSING] + b",
+        "note": "记得直流常数项和 f(x) 的积分平均值有关，但忘记 a_0 还要除 2"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "a * pi + 2 * b",
+        "trap_name": "傅里叶展开式常数项漏除 2",
+        "note": "直接把求出的 a_0 = a*pi + 2*b 当作级数常数项写入展开式。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.calculus.fourier_dirichlet_ext.v1",
+        "prompt_template": "将函数 f(x) = {a}*x + {b} (0 <= x <= pi) 作偶延拓并展开为周期 2*pi 的傅里叶余弦级数，求其展开式中的常数项 a_0/2。",
+        "param_space": {
+          "a": [
+            1,
+            2,
+            4
+          ],
+          "b": [
+            0,
+            1,
+            3
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.det_row_sum_van",
+    "parent_node_id": "math1.linear_algebra.determinants",
+    "title": "行和相等型高阶行列式计算技巧",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第一章 行列式",
+    "exam_weight": 1.5,
+    "difficulty_base": 5.0,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "tags": [
+      "线代基础",
+      "行列式",
+      "爪形/行和"
+    ],
+    "key_points": [
+      "每行元素之和相等的 n 阶行列式，将第 2..n 列全加到第 1 列提取公因子",
+      "主对角元为 a、其余所有元素全为 b 的 n 阶行列式值为 (a+(n-1)b)(a-b)^{n-1}",
+      "范德蒙德行列式结果等于所有下标 i>j 的 (x_i - x_j) 连乘积"
+    ],
+    "common_traps": [
+      "提取第一列行和公因子时把非对角元数量错记为 n 而非 n-1",
+      "范德蒙德行列式缺少某一行次幂时忘记用加边法或代数余子式还原"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(a + (n - 1) * b) * (a - b)**(n - 1)",
+      "latex": "D_n = \\left[a+(n-1)b\\right](a-b)^{n-1}",
+      "variables": {
+        "a": "主对角元素",
+        "b": "非主对角统一元素",
+        "n": "行列式阶数 (n >= 2)"
+      },
+      "boundary_conditions": [
+        "n >= 2",
+        "所有非对角元均为 b，对角元均为 a"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(a + [MISSING] * b) * (a - b)**(n - 1)",
+        "note": "记得提取行和后乘 (a-b)^{n-1}，但第一列里 b 的个数记混了"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(a + n * b) * (a - b)**(n - 1)",
+        "trap_name": "行和系数错计为 a + n*b",
+        "note": "统计每行元素和时忘记只有一个主对角元 a，把 b 的个数误计为 n 个。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.det_row_sum_van.v1",
+        "prompt_template": "计算 {n} 阶行列式的值：主对角线元素全为 {a}，其余所有元素全为 {b}。",
+        "param_space": {
+          "a": [
+            4,
+            5
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "n": [
+            3,
+            4
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.det_abstract_adj",
+    "parent_node_id": "math1.linear_algebra.determinants",
+    "title": "抽象矩阵与伴随矩阵行列式公式",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第一章 行列式",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.4,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "math1.linear_algebra.det_row_sum_van"
+    ],
+    "tags": [
+      "抽象行列式",
+      "伴随矩阵",
+      "必考小题"
+    ],
+    "key_points": [
+      "数乘矩阵行列式 |k A| = k^n |A|（切记提取出 k 的 n 次方）",
+      "伴随矩阵恒等式 A A^* = |A| E 两边取行列式得 |A^*| = |A|^{n-1}",
+      "综合公式 |k A^*| = k^n |A|^{n-1}"
+    ],
+    "common_traps": [
+      "把 |k A^*| 误写成 k |A|^{n-1}，忘记对 n 阶矩阵每个行向量都提了一个 k",
+      "错把 |A + B| 拆成 |A| + |B|"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "k**n * d**(n - 1)",
+      "latex": "|k A^*| = k^n |A|^{n-1}",
+      "variables": {
+        "k": "矩阵数乘标量",
+        "d": "矩阵 A 的行列式 |A|",
+        "n": "方阵阶数 (n >= 2)"
+      },
+      "boundary_conditions": [
+        "A 为 n 阶方阵且 |A| = d"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "k**n * d**[MISSING]",
+        "note": "记得数乘提取出 k^n，但伴随矩阵行列式的幂次指数模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "k * d**(n - 1)",
+        "trap_name": "行列式数乘漏写 n 次方",
+        "note": "误以为矩阵数乘直接等于行列式数乘，只提出了 k 而非 k^n。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.det_abstract_adj.v1",
+        "prompt_template": "设 {n} 阶方阵 A 的行列式 |A| = {d}，求 |{k} * A^*| 的值。",
+        "param_space": {
+          "k": [
+            2,
+            3
+          ],
+          "d": [
+            2,
+            -1
+          ],
+          "n": [
+            3,
+            4
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.matrix_rank1_power",
+    "parent_node_id": "math1.linear_algebra.matrix_rank",
+    "title": "秩 1 矩阵分解与高次幂 A^n 公式",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第二章 矩阵",
+    "exam_weight": 3.0,
+    "difficulty_base": 6.6,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "math1.linear_algebra.det_abstract_adj"
+    ],
+    "tags": [
+      "秩1矩阵",
+      "矩阵高次幂",
+      "高频计算"
+    ],
+    "key_points": [
+      "秩 1 矩阵必可分解为列向量乘行向量 A = alpha * beta^T",
+      "结合律转化：A^n = alpha (beta^T alpha)^{n-1} beta^T = t^{n-1} A，其中标量迹 t = beta^T alpha",
+      "因此 A^n 的每个元素都等于原矩阵 A 对应元素乘以 t^{n-1}"
+    ],
+    "common_traps": [
+      "把标量迹的指数误写成 t^n 而非 t^{n-1}",
+      "混淆外积 alpha*beta^T（n阶矩阵）与内积 beta^T*alpha（标量）"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "t**(n - 1) * a",
+      "latex": "(A^n)_{ij} = (\\beta^T\\alpha)^{n-1} A_{ij}",
+      "variables": {
+        "t": "向量内积标量迹 tr(A) = beta^T alpha",
+        "n": "矩阵幂次 (n >= 2)",
+        "a": "原矩阵元 A_{ij}"
+      },
+      "boundary_conditions": [
+        "A = alpha * beta^T 为秩 1 矩阵，t = tr(A)"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "t**[MISSING] * a",
+        "note": "知道 A^n 与 t 的幂次乘以元素 a 成正比，但指数是 n 还是 n-1 模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "t**n * a",
+        "trap_name": "秩1矩阵高次幂标量指数多乘1次",
+        "note": "直接将标量因子记为 t^n 而非 t^{n-1}。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.matrix_rank1_power.v1",
+        "prompt_template": "设秩 1 矩阵 A = alpha*beta^T 的迹 tr(A) = {t}，其 (i, j) 元为 {a}，求 A^{n} 的 (i, j) 元。",
+        "param_space": {
+          "t": [
+            2,
+            3
+          ],
+          "n": [
+            3,
+            4,
+            5
+          ],
+          "a": [
+            1,
+            2,
+            -1
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.matrix_adj_inverse",
+    "parent_node_id": "math1.linear_algebra.matrix_rank",
+    "title": "逆矩阵穿脱原则与数乘逆矩阵行列式",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第二章 矩阵",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "math1.linear_algebra.det_abstract_adj"
+    ],
+    "tags": [
+      "逆矩阵",
+      "伴随矩阵",
+      "穿脱原则"
+    ],
+    "key_points": [
+      "逆矩阵满足穿脱原则 (AB)^{-1} = B^{-1}A^{-1}，数乘满足 (kA)^{-1} = (1/k)A^{-1}",
+      "由 AA^* = |A|E 可知 A^{-1} = A^* / |A|",
+      "对于 n 阶可逆阵 A，|(kA)^{-1}| = 1 / |kA| = 1 / (k^n |A|)"
+    ],
+    "common_traps": [
+      "算 (kA)^{-1} 的行列式时把 k^{-1} 错反写成 k^n",
+      "忽略矩阵乘法顺序，将 (AB)^{-1} 错写成 A^{-1}B^{-1}"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "1 / (k**n * d)",
+      "latex": "|(kA)^{-1}| = \\frac{1}{k^n |A|}",
+      "variables": {
+        "k": "非零数乘标量 (k != 0)",
+        "d": "非零行列式 |A|",
+        "n": "方阵阶数 (n >= 2)"
+      },
+      "boundary_conditions": [
+        "k != 0 且 d != 0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "1 / (k**[MISSING] * d)",
+        "note": "记得位于分母中且与 d 相乘，但 k 的阶次指数记忆模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "k**n / d",
+        "trap_name": "逆矩阵数乘因子上下颠倒",
+        "note": "忘记取倒数后系数 k^n 应处于分母，错放到分子。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.matrix_adj_inverse.v1",
+        "prompt_template": "设 {n} 阶可逆矩阵 A 满足 |A| = {d}，求 |({k}*A)^(-1)|。",
+        "param_space": {
+          "k": [
+            2,
+            3
+          ],
+          "d": [
+            2,
+            4
+          ],
+          "n": [
+            2,
+            3
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.vec_basis_transition",
+    "parent_node_id": "math1.linear_algebra.vector_space",
+    "title": "数一专属基变换、过渡矩阵与坐标变换",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第三章 向量",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.2,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "math1.linear_algebra.matrix_adj_inverse"
+    ],
+    "tags": [
+      "数一专属",
+      "过渡矩阵",
+      "坐标变换"
+    ],
+    "key_points": [
+      "基变换公式：新基 = 旧基 * C，即 (beta_1, ..., beta_n) = (alpha_1, ..., alpha_n) C",
+      "坐标变换公式方向相反：X = C Y，因此新基下坐标 Y = C^{-1} X",
+      "二维情形下 2x2 过渡阵逆公式可直接写出第一分量 (d x1 - b x2)/(ad - bc)"
+    ],
+    "common_traps": [
+      "把基变换 beta=alpha C 和坐标变换 X=CY 记反，直接用 C*X 算新坐标",
+      "伴随求 2x2 逆矩阵时忘记把副对角线元素取相反数并除以 ad-bc"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(d * x_1 - b * x_2) / (a * d - b * c)",
+      "latex": "y_1 = \\frac{d x_1 - b x_2}{ad - bc}",
+      "variables": {
+        "a": "过渡矩阵 C(1,1) 元",
+        "b": "过渡矩阵 C(1,2) 元",
+        "c": "过渡矩阵 C(2,1) 元",
+        "d": "过渡矩阵 C(2,2) 元",
+        "x_1": "旧坐标第一分量",
+        "x_2": "旧坐标第二分量"
+      },
+      "boundary_conditions": [
+        "beta = alpha * C 且 a*d - b*c != 0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(d * x_1 - b * x_2) / [MISSING]",
+        "note": "记得新坐标需通过 C 的伴随矩阵与旧坐标相乘，但分母行列式项模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "a * x_1 + b * x_2",
+        "trap_name": "基变换与坐标变换公式写反",
+        "note": "误把新坐标当成 C*X 而非 C^{-1}*X 直接左乘了过渡矩阵。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.vec_basis_transition.v1",
+        "prompt_template": "已知 R^2 中由基 alpha 到基 beta 的过渡矩阵 C=[[ {a}, {b} ], [ {c}, {d} ]]，向量在基 alpha 下坐标为 ({x_1}, {x_2})^T，求在基 beta 下坐标的第一分量 y_1。",
+        "param_space": {
+          "a": [
+            2,
+            3
+          ],
+          "b": [
+            1
+          ],
+          "c": [
+            1
+          ],
+          "d": [
+            2,
+            3
+          ],
+          "x_1": [
+            1,
+            4
+          ],
+          "x_2": [
+            2,
+            3
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.schmidt_orthogonal",
+    "parent_node_id": "math1.linear_algebra.vector_space",
+    "title": "施密特正交化投影公式与规范正交基",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第三章 向量",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "math1.linear_algebra.vec_basis_transition"
+    ],
+    "tags": [
+      "施密特正交化",
+      "向量空间",
+      "规范正交基"
+    ],
+    "key_points": [
+      "施密特正交化第二步：beta_2 = alpha_2 - [(alpha_2, beta_1) / (beta_1, beta_1)] * beta_1",
+      "注意分母必须是内积 (beta_1, beta_1) = ||beta_1||^2，而非向量模长 ||beta_1||",
+      "全部正交化结束后再各自除以模长完成单位化"
+    ],
+    "common_traps": [
+      "投影公式分母漏写平方，用 ||beta_1|| 代替 ||beta_1||^2",
+      "先对 beta_1 单位化后仍多除了一次模长导致错位"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "a_2 - (v / u) * a_1",
+      "latex": "(\\beta_2)_1 = a_2 - \\frac{v}{u} a_1",
+      "variables": {
+        "a_1": "beta_1 对应分量",
+        "a_2": "alpha_2 对应分量",
+        "u": "模平方 ||beta_1||^2 (u > 0)",
+        "v": "向量内积 (alpha_2, beta_1)"
+      },
+      "boundary_conditions": [
+        "u = (beta_1, beta_1) > 0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "a_2 - (v / [MISSING]) * a_1",
+        "note": "记得是用内积 v 除以 beta_1 的某项度量，但不知是否要开方"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "a_2 - (v / sqrt(u)) * a_1",
+        "trap_name": "投影分母错将模平方记成模长",
+        "note": "把施密特正交化公式分母 ||beta_1||^2 误写成 ||beta_1|| = sqrt(u)。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.schmidt_orthogonal.v1",
+        "prompt_template": "做施密特正交化时，已知 ||beta_1||^2={u}，内积 (alpha_2, beta_1)={v}，两向量第一分量分别为 a_1={a_1}, a_2={a_2}，求正交向量 beta_2 的第一分量。",
+        "param_space": {
+          "a_1": [
+            1,
+            2
+          ],
+          "a_2": [
+            3,
+            5
+          ],
+          "u": [
+            4,
+            9
+          ],
+          "v": [
+            2,
+            6
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.sys_solution_dim",
+    "parent_node_id": "math1.linear_algebra.linear_systems",
+    "title": "线性方程组基础解系维数与非齐次解秩",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第四章 线性方程组",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "math1.linear_algebra.vec_basis_transition"
+    ],
+    "tags": [
+      "基础解系",
+      "解的结构",
+      "高频小题"
+    ],
+    "key_points": [
+      "齐次线性方程组 Ax=0 的基础解系所含线性无关解向量个数为 n - r(A)",
+      "非齐次线性方程组 Ax=b 相容时，最多存在 n - r(A) + 1 个线性无关解",
+      "自由变量个数与未知数总数 n 及系数矩阵秩 r 严格绑定"
+    ],
+    "common_traps": [
+      "混淆齐次解空间维数 (n-r) 与非齐次线性无关解最大个数 (n-r+1)",
+      "忘记矩阵列数 n 才是未知数个数，误把行数 m 当作 n"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "n - r + 1",
+      "latex": "s_{\\max} = n - r + 1",
+      "variables": {
+        "n": "系数矩阵列数（未知数个数）",
+        "r": "系数矩阵与增广矩阵的公共秩 (r <= n)"
+      },
+      "boundary_conditions": [
+        "r(A) = r(A, b) = r",
+        "b != 0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "n - r + [MISSING]",
+        "note": "记得在齐次基础解系维数 n-r 上还需加上特解贡献，但加几拿不准"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "n - r",
+        "trap_name": "混淆非齐次极大无关解数与齐次维数",
+        "note": "直接按齐次基础解系个数 n-r 作答，忘记加上非齐次特解带来的 +1 维。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.sys_solution_dim.v1",
+        "prompt_template": "已知 m x {n} 矩阵 A 满足 r(A) = r(A, b) = {r} (b != 0)，求非齐次方程组 A*x = b 线性无关解的最大个数。",
+        "param_space": {
+          "n": [
+            4,
+            5,
+            6
+          ],
+          "r": [
+            1,
+            2,
+            3
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.sys_nonhomog_combo",
+    "parent_node_id": "math1.linear_algebra.linear_systems",
+    "title": "非齐次线性方程组解的线性组合性质",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第四章 线性方程组",
+    "exam_weight": 3.0,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "math1.linear_algebra.sys_solution_dim"
+    ],
+    "tags": [
+      "解的组合",
+      "非齐次通解",
+      "高频考点"
+    ],
+    "key_points": [
+      "设 y1, y2 为 Ax=b 的解，线性组合 c1 y1 + c2 y2 仍为 Ax=b 的解当且仅当 c1 + c2 = 1",
+      "线性组合 c1 y1 + c2 y2 为对应齐次方程组 Ax=0 的解当且仅当 c1 + c2 = 0",
+      "非齐次通解 = 齐次基础解系线性组合 + 任意一个非齐次特解"
+    ],
+    "common_traps": [
+      "把非齐次解组合条件 (系数和=1) 与齐次解条件 (系数和=0) 搞混",
+      "求具体通解时随意给自由变量赋值未检查线性无关性"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "c_1 * y_1 + (1 - c_1) * y_2",
+      "latex": "y = c_1 y_1 + (1 - c_1) y_2",
+      "variables": {
+        "c_1": "第一解向量组合系数",
+        "y_1": "第一个非齐次解值",
+        "y_2": "第二个非齐次解值"
+      },
+      "boundary_conditions": [
+        "A*y_1 = b 且 A*y_2 = b",
+        "组合仍满足 A*y = b"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "c_1 * y_1 + [MISSING] * y_2",
+        "note": "记得两个系数要满足某种归一化关系，但第二个系数形式模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "c_1 * y_1 - c_1 * y_2",
+        "trap_name": "混淆非齐次解与齐次解组合系数和",
+        "note": "误套用系数和为 0 的齐次解构造条件，写出 c_1*(y_1 - y_2)。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.sys_nonhomog_combo.v1",
+        "prompt_template": "设 y_1={y_1}, y_2={y_2} 为非齐次方程组 A*x = b 的两个解的对应分量，若 c_1*y_1 + c_2*y_2 仍为该方程组的解且 c_1={c_1}，求该组合解对应分量的值。",
+        "param_space": {
+          "c_1": [
+            2,
+            3,
+            -1
+          ],
+          "y_1": [
+            1,
+            4
+          ],
+          "y_2": [
+            2,
+            5
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.eigen_trace_det_poly",
+    "parent_node_id": "math1.linear_algebra.eigen_diagonalization",
+    "title": "矩阵特征值多项式、行列式与矩阵的迹",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第五章 矩阵的特征值和特征向量",
+    "exam_weight": 3.0,
+    "difficulty_base": 7.4,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "math1.linear_algebra.sys_solution_dim"
+    ],
+    "tags": [
+      "特征值",
+      "矩阵迹",
+      "高频计算"
+    ],
+    "key_points": [
+      "若矩阵 A 特征值为 l_1, l_2, l_3，则矩阵多项式 f(A) 的特征值为 f(l_1), f(l_2), f(l_3)",
+      "矩阵迹等于全部特征值之和：tr(A^k + cE) = (l_1^k+c) + (l_2^k+c) + (l_3^k+c) = sum l_i^k + 3c",
+      "行列式等于全部特征值之积：|A| = prod l_i"
+    ],
+    "common_traps": [
+      "计算 tr(A^k + cE) 时忘记单位矩阵 cE 的迹是 n*c=3c 而误写成 c",
+      "以为两个特征值相同的矩阵一定相似（必须检验几何重数等于代数重数）"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "l_1**k + l_2**k + l_3**k + 3 * c",
+      "latex": "\\operatorname{tr}(A^k + cE) = \\lambda_1^k + \\lambda_2^k + \\lambda_3^k + 3c",
+      "variables": {
+        "l_1": "特征值 1",
+        "l_2": "特征值 2",
+        "l_3": "特征值 3",
+        "k": "矩阵幂次",
+        "c": "单位矩阵系数"
+      },
+      "boundary_conditions": [
+        "A 为 3 阶方阵"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "l_1**k + l_2**k + l_3**k + [MISSING] * c",
+        "note": "记得迹是各特征值幂次和再加上 cE 的贡献，但倍数系数模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "l_1**k + l_2**k + l_3**k + c",
+        "trap_name": "单位矩阵数乘 cE 的迹漏乘阶数 3",
+        "note": "错把 tr(cE) 当作标量 c 而非 n*c = 3c。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.eigen_trace_det_poly.v1",
+        "prompt_template": "已知 3 阶矩阵 A 的特征值为 {l_1}, {l_2}, {l_3}，求矩阵多项式 A^{k} + {c}*E 的迹 tr(A^{k} + {c}*E)。",
+        "param_space": {
+          "l_1": [
+            1,
+            -1
+          ],
+          "l_2": [
+            2,
+            3
+          ],
+          "l_3": [
+            1,
+            4
+          ],
+          "k": [
+            2,
+            3
+          ],
+          "c": [
+            1,
+            2
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.eigen_real_sym_ortho",
+    "parent_node_id": "math1.linear_algebra.eigen_diagonalization",
+    "title": "伴随矩阵特征值与实对称矩阵正交对角化",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第五章 矩阵的特征值和特征向量",
+    "exam_weight": 3.0,
+    "difficulty_base": 7.8,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "math1.linear_algebra.eigen_trace_det_poly",
+      "math1.linear_algebra.schmidt_orthogonal"
+    ],
+    "tags": [
+      "实对称矩阵",
+      "正交对角化",
+      "伴随特征值"
+    ],
+    "key_points": [
+      "实对称矩阵特征值必为实数，不同特征值的特征向量必互相正交，且必可正交对角化",
+      "对重特征值对应的线性无关特征向量必须先做施密特正交化再单位化",
+      "3 阶可逆阵 A 的伴随矩阵 A^* 特征值为 |A|/l_i，故 tr(A^*) = l_1 l_2 + l_2 l_3 + l_1 l_3"
+    ],
+    "common_traps": [
+      "混淆 tr(A^*) 与 tr(A^{-1})，漏乘 |A| = l_1 l_2 l_3",
+      "构建正交阵 Q 时列向量顺序与对角阵 Lambda 特征值顺序未一一对齐"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "l_1 * l_2 + l_2 * l_3 + l_1 * l_3",
+      "latex": "\\operatorname{tr}(A^*) = \\lambda_1\\lambda_2 + \\lambda_2\\lambda_3 + \\lambda_1\\lambda_3",
+      "variables": {
+        "l_1": "非零特征值 1",
+        "l_2": "非零特征值 2",
+        "l_3": "非零特征值 3"
+      },
+      "boundary_conditions": [
+        "A 为 3 阶可逆矩阵，l_1, l_2, l_3 != 0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "l_1 * l_2 + l_2 * l_3 + [MISSING]",
+        "note": "记得 A^* 的迹是特征值两两乘积对称和，但漏掉最后一对乘积"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "1 / l_1 + 1 / l_2 + 1 / l_3",
+        "trap_name": "混淆伴随矩阵 A^* 与逆矩阵 A^{-1} 的迹",
+        "note": "把 A^* 特征值误记成 1/l_i 漏乘系数 |A|。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.eigen_real_sym_ortho.v1",
+        "prompt_template": "已知 3 阶可逆矩阵 A 的特征值为 {l_1}, {l_2}, {l_3}，求其伴随矩阵 A^* 的迹 tr(A^*)。",
+        "param_space": {
+          "l_1": [
+            1,
+            2
+          ],
+          "l_2": [
+            2,
+            3
+          ],
+          "l_3": [
+            3,
+            4
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.quad_rayleigh_bounds",
+    "parent_node_id": "math1.linear_algebra.quadratic_forms",
+    "title": "二次型正交变换标准形与瑞利商极值界",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第六章 二次型",
+    "exam_weight": 2.5,
+    "difficulty_base": 7.4,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "math1.linear_algebra.eigen_real_sym_ortho"
+    ],
+    "tags": [
+      "二次型",
+      "正交变换",
+      "瑞利商"
+    ],
+    "key_points": [
+      "正交变换 x = Qy 化实二次型为标准形，对角元恰好为矩阵 A 的全部特征值",
+      "正交变换保持向量范数不变 ||y||^2 = ||x||^2 = r^2",
+      "由瑞利商不等式 l_min ||x||^2 <= x^T A x <= l_max ||x||^2 得球面上最大值为 l_m * r^2"
+    ],
+    "common_traps": [
+      "计算球面 ||x||=r 上二次型最大值时忘记把半径 r 平方",
+      "混淆正交变换标准形（保持特征值）与配方法标准形（仅保持正负惯性指数）"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "l_m * r**2",
+      "latex": "\\max_{\\|x\\|=r} x^T A x = \\lambda_{\\max} r^2",
+      "variables": {
+        "l_m": "实对称矩阵最大特征值",
+        "r": "球面约束半径 (r > 0)"
+      },
+      "boundary_conditions": [
+        "A 为实对称矩阵，||x|| = r"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "l_m * [MISSING]",
+        "note": "记得最大值由最大特征值和球面半径决定，但半径的次数记模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "l_m * r",
+        "trap_name": "条件最值漏将半径 r 平方",
+        "note": "错把 ||x||^2 = r^2 记成 r，算出 l_m * r。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.quad_rayleigh_bounds.v1",
+        "prompt_template": "已知实对称矩阵 A 的最大特征值为 {l_m}，求二次型 f(x)=x^T A x 在球面 ||x||={r} 上的最大值。",
+        "param_space": {
+          "l_m": [
+            3,
+            5,
+            7
+          ],
+          "r": [
+            2,
+            3,
+            4
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.linear_algebra.quad_pos_def_minor",
+    "parent_node_id": "math1.linear_algebra.quadratic_forms",
+    "title": "二次型矩阵构造与顺序主子式正定判别",
+    "subject": "math1",
+    "sub_domain": "linear_algebra",
+    "chapter": "线性代数 第六章 二次型",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "math1.linear_algebra.eigen_real_sym_ortho"
+    ],
+    "tags": [
+      "正定矩阵",
+      "顺序主子式",
+      "高频易错"
+    ],
+    "key_points": [
+      "将二次型 f(x_1, x_2) = a x_1^2 + b x_1 x_2 + c x_2^2 写成实对称矩阵时，交叉项系数须除以 2 填到对称位",
+      "实对称矩阵正定充要条件：各阶顺序主子式全大于 0 <=> 全部特征值大于 0 <=> 正惯性指数 p=n",
+      "二阶顺序主子式 Delta_2 = a*c - (b/2)^2 = a*c - b^2/4"
+    ],
+    "common_traps": [
+      "构造二次型对称矩阵时忘记将交叉项系数 b 除以 2 填到非对角位置",
+      "判别正定性前未核验矩阵是否对称"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "a * c - b**2 / 4",
+      "latex": "\\Delta_2 = ac - \\frac{b^2}{4}",
+      "variables": {
+        "a": "x_1^2 系数",
+        "b": "交叉项 x_1*x_2 系数",
+        "c": "x_2^2 系数"
+      },
+      "boundary_conditions": [
+        "f(x_1, x_2) = a*x_1^2 + b*x_1*x_2 + c*x_2^2"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "a * c - b**2 / [MISSING]",
+        "note": "记得二阶主子式要减交叉项平方向，但分母常数记模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "a * c - b**2",
+        "trap_name": "交叉项系数未除以 2",
+        "note": "写二次型矩阵时直接将 b 填到非对角元，漏除以 2 导致算出 a*c - b^2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.linear_algebra.quad_pos_def_minor.v1",
+        "prompt_template": "已知二元二次型 f(x_1, x_2) = {a}*x_1^2 + {b}*x_1*x_2 + {c}*x_2^2，求其对应实对称矩阵的二阶顺序主子式 Delta_2。",
+        "param_space": {
+          "a": [
+            2,
+            4
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "c": [
+            3,
+            5
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.prob_inclusion_excl",
+    "parent_node_id": "math1.probability.events_bayes",
+    "title": "随机事件独立性与容斥加法公式",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第一章 随机事件和概率",
+    "exam_weight": 1.5,
+    "difficulty_base": 4.6,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "tags": [
+      "概率基础",
+      "独立性",
+      "容斥原理"
+    ],
+    "key_points": [
+      "加法公式：P(A U B) = P(A) + P(B) - P(AB)，减法公式：P(A-B) = P(A) - P(AB)",
+      "A, B 相互独立时 P(AB) = P(A)P(B)，且 A 与 B 补、A 补与 B 补亦相互独立",
+      "对正概率事件，互斥 (AB=空集) 与独立不能同时成立"
+    ],
+    "common_traps": [
+      "混淆互斥事件与独立事件，直接将独立事件并集写成 P(A)+P(B)",
+      "错把三个事件两两独立等同于三个事件相互独立"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "p_1 + p_2 - p_1 * p_2",
+      "latex": "P(A\\cup B) = p_1 + p_2 - p_1 p_2",
+      "variables": {
+        "p_1": "事件 A 发生概率 (0 < p_1 < 1)",
+        "p_2": "事件 B 发生概率 (0 < p_2 < 1)"
+      },
+      "boundary_conditions": [
+        "事件 A 与 B 相互独立"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "p_1 + p_2 - [MISSING]",
+        "note": "记得要加上两事件概率并减去重叠部分，但重叠交事件表达式模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "p_1 + p_2",
+        "trap_name": "独立事件错套互斥事件加法公式",
+        "note": "把相互独立误当成互不相容，漏减 P(AB) = p_1*p_2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.prob_inclusion_excl.v1",
+        "prompt_template": "已知随机事件 A 与 B 相互独立，且 P(A)={p_1}, P(B)={p_2}，求至少发生一个事件的概率 P(A U B)。",
+        "param_space": {
+          "p_1": [
+            0.2,
+            0.4
+          ],
+          "p_2": [
+            0.3,
+            0.5
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.prob_bayes_posterior",
+    "parent_node_id": "math1.probability.events_bayes",
+    "title": "全概率公式与贝叶斯后验概率计算",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第一章 随机事件和概率",
+    "exam_weight": 2.0,
+    "difficulty_base": 5.0,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "math1.probability.prob_inclusion_excl"
+    ],
+    "tags": [
+      "全概率",
+      "贝叶斯",
+      "高频考法"
+    ],
+    "key_points": [
+      "全概率公式（由因导果）：先找完备事件组 {A, A补}，P(B) = P(A)P(B|A) + P(A补)P(B|A补)",
+      "贝叶斯公式（执果溯因）：已知结果 B 发生，反推原因 A 的后验概率 P(A|B) = P(AB)/P(B)",
+      "划分完备事件组时务必核对各分支互斥且概率和为 1"
+    ],
+    "common_traps": [
+      "贝叶斯分母未按先验概率 p_a 与 1-p_a 加权，直接写 p_1 + p_2",
+      "混淆条件概率 P(A|B) 与 P(B|A) 的分母基准"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(p_a * p_1) / (p_a * p_1 + (1 - p_a) * p_2)",
+      "latex": "P(A\\mid B)=\\frac{p_a p_1}{p_a p_1 + (1-p_a)p_2}",
+      "variables": {
+        "p_a": "先验概率 P(A)",
+        "p_1": "条件概率 P(B|A)",
+        "p_2": "条件概率 P(B|not A)"
+      },
+      "boundary_conditions": [
+        "0 < p_a < 1",
+        "P(B) > 0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "(p_a * p_1) / (p_a * p_1 + [MISSING])",
+        "note": "记得分子是 P(A)P(B|A)，但全概率分母补事件的加权乘积记模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(p_a * p_1) / (p_1 + p_2)",
+        "trap_name": "全概率分母漏乘先验权重",
+        "note": "算全概率 P(B) 时直接把条件概率相加 p_1 + p_2，未乘先验概率 p_a 与 1-p_a。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.prob_bayes_posterior.v1",
+        "prompt_template": "已知 P(A)={p_a}，P(B|A)={p_1}，P(B|非A)={p_2}，求条件概率 P(A|B)。",
+        "param_space": {
+          "p_a": [
+            0.2,
+            0.4
+          ],
+          "p_1": [
+            0.8,
+            0.9
+          ],
+          "p_2": [
+            0.1,
+            0.3
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.rv_exp_memoryless",
+    "parent_node_id": "math1.probability.rv_1d_dist",
+    "title": "指数分布无记忆性与一维分布函数性质",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第二章 随机变量及其分布",
+    "exam_weight": 2.5,
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "math1.probability.prob_bayes_posterior",
+      "math1.calculus.improper_p_convergence"
+    ],
+    "tags": [
+      "指数分布",
+      "无记忆性",
+      "一维分布"
+    ],
+    "key_points": [
+      "分布函数 F(x)=P(X<=x) 满足单调不减、右连续、F(-∞)=0, F(+∞)=1",
+      "连续型指数分布 E(r) 与离散型几何分布是考研唯一具有无记忆性的两大分布",
+      "对 X ~ E(r)，条件生存概率 P(X > s + t | X > s) = P(X > t) = exp(-r*t)"
+    ],
+    "common_traps": [
+      "忘记指数分布无记忆性，错将条件概率写成联合无条件概率 exp(-r*(s+t))",
+      "求一维函数 Y=g(X) 分布时在非单调区段漏合并双支解"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "exp(-r * t)",
+      "latex": "P(X > s+t \\mid X > s) = P(X > t) = e^{-rt}",
+      "variables": {
+        "r": "指数分布率参数 (r > 0)",
+        "s": "已存活时间 (s > 0)",
+        "t": "额外延续时间 (t > 0)"
+      },
+      "boundary_conditions": [
+        "X ~ Exp(r) 且 r > 0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "exp(-r * [MISSING])",
+        "note": "记得指数分布条件生存概率仍为负指数，但时间自变量只看 t 还是 s+t 模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "exp(-r * (s + t))",
+        "trap_name": "忽略指数分布无记忆性",
+        "note": "直接按 P(X > s+t) 计算而忘记条件 P(X > s) 在分母约去了 exp(-r*s)。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.rv_exp_memoryless.v1",
+        "prompt_template": "设随机变量 X 服从参数为 {r} 的指数分布 E({r})，求条件概率 P(X > {s} + {t} | X > {s})。",
+        "param_space": {
+          "r": [
+            0.5,
+            1.0,
+            2.0
+          ],
+          "s": [
+            1,
+            2
+          ],
+          "t": [
+            1,
+            3
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.rv_poisson_binom",
+    "parent_node_id": "math1.probability.rv_1d_dist",
+    "title": "泊松分布、二项分布及概率累加补集",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第二章 随机变量及其分布",
+    "exam_weight": 2.5,
+    "difficulty_base": 5.8,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "math1.probability.prob_inclusion_excl"
+    ],
+    "tags": [
+      "常见分布",
+      "泊松分布",
+      "概率计算"
+    ],
+    "key_points": [
+      "泊松分布 X ~ P(u) 满足 P(X=k) = u^k e^{-u} / k!，且 E(X) = D(X) = u",
+      "利用补事件求至少两次发生概率：P(X >= 2) = 1 - P(X=0) - P(X=1) = 1 - e^{-u}(1 + u)",
+      "独立同参数泊松分布具有可加性：X+Y ~ P(u1 + u2)"
+    ],
+    "common_traps": [
+      "计算 P(X >= 2) 时只减去了 P(X=0)=e^{-u}，漏减 P(X=1)=u e^{-u}",
+      "二项分布 B(n, p) 均值 np 与方差 np(1-p) 混淆"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "1 - exp(-u) * (1 + u)",
+      "latex": "P(X \\ge 2) = 1 - e^{-u}(1 + u)",
+      "variables": {
+        "u": "泊松分布强度参数 lambda (u > 0)"
+      },
+      "boundary_conditions": [
+        "X ~ Poisson(u)",
+        "k = 0, 1 均不属于 {X >= 2}"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "1 - exp(-u) * (1 + [MISSING])",
+        "note": "记得补事件由 e^{-u} 乘一个一次多项式组成，但线性项丢失"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "1 - exp(-u)",
+        "trap_name": "补事件漏减 X=1 概率",
+        "note": "误把 P(X >= 2) 与 P(X >= 1) 混淆，漏减了 P(X=1) = u*exp(-u)。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.rv_poisson_binom.v1",
+        "prompt_template": "设随机变量 X 服从参数为 {u} 的泊松分布 P({u})，求概率 P(X >= 2)。",
+        "param_space": {
+          "u": [
+            1,
+            2,
+            3
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.rv2d_max_min_cdf",
+    "parent_node_id": "math1.probability.rv_2d_dist",
+    "title": "二维独立随机变量最值分布函数推导",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第三章 多维随机变量及其分布",
+    "exam_weight": 3.5,
+    "difficulty_base": 7.0,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "math1.probability.rv_exp_memoryless",
+      "math1.calculus.double_int_polar"
+    ],
+    "tags": [
+      "二维随机变量",
+      "最值分布",
+      "大题常考"
+    ],
+    "key_points": [
+      "设 X, Y 相互独立：最大值分布 F_max(z) = P(X<=z, Y<=z) = F_1(z) F_2(z)",
+      "最小值分布必须先转对立事件：F_min(z) = 1 - P(X>z, Y>z) = 1 - [1 - F_1(z)][1 - F_2(z)]",
+      "对一般二维分布，求边缘密度须画出支撑域确定上下限，切勿直接套 (-∞,+∞)"
+    ],
+    "common_traps": [
+      "把最小值分布函数 F_min(z) 错记成最大值公式 F_1(z) * F_2(z)",
+      "求 Z=X+Y 卷积分布时漏分段讨论积分区间的几何交集形状"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "1 - (1 - f_1) * (1 - f_2)",
+      "latex": "F_{\\min}(z) = 1 - \\left[1-F_1(z)\\right]\\left[1-F_2(z)\\right]",
+      "variables": {
+        "f_1": "F_X(z) 的取值 (0 <= f_1 <= 1)",
+        "f_2": "F_Y(z) 的取值 (0 <= f_2 <= 1)"
+      },
+      "boundary_conditions": [
+        "X 与 Y 相互独立"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "1 - [MISSING] * (1 - f_2)",
+        "note": "记得要用 1 减去生存概率乘积，但第一个生存概率因子缺失"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "f_1 * f_2",
+        "trap_name": "混淆 min(X,Y) 与 max(X,Y) 的分布函数",
+        "note": "直接用 F_1(z)*F_2(z) 替代最小值分布，实际上那是 max(X,Y) 的公式。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.rv2d_max_min_cdf.v1",
+        "prompt_template": "设随机变量 X 与 Y 相互独立，在 z 处分布函数值分别为 F_X(z)={f_1}, F_Y(z)={f_2}，求 Z=min(X,Y) 在 z 处的分布函数值 F_Z(z)。",
+        "param_space": {
+          "f_1": [
+            0.3,
+            0.6
+          ],
+          "f_2": [
+            0.4,
+            0.7
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.rv2d_normal_cond",
+    "parent_node_id": "math1.probability.rv_2d_dist",
+    "title": "二维正态分布独立性与条件期望",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第三章 多维随机变量及其分布",
+    "exam_weight": 3.0,
+    "difficulty_base": 7.4,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "math1.probability.rv2d_max_min_cdf"
+    ],
+    "tags": [
+      "二维正态",
+      "条件分布",
+      "核心性质"
+    ],
+    "key_points": [
+      "二维正态分布的两个边缘分布均为一维正态，且 X 与 Y 独立 <=> 相关系数 rho = 0",
+      "条件分布 (Y | X=x) 服从正态分布，条件数学期望 E(Y|X=x) = mu_2 + rho*(s_2/s_1)*(x - mu_1)",
+      "条件方差 D(Y|X=x) = s_2^2 (1 - rho^2)，与具体条件取值 x 无关"
+    ],
+    "common_traps": [
+      "把条件期望斜率中的标准差比值 s_2 / s_1 分子分母颠倒写成 s_1 / s_2",
+      "在非正态分布下也误以为相关系数为 0 就能推出相互独立"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "mu_2 + rho * (s_2 / s_1) * (x - mu_1)",
+      "latex": "E(Y\\mid X=x) = \\mu_2 + \\rho\\frac{\\sigma_2}{\\sigma_1}(x-\\mu_1)",
+      "variables": {
+        "mu_1": "X 的期望",
+        "mu_2": "Y 的期望",
+        "s_1": "X 的标准差 (s_1 > 0)",
+        "s_2": "Y 的标准差 (s_2 > 0)",
+        "rho": "X 与 Y 的相关系数",
+        "x": "给定条件取值 x"
+      },
+      "boundary_conditions": [
+        "(X, Y) 服从二维正态分布，s_1 > 0, s_2 > 0"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "mu_2 + rho * [MISSING] * (x - mu_1)",
+        "note": "记得条件期望是关于 x 的线性回归，但标准化尺度比 s_2/s_1 记模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "mu_2 + rho * (s_1 / s_2) * (x - mu_1)",
+        "trap_name": "回归斜率标准差比值颠倒",
+        "note": "把 E(Y|X=x) 中的尺度比错写成 s_1 / s_2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.rv2d_normal_cond.v1",
+        "prompt_template": "设 (X, Y) ~ N({mu_1}, {mu_2}; {s_1}^2, {s_2}^2; {rho})，求条件期望 E(Y | X={x})。",
+        "param_space": {
+          "mu_1": [
+            1
+          ],
+          "mu_2": [
+            2
+          ],
+          "s_1": [
+            2
+          ],
+          "s_2": [
+            4,
+            6
+          ],
+          "rho": [
+            0.5
+          ],
+          "x": [
+            3,
+            5
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.char_var_cov",
+    "parent_node_id": "math1.probability.numerical_characteristics",
+    "title": "线性组合方差、协方差与相关系数展开",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第四、五章 数字特征与极限定理",
+    "exam_weight": 3.0,
+    "difficulty_base": 6.5,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 7,
+    "prereq_ids": [
+      "math1.probability.rv2d_normal_cond"
+    ],
+    "tags": [
+      "数字特征",
+      "方差协方差",
+      "大题必会"
+    ],
+    "key_points": [
+      "期望线性性无条件成立；方差计算首选 D(X) = E(X^2) - [E(X)]^2",
+      "线性组合方差公式 D(aX - bY) = a^2 D(X) + b^2 D(Y) - 2 a b Cov(X, Y)",
+      "协方差 Cov(X,Y) = rho * sqrt(D(X) * D(Y))，注意即使相减变量方差项仍取正号 +b^2 D(Y)"
+    ],
+    "common_traps": [
+      "计算 D(aX - bY) 时错将第二项 +b^2 D(Y) 写成减号 -b^2 D(Y)",
+      "未确认 X 与 Y 独立就直接忽略协方差项或误拆 E(XY)=E(X)E(Y)"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "a**2 * d_1 + b**2 * d_2 - 2 * a * b * rho * sqrt(d_1 * d_2)",
+      "latex": "D(aX-bY)=a^2 d_1 + b^2 d_2 - 2ab\\rho\\sqrt{d_1 d_2}",
+      "variables": {
+        "a": "X 线性系数",
+        "b": "Y 线性减系数",
+        "d_1": "方差 D(X) (d_1 > 0)",
+        "d_2": "方差 D(Y) (d_2 > 0)",
+        "rho": "相关系数"
+      },
+      "boundary_conditions": [
+        "d_1 > 0, d_2 > 0",
+        "Cov(X,Y) = rho*sqrt(d_1*d_2)"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "a**2 * d_1 + b**2 * d_2 - [MISSING] * a * b * rho * sqrt(d_1 * d_2)",
+        "note": "记得减号后的交叉协方差项，但交叉项系数 2 记不清"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "a**2 * d_1 - b**2 * d_2 - 2 * a * b * rho * sqrt(d_1 * d_2)",
+        "trap_name": "方差公式把 (-b)^2 错算为负号",
+        "note": "错把 D(aX - bY) 中第二项写成 -b^2 * d_2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.char_var_cov.v1",
+        "prompt_template": "已知 D(X)={d_1}, D(Y)={d_2}，相关系数 rho={rho}，求线性组合方差 D({a}*X - {b}*Y)。",
+        "param_space": {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            2,
+            3
+          ],
+          "d_1": [
+            4
+          ],
+          "d_2": [
+            9
+          ],
+          "rho": [
+            0.5,
+            -0.5
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.char_chebyshev_clt",
+    "parent_node_id": "math1.probability.numerical_characteristics",
+    "title": "切比雪夫不等式概率下界与极限定理",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第四、五章 数字特征与极限定理",
+    "exam_weight": 3.0,
+    "difficulty_base": 6.6,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 7,
+    "prereq_ids": [
+      "math1.probability.char_var_cov"
+    ],
+    "tags": [
+      "切比雪夫不等式",
+      "大数定律",
+      "中心极限定理"
+    ],
+    "key_points": [
+      "切比雪夫不等式：P{|X - E(X)| >= eps} <= D(X) / eps^2，等价地 P{|X - E(X)| < eps} >= 1 - D(X)/eps^2",
+      "对独立同分布样本均值 Xbar_n，方差为 d / n，故概率下界为 1 - d / (n * eps^2)",
+      "辛钦大数定律给出样本均值依概率收敛于总体期望，中心极限定理给出近似正态分布"
+    ],
+    "common_traps": [
+      "切比雪夫不等式分母忘记把偏差阈值 eps 平方",
+      "套用样本均值方差时漏除样本容量 n"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "1 - d / (n * eps**2)",
+      "latex": "P(|\\bar{X}_n - \\mu| < \\varepsilon) \\ge 1 - \\frac{\\sigma^2}{n\\varepsilon^2}",
+      "variables": {
+        "d": "总体方差 sigma^2",
+        "n": "独立样本容量 (n >= 1)",
+        "eps": "偏差正阈值 (eps > 0)"
+      },
+      "boundary_conditions": [
+        "eps > 0 且 n >= 1",
+        "总体具有有限方差 d"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "1 - d / (n * [MISSING])",
+        "note": "记得概率下界为 1 减去方差除以 n 与阈值相关的项，但阈值次幂模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "1 - d / (n * eps)",
+        "trap_name": "切比雪夫不等式分母阈值漏平方",
+        "note": "忘记分母是 eps^2 而写成 1 - d / (n*eps)。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.char_chebyshev_clt.v1",
+        "prompt_template": "设总体方差为 {d}，独立抽样容量 n={n} 得样本均值 Xbar，用切比雪夫不等式估计 P(|Xbar - mu| < {eps}) 的下界。",
+        "param_space": {
+          "d": [
+            4,
+            9
+          ],
+          "n": [
+            25,
+            100
+          ],
+          "eps": [
+            0.5,
+            2.0
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.stat_chi2_moments",
+    "parent_node_id": "math1.probability.sampling_distributions",
+    "title": "三大抽样分布构造与卡方分布二阶矩",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第六章 数理统计的基本概念",
+    "exam_weight": 1.5,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 8,
+    "prereq_ids": [
+      "math1.probability.char_chebyshev_clt"
+    ],
+    "tags": [
+      "卡方分布",
+      "抽样分布",
+      "高频填空"
+    ],
+    "key_points": [
+      "chi^2(n) 为 n 个独立标准正态平方和，其期望 E(X) = n，方差 D(X) = 2n",
+      "由二阶矩公式 E(X^2) = D(X) + [E(X)]^2 = 2n + n^2 = n(n + 2)",
+      "构造 t(n) 与 F(n1,n2) 分布时必须检查分子与分母独立并各除以自由度"
+    ],
+    "common_traps": [
+      "把 chi^2(n) 的方差 D(X)=2n 误记为 n，导致二阶矩错算成 n^2 + n",
+      "构造 t 统计量时忘记检验分子标准正态与分母卡方变量相互独立"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "n * (n + 2)",
+      "latex": "E(X^2) = n(n+2),\\quad X\\sim\\chi^2(n)",
+      "variables": {
+        "n": "卡方分布自由度 (n >= 1)"
+      },
+      "boundary_conditions": [
+        "X ~ chi^2(n)",
+        "E(X)=n, D(X)=2n"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "n * (n + [MISSING])",
+        "note": "记得二阶矩等于 n^2 加上自由度的某倍，但倍数是 1 还是 2 模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "n**2 + n",
+        "trap_name": "卡方分布方差 2n 误记为 n",
+        "note": "误把 D(X)=n 代入 E(X^2)=D(X)+E(X)^2，错得 n^2 + n。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.stat_chi2_moments.v1",
+        "prompt_template": "已知随机变量 X 服从自由度为 {n} 的卡方分布 chi^2({n})，求其二阶原点矩 E(X^2)。",
+        "param_space": {
+          "n": [
+            2,
+            4,
+            8
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.stat_t_f_quantile",
+    "parent_node_id": "math1.probability.sampling_distributions",
+    "title": "正态总体抽样定理与样本方差无偏自由度",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第六章 数理统计的基本概念",
+    "exam_weight": 2.0,
+    "difficulty_base": 6.4,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 8,
+    "prereq_ids": [
+      "math1.probability.stat_chi2_moments"
+    ],
+    "tags": [
+      "正态抽样",
+      "样本方差",
+      "自由度"
+    ],
+    "key_points": [
+      "样本方差 S^2 = [1/(n-1)] sum (X_i - Xbar)^2 是总体方差 d 的无偏估计",
+      "因 (n-1)S^2/d ~ chi^2(n-1)，故偏差平方和的期望 E[sum (X_i - Xbar)^2] = (n - 1) * d",
+      "正态总体下样本均值 Xbar 与样本方差 S^2 相互独立"
+    ],
+    "common_traps": [
+      "把离差平方和的自由度 (n-1) 错记为样本容量 n",
+      "混淆分位数倒数性质 F_{1-alpha}(n1,n2) = 1 / F_alpha(n2,n1) 的自由度前后顺序"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(n - 1) * d",
+      "latex": "E\\left[\\sum_{i=1}^n (X_i-\\bar{X})^2\\right] = (n-1)\\sigma^2",
+      "variables": {
+        "n": "正态样本容量 (n >= 2)",
+        "d": "总体方差 sigma^2"
+      },
+      "boundary_conditions": [
+        "n >= 2",
+        "X_1,...,X_n 独立同服从正态分布 N(mu, d)"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "[MISSING] * d",
+        "note": "记得离差平方和期望与方差 d 成正比，但自由度因子是 n 还是 n-1 模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "n * d",
+        "trap_name": "混淆无偏自由度 n-1 与样本容量 n",
+        "note": "忘记样本均值替换总体均值消耗了 1 个自由度，错算为 n*d。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.stat_t_f_quantile.v1",
+        "prompt_template": "设 X_1,...,X_{n} 独立同服从总体 N(mu, {d})，求样本离差平方和 sum (X_i - Xbar)^2 的数学期望。",
+        "param_space": {
+          "n": [
+            5,
+            10,
+            20
+          ],
+          "d": [
+            2,
+            4,
+            9
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.est_mle_unbiased",
+    "parent_node_id": "math1.probability.parameter_est_hypothesis",
+    "title": "最大似然估计边界极值与无偏性修正",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第七、八章 参数估计与假设检验",
+    "exam_weight": 3.0,
+    "difficulty_base": 7.2,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 9,
+    "prereq_ids": [
+      "math1.probability.stat_t_f_quantile",
+      "math1.calculus.hessian_lagrange_extrema"
+    ],
+    "tags": [
+      "参数估计",
+      "最大似然",
+      "无偏估计"
+    ],
+    "key_points": [
+      "参数处于密度支撑区间端点（如 U(0, theta)）时不能对似然求导，MLE 直接取样本最大值 M",
+      "因 E(M) = [n / (n + 1)] theta，故无偏修正估计量为 ((n + 1) / n) * M",
+      "同为无偏估计量时方差更小者更有效"
+    ],
+    "common_traps": [
+      "无偏修正系数 (n+1)/n 分子分母记反，误写成 n/(n+1)",
+      "对 U(0, theta) 仍机械地对对数似然函数求导令 0 求解"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "((n + 1) / n) * m",
+      "latex": "\\hat{\\theta}_U = \\frac{n+1}{n} M",
+      "variables": {
+        "n": "样本容量 (n >= 1)",
+        "m": "样本最大值 max(X_1, ..., X_n)"
+      },
+      "boundary_conditions": [
+        "X_1,...,X_n ~ U(0, theta) 独立同分布"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "([MISSING] / n) * m",
+        "note": "记得最大值估计量有偏需要放大修正，但分子项是 n+1 还是 n-1 模糊"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(n / (n + 1)) * m",
+        "trap_name": "无偏修正系数分子分母写反",
+        "note": "错把 E(M) 的比例系数 n/(n+1) 直接当成了修正乘子。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.est_mle_unbiased.v1",
+        "prompt_template": "设样本来自均匀分布 U(0, theta)，样本容量 n={n} 且样本最大观测值为 m={m}，求基于最大值的无偏估计值 theta_hat。",
+        "param_space": {
+          "n": [
+            4,
+            9,
+            19
+          ],
+          "m": [
+            2,
+            5,
+            10
+          ]
+        },
+        "score_points": 5.0,
+        "tolerance": 0.001
+      }
+    ]
+  },
+  {
+    "card_id": "math1.probability.est_confidence_width",
+    "parent_node_id": "math1.probability.parameter_est_hypothesis",
+    "title": "数一专属正态均值置信区间宽度与假设检验",
+    "subject": "math1",
+    "sub_domain": "probability",
+    "chapter": "概率论与数理统计 第七、八章 参数估计与假设检验",
+    "exam_weight": 2.5,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 10.0,
+    "unlock_week": 9,
+    "prereq_ids": [
+      "math1.probability.stat_t_f_quantile"
+    ],
+    "tags": [
+      "数一专属",
+      "区间估计",
+      "假设检验"
+    ],
+    "key_points": [
+      "方差已知时正态均值双侧置信区间为 Xbar ± z_{alpha/2} * (s / sqrt(n))",
+      "区间总宽度 W = 2 * z * s / sqrt(n)（注意必须乘 2）",
+      "假设检验两类错误：第一类弃真概率 alpha，第二类取伪概率 beta"
+    ],
+    "common_traps": [
+      "算置信区间总宽度时只算了单侧误差限 z*s/sqrt(n)，漏乘 2",
+      "区间估计与假设检验中混淆双侧分位数 z_{alpha/2} 与单侧分位数 z_alpha"
+    ],
+    "canonical_formula": {
+      "sympy_expr": "(2 * z * s) / sqrt(n)",
+      "latex": "W = \\frac{2 z_{\\alpha/2} \\sigma}{\\sqrt{n}}",
+      "variables": {
+        "z": "双侧标准正态临界值 z_{alpha/2}",
+        "s": "已知总体标准差 sigma (s > 0)",
+        "n": "样本容量 (n >= 1)"
+      },
+      "boundary_conditions": [
+        "总体方差 s^2 已知",
+        "双侧置信区间总宽度"
+      ]
+    },
+    "corruption_variants": [
+      {
+        "level": "foggy",
+        "sympy_expr": "([MISSING] * z * s) / sqrt(n)",
+        "note": "记得单侧误差限是 z*s/sqrt(n)，但忘记总宽度倍数因子"
+      },
+      {
+        "level": "corrupted",
+        "sympy_expr": "(z * s) / sqrt(n)",
+        "trap_name": "单侧误差半径误当双侧总宽度",
+        "note": "把单侧边际误差直接作为整个置信区间的长度输出，漏乘 2。"
+      }
+    ],
+    "question_templates": [
+      {
+        "template_id": "math1.probability.est_confidence_width.v1",
+        "prompt_template": "正态总体标准差已知为 {s}，样本容量 n={n}，双侧分位数临界值 z={z}，求均值 mu 置信区间的总宽度 W。",
+        "param_space": {
+          "z": [
+            1.96,
+            2.58
+          ],
+          "s": [
+            2,
+            5
+          ],
+          "n": [
+            16,
+            25,
+            100
+          ]
+        },
+        "score_points": 4.0,
+        "tolerance": 0.001
+      }
+    ]
+  }
+]

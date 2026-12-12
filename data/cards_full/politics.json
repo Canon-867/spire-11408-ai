@@ -1,0 +1,522 @@
+[
+  {
+    "card_id": "politics.pol_theory.marx_dialectics_mat",
+    "parent_node_id": "politics.pol_theory.marxism",
+    "title": "马原唯物论与唯物辩证法三大规律",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第一部分 马克思主义基本原理",
+    "exam_weight": 6.0,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "tags": [
+      "马原哲学",
+      "唯物论",
+      "辩证法"
+    ],
+    "key_points": [
+      "唯物论：物质决定意识、意识能动反作用（不可直接改造客观世界）、尊重客观规律与发挥主观能动性",
+      "辩证法三大规律：对立统一（矛盾普遍/特殊性、主次矛盾及矛盾主次方面）、量变质变、否定之否定",
+      "五对基本范畴（原因结果、必然偶然、可能现实、现象本质、内容形式）高频用于材料分析切入点"
+    ],
+    "common_traps": [
+      "选择题中误选“意识可以直接改造客观世界”或把矛盾主次方面与主次矛盾混用",
+      "把唯心主义与旧唯物主义对物质意识的划分标准记反"
+    ]
+  },
+  {
+    "card_id": "politics.pol_theory.marx_epistemology",
+    "parent_node_id": "politics.pol_theory.marxism",
+    "title": "马原认识论、真理价值与唯物史观基本原理",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第一部分 马克思主义基本原理",
+    "exam_weight": 5.0,
+    "difficulty_base": 6.6,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "politics.pol_theory.marx_dialectics_mat"
+    ],
+    "tags": [
+      "认识论",
+      "唯物史观",
+      "第34题核心"
+    ],
+    "key_points": [
+      "实践决定认识；感性认识向理性认识飞跃；认识过程反复性与无限性；真理绝对性与相对性辩证统一",
+      "真理与价值辩证统一（实践检验真理唯一标准、成功实践须同时合规律性与合目的性）",
+      "唯物史观：社会存在决定社会意识、生产力与生产关系、经济基础与上层建筑、人民群众是历史创造者"
+    ],
+    "common_traps": [
+      "混淆直接经验/间接经验（二者都属认识来源与途径）与感性认识/理性认识",
+      "只背原理名称而在分析题中不结合材料具体展开对应方法论"
+    ]
+  },
+  {
+    "card_id": "politics.pol_theory.marx_pol_econ",
+    "parent_node_id": "politics.pol_theory.marxism",
+    "title": "马克思主义政治经济学与科学社会主义核心考点",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第一部分 马克思主义基本原理",
+    "exam_weight": 5.0,
+    "difficulty_base": 7.0,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "politics.pol_theory.marx_dialectics_mat"
+    ],
+    "tags": [
+      "政经计算",
+      "剩余价值",
+      "科社"
+    ],
+    "key_points": [
+      "商品二因素（使用价值与价值）与劳动二重性（具体劳动与抽象劳动）；货币五大职能",
+      "不变资本 c 与可变资本 v；剩余价值率 m'=m/v、利润率 p'=m/(c+v)、资本有机构成 c:v",
+      "绝对/相对/超额剩余价值区别；垄断资本主义新变化与空想 vs 科学社会主义区别"
+    ],
+    "common_traps": [
+      "政经计算混淆剩余价值率 m/v 与利润率 m/(c+v)",
+      "把固定资本/流动资本划分（按价值周转方式）错套到不变资本 c/可变资本 v 划分上"
+    ]
+  },
+  {
+    "card_id": "politics.pol_theory.mao_revolution_reform",
+    "parent_node_id": "politics.pol_theory.mao_xi_thought",
+    "title": "毛泽东思想核心体系与社会主义改造道路",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第二、三部分 毛中特与习思想概论",
+    "exam_weight": 5.0,
+    "difficulty_base": 5.4,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 2,
+    "prereq_ids": [],
+    "tags": [
+      "毛思想",
+      "新民主主义",
+      "三大改造"
+    ],
+    "key_points": [
+      "毛泽东思想活的灵魂：实事求是、群众路线、独立自主",
+      "新民主主义革命总路线、三大法宝（统一战线、武装斗争、党的建设）及革命对象与动力划分",
+      "社会主义改造（农业/手工业/资本主义工商业和平赎买）与《论十大关系》、两类不同性质矛盾学说"
+    ],
+    "common_traps": [
+      "混淆新民主主义革命时期与社会主义改造时期对民族资产阶级的经济与政治政策",
+      "记混土地革命、抗日战争、解放战争及建国后各时期政权与经济成分表述"
+    ]
+  },
+  {
+    "card_id": "politics.pol_theory.xi_ten_clarifications",
+    "parent_node_id": "politics.pol_theory.mao_xi_thought",
+    "title": "习思想核心体系：十个明确、十四个坚持与六个必须坚持",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第二、三部分 毛中特与习思想概论",
+    "exam_weight": 7.0,
+    "difficulty_base": 5.8,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "politics.pol_theory.mao_revolution_reform"
+    ],
+    "tags": [
+      "习思想",
+      "高频帽子",
+      "核心体系"
+    ],
+    "key_points": [
+      "把握邓小平理论、三个代表、科学发展观到习近平新时代中国特色社会主义思想的理论发展脉络",
+      "精准熟记“十个明确”“十四个坚持”“十三个方面成就”与“六个必须坚持”世界观方法论",
+      "识别中国式现代化五大中国特色、本质要求与重大原则的固定政治表述"
+    ],
+    "common_traps": [
+      "在选择题中把“十个明确”与“十四个坚持”对应定位搞混",
+      "对重要理论表述沿用旧大纲旧提法而错过最新修订口径"
+    ]
+  },
+  {
+    "card_id": "politics.pol_theory.xi_modernization_layout",
+    "parent_node_id": "politics.pol_theory.mao_xi_thought",
+    "title": "五位一体总体布局、新质生产力与全面从严治党",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第二、三部分 毛中特与习思想概论",
+    "exam_weight": 6.0,
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "politics.pol_theory.xi_ten_clarifications"
+    ],
+    "tags": [
+      "新质生产力",
+      "五位一体",
+      "帽子定位"
+    ],
+    "key_points": [
+      "经济：高质量发展首要任务、新发展格局（国内大循环为主体）、新质生产力与高水平市场经济",
+      "政治与法治：全过程人民民主、人民当家作主；文化：两个结合与文化强国；生态：绿水青山与双碳",
+      "科技教育人才基础性战略性支撑、总体国家安全观与自我革命跳出历史周期率第二个答案"
+    ],
+    "common_traps": [
+      "张冠李戴固定政治“帽子”（如根本动力、首要任务、战略支撑、必由之路、根本保障）",
+      "把经济体制改革核心问题与具体民生/制度提法混淆"
+    ]
+  },
+  {
+    "card_id": "politics.pol_theory.hist_exploration_1919",
+    "parent_node_id": "politics.pol_theory.modern_history",
+    "title": "近现代史纲要（1840-1919）近代探索与辛亥革命",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第四部分 中国近现代史纲要",
+    "exam_weight": 5.0,
+    "difficulty_base": 4.8,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 3,
+    "prereq_ids": [],
+    "tags": [
+      "史纲",
+      "早期探索",
+      "辛亥革命"
+    ],
+    "key_points": [
+      "反侵略战争失败原因、不平等条约演变及中国半殖民地半封建社会主要矛盾演变",
+      "农民（太平天国《天朝田亩制度》/《资政新篇》）、地主（洋务）、资产阶级维新（戊戌）的局限性",
+      "辛亥革命三民主义纲领、推翻封建君主专制制度的历史意义与未能改变社会性质的局限性"
+    ],
+    "common_traps": [
+      "把辛亥革命推翻“封建君主专制制度”误记为推翻“封建土地所有制”或完成反帝反封建",
+      "混淆《天朝田亩制度》（绝对平均）与《资政新篇》（发展资本主义）各自历史地位"
+    ]
+  },
+  {
+    "card_id": "politics.pol_theory.hist_cpc_meetings_land",
+    "parent_node_id": "politics.pol_theory.modern_history",
+    "title": "中共重大会议时间轴、土地政策演变与历史决议",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第四部分 中国近现代史纲要",
+    "exam_weight": 5.0,
+    "difficulty_base": 5.2,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "politics.pol_theory.hist_exploration_1919"
+    ],
+    "tags": [
+      "重大会议",
+      "土地政策",
+      "时间轴"
+    ],
+    "key_points": [
+      "梳理中共一大/二大/三大、八七/古田/遵义/瓦窑堡/洛川/六届六中/七大/七届二中全会核心成果",
+      "全线打通土地政策：井冈山/兴国土地法 -> 抗战减租减息 -> 解放战争五四指示与土地法大纲 -> 1950改革法",
+      "把握党的三个历史决议与年度重大周年纪念历史节点的命题高频规律"
+    ],
+    "common_traps": [
+      "混淆中共一大与中共二大（首次提出反帝反封建民主革命纲领）及八七会议与遵义会议定位",
+      "搞混抗战时期（地主减租减息、保存富农）与解放战争时期（没收地主土地）土地政策"
+    ]
+  },
+  {
+    "card_id": "politics.pol_theory.ethics_values_spirit",
+    "parent_node_id": "politics.pol_theory.ethics_law",
+    "title": "思修人生观、理想信念、中国精神与社会主义道德",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第五部分 思想道德与法治",
+    "exam_weight": 4.0,
+    "difficulty_base": 4.2,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 4,
+    "prereq_ids": [],
+    "tags": [
+      "思修基础",
+      "中国精神",
+      "价值观"
+    ],
+    "key_points": [
+      "人生观三内容（目的/态度/价值），评价人生价值的根本尺度是是否符合社会规律与人民利益",
+      "中国精神 = 以爱国主义为核心的民族精神 + 以改革创新为核心的时代精神；个人理想须融入社会理想",
+      "社会主义道德核心（为人民服务）、原则（集体主义）及社会公德/职业道德/家庭美德/个人品德"
+    ],
+    "common_traps": [
+      "把个人理想与社会理想关系颠倒，误选“社会理想服从个人理想”",
+      "混淆时代精神核心（改革创新）与民族精神核心（爱国主义）"
+    ]
+  },
+  {
+    "card_id": "politics.pol_theory.law_constitution_rule",
+    "parent_node_id": "politics.pol_theory.ethics_law",
+    "title": "全面依法治国、宪法地位、法治思维与公民权利义务",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 第五部分 思想道德与法治",
+    "exam_weight": 4.0,
+    "difficulty_base": 4.4,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "politics.pol_theory.ethics_values_spirit"
+    ],
+    "tags": [
+      "法治基础",
+      "宪法",
+      "权利义务"
+    ],
+    "key_points": [
+      "社会主义法律本质特征与运行四大环节：科学立法（前提）、严格执法（关键）、公正司法（防线/重点）、全民守法（基础）",
+      "宪法作为国家根本法具有最高法律效力；依法治国首先是依宪治国",
+      "法治思维五大核心要素（正当程序、权力制约、权利保障、公平正义、法律至上）与权利义务统一性"
+    ],
+    "common_traps": [
+      "混淆科学立法、严格执法、公正司法、全民守法四者各自的固定定语定位",
+      "混淆法律（国家强制力保障）与道德（社会舆论、内心信念）调节方式及产生年代"
+    ]
+  },
+  {
+    "card_id": "politics.pol_theory.mcq_hat_words",
+    "parent_node_id": "politics.pol_theory.mcq_trap_drill",
+    "title": "政治选择题高频“帽子词”与绝对化陷阱辨析",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 选择题专项强化（50分决胜区）",
+    "exam_weight": 5.0,
+    "difficulty_base": 6.0,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "politics.pol_theory.marx_epistemology",
+      "politics.pol_theory.marx_pol_econ",
+      "politics.pol_theory.xi_modernization_layout",
+      "politics.pol_theory.hist_cpc_meetings_land",
+      "politics.pol_theory.law_constitution_rule"
+    ],
+    "tags": [
+      "帽子题",
+      "选择题强化",
+      "干扰项"
+    ],
+    "key_points": [
+      "建立“易混政治帽子词”专题对照表：根本/首要/核心/关键/基础/前提/唯一/保障/支撑",
+      "识别“表述本身正确但与题干设问主体、时间区间或逻辑指向无关”的典型干扰项",
+      "区分真正的绝对化错误词（如彻底消除/唯一途径）与客观成立的绝对表述（如实践是检验真理唯一标准）"
+    ],
+    "common_traps": [
+      "多选题看到表述正确像“好话”就顺手全选，忽略与题干设问不匹配陷阱",
+      "过度疑神疑鬼把正确经典绝对表述误删导致少选丢掉整题 2 分"
+    ]
+  },
+  {
+    "card_id": "politics.pol_theory.mcq_multi_elim",
+    "parent_node_id": "politics.pol_theory.mcq_trap_drill",
+    "title": "50 分选择题多选排错四步法与错题二刷复盘",
+    "subject": "politics",
+    "sub_domain": "pol_theory",
+    "chapter": "思想政治理论 选择题专项强化（50分决胜区）",
+    "exam_weight": 5.0,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "politics.pol_theory.mcq_hat_words"
+    ],
+    "tags": [
+      "多选题技巧",
+      "50分决胜",
+      "二刷错题"
+    ],
+    "key_points": [
+      "多选题稳健排错四步：先剔除明显政治或哲理硬伤项 -> 再剔除答非所问/时空错位项 -> 复核剩余项关联",
+      "政治高分核心差距在 17 道 2 分多选题（少选、多选、错选均得 0 分）",
+      "错题本必须标注“设坑类型（帽子调包/张冠李戴/时空错配）”并集中二刷三刷"
+    ],
+    "common_traps": [
+      "只核对 ABCD 答案字母而不深究错误选项究竟错在哪一个词",
+      "盲目铺量刷杂题却不二刷高频核心母题错题"
+    ]
+  },
+  {
+    "card_id": "politics.pol_sprint.affairs_domestic_plenum",
+    "parent_node_id": "politics.pol_sprint.current_affairs",
+    "title": "年度国内重大时政会议、全会公报与科技突破",
+    "subject": "politics",
+    "sub_domain": "pol_sprint",
+    "chapter": "思想政治理论 第六部分 形势与政策及当代世界经济与政治",
+    "exam_weight": 4.0,
+    "difficulty_base": 4.6,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 30,
+    "prereq_ids": [
+      "politics.pol_theory.xi_modernization_layout"
+    ],
+    "tags": [
+      "W30解锁",
+      "国内时政",
+      "冲刺窗口"
+    ],
+    "key_points": [
+      "系统梳理当年 1~11 月中央重要全会公报、政府工作报告、经济工作会议最新提法",
+      "重点背诵年度重大科技突破、国家战略布局数字与重大周年纪念主题词",
+      "将时政热词与习思想、史纲知识点精准挂钩，应对时政与各科融合单选/多选题"
+    ],
+    "common_traps": [
+      "前期过早碎片化背零散新闻，考前反倒未通读 10~11 月权威定稿时政汇总",
+      "混淆相近重要会议召开年份、地点或核心口号数字"
+    ]
+  },
+  {
+    "card_id": "politics.pol_sprint.affairs_global_q38",
+    "parent_node_id": "politics.pol_sprint.current_affairs",
+    "title": "年度国际时政、人类命运共同体与第 38 题当代分析",
+    "subject": "politics",
+    "sub_domain": "pol_sprint",
+    "chapter": "思想政治理论 第六部分 形势与政策及当代世界经济与政治",
+    "exam_weight": 4.0,
+    "difficulty_base": 4.8,
+    "estimated_learn_hours": 5.0,
+    "unlock_week": 30,
+    "prereq_ids": [
+      "politics.pol_sprint.affairs_domestic_plenum"
+    ],
+    "tags": [
+      "W30解锁",
+      "当代世界",
+      "第38题"
+    ],
+    "key_points": [
+      "主线梳理：构建人类命运共同体、三大全球倡议、高质量共建一带一路与全球治理变革",
+      "跟踪年度主场外交重大活动（峰会/论坛）中的中国主张与中国方案权威表述",
+      "针对第 38 题当代世界经济与政治，提前提炼多边主义、大国关系与开放合作话语模板"
+    ],
+    "common_traps": [
+      "忽视当年主场外交新提法导致第 38 题答案语言陈旧空洞",
+      "混淆三大全球倡议各自对应聚焦领域及核心原则"
+    ]
+  },
+  {
+    "card_id": "politics.pol_sprint.xiao8_mcq_timed",
+    "parent_node_id": "politics.pol_sprint.xiao8_mock_sprint",
+    "title": "肖八套卷限时 35 分钟刷题与选择题节奏定型",
+    "subject": "politics",
+    "sub_domain": "pol_sprint",
+    "chapter": "思想政治理论 冲刺阶段 模拟卷选择题定型",
+    "exam_weight": 6.0,
+    "difficulty_base": 5.4,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 31,
+    "prereq_ids": [
+      "politics.pol_theory.mcq_multi_elim",
+      "politics.pol_sprint.affairs_global_q38"
+    ],
+    "tags": [
+      "W31解锁",
+      "肖八",
+      "限时模拟"
+    ],
+    "key_points": [
+      "严格限时 35~40 分钟完成每套 33 道选择题，训练考场快速决断与合理直觉切换",
+      "统计每套卷单选与多选分别的失分分布，评估在 38~42+ 分安全区的稳定度",
+      "肖八主观分析题重在浏览审题思路与马原切入角度，无须提前全文死背挤占数学/408时间"
+    ],
+    "common_traps": [
+      "因某套卷选择题分数偶发波动而心态崩溃，或无期限拉长单套做题耗时",
+      "冲刺期花过多时间背肖八全部大题导致数学一与 408 刷题中断"
+    ]
+  },
+  {
+    "card_id": "politics.pol_sprint.xiao8_blindspot_recheck",
+    "parent_node_id": "politics.pol_sprint.xiao8_mock_sprint",
+    "title": "肖八全解析盲区回查与易混选项二刷三刷",
+    "subject": "politics",
+    "sub_domain": "pol_sprint",
+    "chapter": "思想政治理论 冲刺阶段 模拟卷选择题定型",
+    "exam_weight": 6.0,
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 31,
+    "prereq_ids": [
+      "politics.pol_sprint.xiao8_mcq_timed"
+    ],
+    "tags": [
+      "W31解锁",
+      "肖八二刷",
+      "查漏补缺"
+    ],
+    "key_points": [
+      "逐题精读肖八解析中拓展的同族帽子考点与干扰项设计逻辑（含蒙对的题目）",
+      "把错题回归对应讲义章节标红巩固，打通最后 10% 时政与理论盲区",
+      "二刷三刷时盖住选项字母，逐个口述四个选项对错的明确理论依据"
+    ],
+    "common_traps": [
+      "做完对完答案算个总分就扔掉，完全不读解析里的高含金量拓展辨析",
+      "二刷靠记住“选 ACD”的视觉位置而非真正掌握判定原理"
+    ]
+  },
+  {
+    "card_id": "politics.pol_sprint.xiao4_marx_xi_essays",
+    "parent_node_id": "politics.pol_sprint.xiao4_essay_cram",
+    "title": "肖四主观押题：马原（34题）与习思想（35题）背诵模板",
+    "subject": "politics",
+    "sub_domain": "pol_sprint",
+    "chapter": "思想政治理论 终局冲刺 50分主观分析题",
+    "exam_weight": 9.0,
+    "difficulty_base": 5.2,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 35,
+    "prereq_ids": [
+      "politics.pol_theory.marx_epistemology",
+      "politics.pol_sprint.xiao8_blindspot_recheck"
+    ],
+    "tags": [
+      "W35解锁",
+      "肖四",
+      "34/35题"
+    ],
+    "key_points": [
+      "第 34 题马原分析须训练“先读设问定原理范围 -> 默写核心原理+方法论 -> 紧扣材料逐句对应”",
+      "第 35 题习思想/毛中特重点熟背肖四前两套高频压轴大题“总起句 + 核心关键词骨架”",
+      "兼顾套用肖四后两套补充视角以防考场设问微调，做到关键词前置、分点清晰"
+    ],
+    "common_traps": [
+      "不审第 34 题设问限定（如只问认识论却写成辩证法），整段默写押题答案导致跑题失分",
+      "逐字死记整段原文而不提炼关键词骨架，考场一紧张卡壳全段崩忘"
+    ]
+  },
+  {
+    "card_id": "politics.pol_sprint.xiao4_hist_law_global",
+    "parent_node_id": "politics.pol_sprint.xiao4_essay_cram",
+    "title": "肖四主观押题：史纲/思修/当代（36-38题）材料拆解",
+    "subject": "politics",
+    "sub_domain": "pol_sprint",
+    "chapter": "思想政治理论 终局冲刺 50分主观分析题",
+    "exam_weight": 9.0,
+    "difficulty_base": 5.2,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 35,
+    "prereq_ids": [
+      "politics.pol_sprint.xiao4_marx_xi_essays"
+    ],
+    "tags": [
+      "W35解锁",
+      "肖四",
+      "36-38题"
+    ],
+    "key_points": [
+      "第 36 题史纲抓重要会议/历史转折与时代意义；第 37 题思修抓法治/道德/青年担当；第 38 题抓中国方案",
+      "材料拆解核心：学会将材料原句同义升华为规范政治术语（“材料采分点 + 背诵采分点”双保险）",
+      "考场严格控制时间分配：每道分析题 20~25 分钟，分点序号整齐写满答题框 80% 以上"
+    ],
+    "common_traps": [
+      "前期选择题或前两道大题拖延太久，导致第 37/38 题草草收尾要点残缺",
+      "只会背不会抄改材料，遇到反押题角度设问时完全无从下笔"
+    ]
+  }
+]

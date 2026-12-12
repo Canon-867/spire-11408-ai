@@ -1,0 +1,1140 @@
+{
+  "schema_version": "0.3.0",
+  "events": [
+    {
+      "event_id": "evt_act1_660_epiphany",
+      "title": "660一阶高数顿悟",
+      "act": "act1_foundation",
+      "min_week": 3,
+      "max_week": 9,
+      "description": "刷完李永乐《660题》高数一阶选填专题后，突然打通泰勒展开上下同阶与未定式定型思路，以往总卡壳的等价无穷小陷阱题豁然开朗。",
+      "tags": ["math1", "epiphany", "foundation"],
+      "choices": [
+        {
+          "choice_id": "consolidate_error_notebook",
+          "label": "整理错题母题本并复盘一阶选填",
+          "description": "趁手感火热把易错泰勒边界整理成一页纸清单，巩固熟练度与记忆稳定性。",
+          "archetype_weights": {"steady": 0.82, "gambler": 0.10, "anxious": 0.18},
+          "hours_delta": 0.0,
+          "san_delta": 4.5,
+          "fatigue_delta": -2.0,
+          "review_boost": 3.0,
+          "depth_boost": 0.02,
+          "prof_boost": 0.035,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "rush_hard_proofs_early",
+          "label": "趁势跳刷中值定理证明拔高",
+          "description": "觉得自己行了，立刻加码挑战高难压轴证明题，追求概念深度上限。",
+          "archetype_weights": {"steady": 0.10, "gambler": 0.80, "anxious": 0.12},
+          "hours_delta": 2.5,
+          "san_delta": 1.0,
+          "fatigue_delta": 4.0,
+          "review_boost": 0.0,
+          "depth_boost": 0.04,
+          "prof_boost": 0.01,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "doubt_and_recheck_videos",
+          "label": "怀疑只是碰巧蒙对，回头重看网课",
+          "description": "担心基础不牢，把已经刷懂的章节网课又开二倍速重刷一遍寻求心理安慰。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.10, "anxious": 0.70},
+          "hours_delta": -2.0,
+          "san_delta": -2.0,
+          "fatigue_delta": 3.0,
+          "review_boost": 1.0,
+          "depth_boost": 0.0,
+          "prof_boost": -0.01,
+          "target_subject": "math1"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act1_library_seat_drama",
+      "title": "图书馆占座风波",
+      "act": "act1_foundation",
+      "min_week": 4,
+      "max_week": 12,
+      "description": "早上六点半冲进图书馆考研专区，发现整排靠窗座位都被一本书占着却没人影，楼道里爆发口角，馆员清场整顿占用了一上午时间。",
+      "tags": ["environment", "san", "routine"],
+      "choices": [
+        {
+          "choice_id": "switch_quiet_classroom",
+          "label": "果断转战空教室并固定作息",
+          "description": "不参与争抢消耗情绪，锁定教学楼固定自习点，保持稳定专注工时。",
+          "archetype_weights": {"steady": 0.80, "gambler": 0.12, "anxious": 0.16},
+          "hours_delta": -1.5,
+          "san_delta": 2.0,
+          "fatigue_delta": -1.5,
+          "review_boost": 1.5,
+          "depth_boost": 0.0,
+          "prof_boost": 0.01,
+          "target_subject": null
+        },
+        {
+          "choice_id": "stay_up_earlier_to_snatch",
+          "label": "凌晨五点半排队硬刚抢回黄金座",
+          "description": "赌一口气每天提前一小时起床抢座，用睡眠换取图书馆氛围加成。",
+          "archetype_weights": {"steady": 0.10, "gambler": 0.78, "anxious": 0.18},
+          "hours_delta": 2.0,
+          "san_delta": -3.5,
+          "fatigue_delta": 6.5,
+          "review_boost": 0.0,
+          "depth_boost": 0.01,
+          "prof_boost": 0.01,
+          "target_subject": null
+        },
+        {
+          "choice_id": "doomscroll_campus_forum",
+          "label": "在校园墙吐槽占座党半天心情烦躁",
+          "description": "刷帖对线耗费心神，一整天看书总走神。",
+          "archetype_weights": {"steady": 0.10, "gambler": 0.10, "anxious": 0.66},
+          "hours_delta": -3.5,
+          "san_delta": -5.0,
+          "fatigue_delta": 3.5,
+          "review_boost": 0.0,
+          "depth_boost": 0.0,
+          "prof_boost": -0.01,
+          "target_subject": null
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act1_dorm_drill_noise",
+      "title": "宿舍装修电钻噪音",
+      "act": "act1_foundation",
+      "min_week": 5,
+      "max_week": 15,
+      "description": "相邻楼层白天外墙维修电钻持续轰鸣，夜间室友开黑语音外放，连续三天午休与夜间睡眠质量断崖式下跌。",
+      "tags": ["environment", "sleep", "fatigue"],
+      "choices": [
+        {
+          "choice_id": "earplugs_and_early_lights_out",
+          "label": "购入降噪耳塞并早睡调整生物钟",
+          "description": "沟通协商熄灯时间并佩戴降噪耳塞，牺牲少量工时保住精神恢复。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.10, "anxious": 0.15},
+          "hours_delta": -2.5,
+          "san_delta": 3.5,
+          "fatigue_delta": -5.0,
+          "review_boost": 1.0,
+          "depth_boost": 0.0,
+          "prof_boost": 0.0,
+          "target_subject": null
+        },
+        {
+          "choice_id": "overnight_self_study_cafe",
+          "label": "搬去通宵自习室硬扛作息颠倒",
+          "description": "不甘心丢时间，顶着疲惫通宵赶进度，硬拉本周总学时。",
+          "archetype_weights": {"steady": 0.06, "gambler": 0.80, "anxious": 0.15},
+          "hours_delta": 3.0,
+          "san_delta": -6.5,
+          "fatigue_delta": 9.0,
+          "review_boost": 0.0,
+          "depth_boost": 0.01,
+          "prof_boost": 0.01,
+          "target_subject": null
+        },
+        {
+          "choice_id": "insomnia_and_low_focus",
+          "label": "越烦越睡不着，白天趴桌打盹内耗",
+          "description": "情绪被噪音彻底带崩，坐在书桌前一下午只翻了两页讲义。",
+          "archetype_weights": {"steady": 0.10, "gambler": 0.10, "anxious": 0.70},
+          "hours_delta": -4.0,
+          "san_delta": -7.5,
+          "fatigue_delta": 7.0,
+          "review_boost": 0.0,
+          "depth_boost": -0.01,
+          "prof_boost": -0.01,
+          "target_subject": null
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act1_zhangyu_1000_tilt",
+      "title": "张宇1000题卡壳破防周",
+      "act": "act1_foundation",
+      "min_week": 6,
+      "max_week": 13,
+      "description": "推进《1000题》A/B组强化与综合篇时连续几页红叉成片，一道积分构造卡了四十分钟毫无头绪，自习室里差点把中性笔捏断。",
+      "tags": ["math1", "tilt", "drill"],
+      "choices": [
+        {
+          "choice_id": "step_back_to_textbook_examples",
+          "label": "暂停难题回看讲义例题与错因拆解",
+          "description": "严格执行止损线，先吃透基础例题再回头二刷错题，稳住心态与计算基本盘。",
+          "archetype_weights": {"steady": 0.82, "gambler": 0.08, "anxious": 0.16},
+          "hours_delta": -1.0,
+          "san_delta": 3.0,
+          "fatigue_delta": -2.0,
+          "review_boost": 3.5,
+          "depth_boost": 0.01,
+          "prof_boost": 0.025,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "grind_every_b_problem",
+          "label": "死磕每道怪题偏题直到深夜闭馆",
+          "description": "不服输硬啃到底，深度偶有火花但精力与 SAN 剧烈透支。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.82, "anxious": 0.14},
+          "hours_delta": 3.5,
+          "san_delta": -8.0,
+          "fatigue_delta": 8.5,
+          "review_boost": 0.0,
+          "depth_boost": 0.035,
+          "prof_boost": -0.01,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "panic_switch_to_passively_watching",
+          "label": "心态崩溃停笔，连看三天解析视频逃避",
+          "description": "不敢再自己动笔做题，陷入“看视频就会、合书就忘”的焦虑循环。",
+          "archetype_weights": {"steady": 0.10, "gambler": 0.10, "anxious": 0.70},
+          "hours_delta": -3.0,
+          "san_delta": -7.0,
+          "fatigue_delta": 4.0,
+          "review_boost": 0.5,
+          "depth_boost": -0.01,
+          "prof_boost": -0.025,
+          "target_subject": "math1"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act1_cs408_ds_code_wall",
+      "title": "王道408算法题手写代码卡壳",
+      "act": "act1_foundation",
+      "min_week": 7,
+      "max_week": 15,
+      "description": "刷数据结构链表原地逆置、二叉树非递归遍历和 KMP next 数组时，纸上写代码屡次空指针越界、时间复杂度分析超限。",
+      "tags": ["cs408", "ds", "coding"],
+      "choices": [
+        {
+          "choice_id": "trace_pointer_invariants",
+          "label": "逐行画指针状态机并固化标准代码模板",
+          "description": "脚踏实地手推边界样例与指针前驱后继，扎实提升408大题规范度。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.10, "anxious": 0.15},
+          "hours_delta": 0.0,
+          "san_delta": 2.5,
+          "fatigue_delta": 0.0,
+          "review_boost": 3.0,
+          "depth_boost": 0.02,
+          "prof_boost": 0.03,
+          "target_subject": "cs408"
+        },
+        {
+          "choice_id": "memorize_bruteforce_templates",
+          "label": "直接硬背暴力双指针套路赌考场给一半分",
+          "description": "跳过严格推导，用记忆换速度把时间省下来砸给数学。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.78, "anxious": 0.15},
+          "hours_delta": 1.5,
+          "san_delta": 0.0,
+          "fatigue_delta": 2.0,
+          "review_boost": 0.0,
+          "depth_boost": -0.015,
+          "prof_boost": 0.02,
+          "target_subject": "cs408"
+        },
+        {
+          "choice_id": "worry_about_408_code_zero",
+          "label": "过度焦虑408代码题零分风险熬夜刷LeetCode",
+          "description": "偏离考研真题考点乱刷冷门偏难算法，挤占正常复习节奏。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.12, "anxious": 0.70},
+          "hours_delta": -1.5,
+          "san_delta": -5.0,
+          "fatigue_delta": 5.5,
+          "review_boost": 0.5,
+          "depth_boost": 0.015,
+          "prof_boost": -0.015,
+          "target_subject": "cs408"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act1_even_year_rumor",
+      "title": "偶数年数学风声",
+      "act": "act1_foundation",
+      "min_week": 8,
+      "max_week": 14,
+      "description": "考研贴吧与经验帖疯传“2026偶数年数一必对标2020/2024级地狱难度，选填反例与中值定理大题将全面反模板化”，自习室氛围瞬间紧绷。",
+      "tags": ["math1", "rumor", "even_year"],
+      "choices": [
+        {
+          "choice_id": "stick_to_foundation_first",
+          "label": "屏蔽贩卖焦虑帖，继续按节奏夯实计算地基",
+          "description": "牢记无论奇偶年基础与中档题都占110分以上，稳扎稳打推进主线。",
+          "archetype_weights": {"steady": 0.85, "gambler": 0.12, "anxious": 0.12},
+          "hours_delta": 0.0,
+          "san_delta": 3.0,
+          "fatigue_delta": -1.5,
+          "review_boost": 2.5,
+          "depth_boost": 0.015,
+          "prof_boost": 0.02,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "double_down_on_hard_concepts",
+          "label": "提前加练概念反例与奇难构造搏上限",
+          "description": "主动拥抱偶数年难度风向，加码深挖定理本质与冷门极限反例。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.76, "anxious": 0.18},
+          "hours_delta": 2.5,
+          "san_delta": -2.5,
+          "fatigue_delta": 5.0,
+          "review_boost": 0.0,
+          "depth_boost": 0.04,
+          "prof_boost": -0.005,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "hoard_courses_and_panic",
+          "label": "焦虑囤积三四个名师网课却消化不良",
+          "description": "被风声吓得东听一节、西看一讲，SAN 下滑且有效刷题时间缩水。",
+          "archetype_weights": {"steady": 0.07, "gambler": 0.12, "anxious": 0.70},
+          "hours_delta": -2.5,
+          "san_delta": -6.5,
+          "fatigue_delta": 4.5,
+          "review_boost": 0.0,
+          "depth_boost": -0.01,
+          "prof_boost": -0.02,
+          "target_subject": "math1"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act1_vocab_fatigue",
+      "title": "英语红宝书背诵倦怠期",
+      "act": "act1_foundation",
+      "min_week": 3,
+      "max_week": 14,
+      "description": "连续背完两轮考研英语5500词后进入倦怠平台期，每天早起打开单词列表就反胃，做2012年真题阅读长难句依然一知半解。",
+      "tags": ["eng1", "vocab", "burnout"],
+      "choices": [
+        {
+          "choice_id": "context_reading_vocab",
+          "label": "减少孤立背词，转入真题语境精读记熟词僻义",
+          "description": "把单词复盘融入外刊/真题长难句拆解，恢复兴趣并稳步提升阅读正确率。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.14, "anxious": 0.18},
+          "hours_delta": 0.0,
+          "san_delta": 3.5,
+          "fatigue_delta": -2.0,
+          "review_boost": 2.5,
+          "depth_boost": 0.02,
+          "prof_boost": 0.025,
+          "target_subject": "eng1"
+        },
+        {
+          "choice_id": "gamble_on_high_freq_only",
+          "label": "砍掉英语背词工时，只看高频核心800词赌阅读语感",
+          "description": "将省下的时间梭哈到数一与408，英语保底过线即可。",
+          "archetype_weights": {"steady": 0.06, "gambler": 0.78, "anxious": 0.12},
+          "hours_delta": 2.0,
+          "san_delta": 2.0,
+          "fatigue_delta": 0.0,
+          "review_boost": 0.0,
+          "depth_boost": -0.015,
+          "prof_boost": -0.01,
+          "target_subject": "eng1"
+        },
+        {
+          "choice_id": "force_300_words_a_day",
+          "label": "每天强迫自己背300词打卡导致越背越忘",
+          "description": "沉迷App打卡虚高数字却不复盘错词，既耗精力又未转化成阅读得分。",
+          "archetype_weights": {"steady": 0.10, "gambler": 0.08, "anxious": 0.70},
+          "hours_delta": -1.5,
+          "san_delta": -4.5,
+          "fatigue_delta": 5.0,
+          "review_boost": 0.5,
+          "depth_boost": 0.0,
+          "prof_boost": -0.015,
+          "target_subject": "eng1"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act1_spring_finals_crunch",
+      "title": "本科期末课设与答辩撞车",
+      "act": "act1_foundation",
+      "min_week": 11,
+      "max_week": 16,
+      "description": "六月中旬本科编译原理/数据库大作业答辩与多门专业课期末考集中来袭，整周时间被校内DDL切得支离破碎。",
+      "tags": ["calendar", "hours", "campus"],
+      "choices": [
+        {
+          "choice_id": "block_micro_review_windows",
+          "label": "精简新课推进，用碎片时间死守核心FSRS到期复习",
+          "description": "先保住已学数学和408卡片不被遗忘曲线冲垮，校内及格后立刻回血。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.15, "anxious": 0.18},
+          "hours_delta": -5.0,
+          "san_delta": 1.5,
+          "fatigue_delta": 2.5,
+          "review_boost": 3.5,
+          "depth_boost": 0.0,
+          "prof_boost": 0.01,
+          "target_subject": null
+        },
+        {
+          "choice_id": "all_nighter_both_sides",
+          "label": "白天应付课设夜晚熬夜补考研进度",
+          "description": "两头都不肯放手，靠咖啡硬拉回丢失的工时，疲劳值急剧拉高。",
+          "archetype_weights": {"steady": 0.16, "gambler": 0.85, "anxious": 0.82},
+          "hours_delta": -1.5,
+          "san_delta": -6.5,
+          "fatigue_delta": 10.0,
+          "review_boost": 1.0,
+          "depth_boost": 0.0,
+          "prof_boost": 0.005,
+          "target_subject": null
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act2_summer_power_outage",
+      "title": "暑期酷暑自习室停电",
+      "act": "act2_reinforcement",
+      "min_week": 18,
+      "max_week": 24,
+      "description": "七月流火，连续39度高温下学校供电线路跳闸检修，自习室断电停空调长达两整天，教室如桑拿房一般。",
+      "tags": ["summer", "environment", "fatigue"],
+      "choices": [
+        {
+          "choice_id": "move_to_ventilated_hall_early",
+          "label": "改在清晨与夜间凉爽时段集中做题，正午休整",
+          "description": "主动避开酷暑低效时段，略减工时但维持冷静心态与做题准确率。",
+          "archetype_weights": {"steady": 0.82, "gambler": 0.10, "anxious": 0.14},
+          "hours_delta": -3.0,
+          "san_delta": 2.5,
+          "fatigue_delta": -3.5,
+          "review_boost": 2.0,
+          "depth_boost": 0.01,
+          "prof_boost": 0.015,
+          "target_subject": null
+        },
+        {
+          "choice_id": "sweat_it_out_with_fan",
+          "label": "支起小风扇汗流浃背硬写408真题卷",
+          "description": "硬扛闷热完成全部既定任务，精力耗损较大但进度一小时没落。",
+          "archetype_weights": {"steady": 0.10, "gambler": 0.80, "anxious": 0.16},
+          "hours_delta": 1.5,
+          "san_delta": -5.5,
+          "fatigue_delta": 8.0,
+          "review_boost": 0.0,
+          "depth_boost": 0.015,
+          "prof_boost": 0.015,
+          "target_subject": "cs408"
+        },
+        {
+          "choice_id": "retreat_to_mall_distracted",
+          "label": "逃去商场蹭空调却被人群吵得频频刷手机",
+          "description": "虽然凉快但环境嘈杂无法进入深度思考，复习效率大幅折损。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.10, "anxious": 0.70},
+          "hours_delta": -4.0,
+          "san_delta": -3.0,
+          "fatigue_delta": 2.0,
+          "review_boost": 0.0,
+          "depth_boost": -0.01,
+          "prof_boost": -0.015,
+          "target_subject": null
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act2_cache_paging_epiphany",
+      "title": "计组Cache×OS分页跨科顿悟",
+      "act": "act2_reinforcement",
+      "min_week": 19,
+      "max_week": 26,
+      "description": "做408强化综合卷时忽然打通计组 Cache 组相联地址划分、TLB 快表与 OS 多级页表缺页处理的底层映射，整条存储体系大题任督二脉贯通。",
+      "tags": ["cs408", "epiphany", "co_os"],
+      "choices": [
+        {
+          "choice_id": "draw_unified_memory_diagram",
+          "label": "绘制存储层次全景地址位图并串联真题母题",
+          "description": "把虚地址→TLB→页表→物理地址→Cache Tag/Index/Offset 一次画透，稳抓408压轴。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.12, "anxious": 0.20},
+          "hours_delta": 0.5,
+          "san_delta": 5.5,
+          "fatigue_delta": -2.5,
+          "review_boost": 4.0,
+          "depth_boost": 0.04,
+          "prof_boost": 0.035,
+          "target_subject": "cs408"
+        },
+        {
+          "choice_id": "jump_straight_to_pipeline_hazards",
+          "label": "顺势连续两天猛刷流水线与PV综合压轴",
+          "description": "乘胜追击强攻408最难模块，搏取专业课125+高分优势。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.80, "anxious": 0.12},
+          "hours_delta": 3.0,
+          "san_delta": 2.0,
+          "fatigue_delta": 5.5,
+          "review_boost": 1.0,
+          "depth_boost": 0.05,
+          "prof_boost": 0.02,
+          "target_subject": "cs408"
+        },
+        {
+          "choice_id": "overthink_corner_edge_cases",
+          "label": "钻牛角尖纠结教材版本差异不敢落笔",
+          "description": "反复翻两本不同辅导书核对细节定义，反倒耗去大半周时间。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.08, "anxious": 0.68},
+          "hours_delta": -2.0,
+          "san_delta": -2.5,
+          "fatigue_delta": 3.5,
+          "review_boost": 1.0,
+          "depth_boost": 0.01,
+          "prof_boost": -0.015,
+          "target_subject": "cs408"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act2_880_linalg_breakthrough",
+      "title": "880线代大题贯通破局",
+      "act": "act2_reinforcement",
+      "min_week": 20,
+      "max_week": 27,
+      "description": "刷透李林《880题》线性代数综合篇后，矩阵秩、同解与公共解、实对称正交对角化和二次型惯性指数彻底串成闭环。",
+      "tags": ["math1", "linear_algebra", "breakthrough"],
+      "choices": [
+        {
+          "choice_id": "lock_linalg_22_min_sop",
+          "label": "固化线代大题22分钟标准答题SOP与验算核对",
+          "description": "建立正交矩阵列序与特征值对齐的检查清单，杜绝低级计算丢分。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.14, "anxious": 0.22},
+          "hours_delta": 0.0,
+          "san_delta": 4.0,
+          "fatigue_delta": -1.5,
+          "review_boost": 3.0,
+          "depth_boost": 0.02,
+          "prof_boost": 0.04,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "challenge_abstract_proof_variants",
+          "label": "专攻抽象矩阵相似合同反例与高阶证明题",
+          "description": "继续拔高线代概念深度，准备硬刚偶数年冷门选填。",
+          "archetype_weights": {"steady": 0.16, "gambler": 0.86, "anxious": 0.78},
+          "hours_delta": 2.0,
+          "san_delta": -1.5,
+          "fatigue_delta": 4.5,
+          "review_boost": 0.5,
+          "depth_boost": 0.04,
+          "prof_boost": 0.01,
+          "target_subject": "math1"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act2_study_buddy_quit",
+      "title": "研友二战弃考动摇",
+      "act": "act2_reinforcement",
+      "min_week": 21,
+      "max_week": 28,
+      "description": "一起早起打卡半年的二战研友昨晚突然发微信，说秋招提前批拿到了保底大厂开发Offer决定退考，旁边的座位空了出来。",
+      "tags": ["social", "san", "mentality"],
+      "choices": [
+        {
+          "choice_id": "wish_them_well_keep_pace",
+          "label": "祝福研友上岸，戴上耳机坚定推进自己的复习计划",
+          "description": "短暂感慨后迅速抽离比较心态，把注意力拉回本周 FSRS 复盘清单。",
+          "archetype_weights": {"steady": 0.82, "gambler": 0.12, "anxious": 0.14},
+          "hours_delta": -1.0,
+          "san_delta": 1.0,
+          "fatigue_delta": 0.0,
+          "review_boost": 2.0,
+          "depth_boost": 0.0,
+          "prof_boost": 0.01,
+          "target_subject": null
+        },
+        {
+          "choice_id": "use_anger_to_push_harder",
+          "label": "暗下决心“少一个对手”，连续一周每日多干两小时",
+          "description": "把压力转化成赌徒式狂飙动力，拉高本周学时但透支心神。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.78, "anxious": 0.12},
+          "hours_delta": 4.0,
+          "san_delta": -4.0,
+          "fatigue_delta": 7.5,
+          "review_boost": 0.0,
+          "depth_boost": 0.015,
+          "prof_boost": 0.015,
+          "target_subject": null
+        },
+        {
+          "choice_id": "question_life_and_check_job_market",
+          "label": "陷入自我怀疑，连逛三天求职论坛犹豫要不要改投简历",
+          "description": "心态严重动摇，既没投出好简历又浪费了强化期黄金一周。",
+          "archetype_weights": {"steady": 0.10, "gambler": 0.10, "anxious": 0.74},
+          "hours_delta": -5.5,
+          "san_delta": -8.5,
+          "fatigue_delta": 4.5,
+          "review_boost": 0.0,
+          "depth_boost": -0.01,
+          "prof_boost": -0.02,
+          "target_subject": null
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act2_eng_reading_template",
+      "title": "英语真题二刷作文模板定稿",
+      "act": "act2_reinforcement",
+      "min_week": 22,
+      "max_week": 29,
+      "description": "完成近十五年英语一阅读 Part A 二刷，终于摸清命题组“偷换概念/无中生有/强弱对比”干扰套路，并着手打磨专属大小作文模板。",
+      "tags": ["eng1", "reading", "writing"],
+      "choices": [
+        {
+          "choice_id": "craft_personal_writing_frames",
+          "label": "结合历年真题语料定制3套差异化写作功能框架",
+          "description": "拒绝烂大街模板，整理精准替换句型并做两篇限时模写，稳提英语输出分。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.12, "anxious": 0.18},
+          "hours_delta": 0.0,
+          "san_delta": 4.0,
+          "fatigue_delta": -1.5,
+          "review_boost": 3.0,
+          "depth_boost": 0.02,
+          "prof_boost": 0.035,
+          "target_subject": "eng1"
+        },
+        {
+          "choice_id": "skip_writing_memorize_one_template",
+          "label": "只背机构一张纸万能模板，把时间全砸向408和数学",
+          "description": "赌小作文格式不错就能拿及格分，换取额外专业课冲击工时。",
+          "archetype_weights": {"steady": 0.06, "gambler": 0.80, "anxious": 0.12},
+          "hours_delta": 2.5,
+          "san_delta": 1.0,
+          "fatigue_delta": 1.5,
+          "review_boost": 0.0,
+          "depth_boost": -0.02,
+          "prof_boost": -0.01,
+          "target_subject": "eng1"
+        },
+        {
+          "choice_id": "obsess_over_rare_cloze_words",
+          "label": "死抠0.5分完型填空生僻词并反复推翻作文底稿",
+          "description": "在低ROI题型上耗费过多焦虑心神，作文迟迟无法定稿。",
+          "archetype_weights": {"steady": 0.10, "gambler": 0.08, "anxious": 0.70},
+          "hours_delta": -1.5,
+          "san_delta": -3.5,
+          "fatigue_delta": 4.0,
+          "review_boost": 0.5,
+          "depth_boost": 0.01,
+          "prof_boost": -0.015,
+          "target_subject": "eng1"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act2_syllabus_release",
+      "title": "2026考纲发布核对",
+      "act": "act2_reinforcement",
+      "min_week": 24,
+      "max_week": 28,
+      "description": "教育部正式公布2026考研数学一与计算机408大纲，各大机构连夜推送“大纲重大微调解读”制造紧迫感。",
+      "tags": ["syllabus", "math1", "cs408"],
+      "choices": [
+        {
+          "choice_id": "diff_official_syllabus_calmly",
+          "label": "对照官方大纲原文15分钟核验完毕，按原定计划推进",
+          "description": "确认核心考点矩阵无颠覆改动，顺手补齐一两个冷门标注点即可。",
+          "archetype_weights": {"steady": 0.85, "gambler": 0.15, "anxious": 0.14},
+          "hours_delta": -0.5,
+          "san_delta": 3.0,
+          "fatigue_delta": -1.0,
+          "review_boost": 2.0,
+          "depth_boost": 0.015,
+          "prof_boost": 0.015,
+          "target_subject": null
+        },
+        {
+          "choice_id": "bet_on_newly_highlighted_topics",
+          "label": "重仓押注机构预测的“新增高频边角考点”",
+          "description": "把部分时间挪去突击概率统计冷门检验与408总线新表述。",
+          "archetype_weights": {"steady": 0.07, "gambler": 0.75, "anxious": 0.16},
+          "hours_delta": 1.5,
+          "san_delta": -1.5,
+          "fatigue_delta": 3.5,
+          "review_boost": 0.0,
+          "depth_boost": 0.025,
+          "prof_boost": -0.01,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "watch_five_livestream_analyses",
+          "label": "连刷五场机构大纲直播解析越听越慌",
+          "description": "被各路标题党吓出一身冷汗，一整个晚上都在重整复习时间表。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.10, "anxious": 0.70},
+          "hours_delta": -3.0,
+          "san_delta": -5.5,
+          "fatigue_delta": 3.0,
+          "review_boost": 0.0,
+          "depth_boost": -0.005,
+          "prof_boost": -0.015,
+          "target_subject": null
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act2_autumn_flu",
+      "title": "秋季感冒体能下滑",
+      "act": "act2_reinforcement",
+      "min_week": 25,
+      "max_week": 30,
+      "description": "九月底昼夜温差骤降叠加自习室密集交叉感染，高烧退后依然持续鼻塞咳嗽、头昏乏力，连续几天难以高度集中。",
+      "tags": ["health", "fatigue", "san"],
+      "choices": [
+        {
+          "choice_id": "rest_and_light_passive_review",
+          "label": "及时就医并连休两天早睡，仅做轻度记忆卡复盘",
+          "description": "用本周工时做代偿，换取体能与 SAN 迅速回正，避免拖成慢性低效。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.08, "anxious": 0.16},
+          "hours_delta": -7.0,
+          "san_delta": 5.0,
+          "fatigue_delta": -10.0,
+          "review_boost": 2.0,
+          "depth_boost": 0.0,
+          "prof_boost": 0.0,
+          "target_subject": null
+        },
+        {
+          "choice_id": "take_meds_and_push_full_hours",
+          "label": "吞下退烧药硬顶着头晕照常拉满十小时",
+          "description": "不肯少学一小时，但计算频繁看错正负号、疲劳与心态双双报警。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.80, "anxious": 0.24},
+          "hours_delta": 0.0,
+          "san_delta": -8.0,
+          "fatigue_delta": 11.0,
+          "review_boost": 0.0,
+          "depth_boost": -0.01,
+          "prof_boost": -0.02,
+          "target_subject": null
+        },
+        {
+          "choice_id": "panic_over_lost_days",
+          "label": "边吃药边盯着倒计时恐慌自己要落榜",
+          "description": "病还没好全又陷入极度内耗，复习进度与恢复两头落空。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.12, "anxious": 0.60},
+          "hours_delta": -5.0,
+          "san_delta": -9.0,
+          "fatigue_delta": 6.0,
+          "review_boost": 0.0,
+          "depth_boost": -0.015,
+          "prof_boost": -0.015,
+          "target_subject": null
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act2_october_past_paper_shock",
+      "title": "10月真题首套模考暴击",
+      "act": "act2_reinforcement",
+      "min_week": 27,
+      "max_week": 30,
+      "description": "十月严格限时3小时开刷2024偶数年数学一真题，填空算错三道、线面积分与中值证明直接卡死，对完答案分数比预期足足低了20多分。",
+      "tags": ["math1", "past_paper", "shock"],
+      "choices": [
+        {
+          "choice_id": "forensic_error_triage",
+          "label": "冷静分诊错因：区分“概念盲区”与“计算粗心”定向补洞",
+          "description": "用两轮止损时间轴复盘考场节奏问题，把暴击转化成冲刺前最值钱的诊断。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.10, "anxious": 0.14},
+          "hours_delta": 0.0,
+          "san_delta": -1.5,
+          "fatigue_delta": 1.0,
+          "review_boost": 4.5,
+          "depth_boost": 0.02,
+          "prof_boost": 0.035,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "binge_three_papers_in_three_days",
+          "label": "不服气连刷三天真题卷想把分打回来",
+          "description": "不复盘错题直接以战代练狂刷卷子，手感起伏巨大且极度耗神。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.80, "anxious": 0.16},
+          "hours_delta": 3.5,
+          "san_delta": -7.5,
+          "fatigue_delta": 8.5,
+          "review_boost": 1.0,
+          "depth_boost": 0.025,
+          "prof_boost": 0.01,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "spiral_into_switching_school",
+          "label": "自我否定崩溃，连夜查调剂与降档院校名单",
+          "description": "被一套真题打碎自信，险些放弃冲刺目标院校。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.10, "anxious": 0.70},
+          "hours_delta": -3.5,
+          "san_delta": -10.0,
+          "fatigue_delta": 5.0,
+          "review_boost": 0.0,
+          "depth_boost": -0.015,
+          "prof_boost": -0.02,
+          "target_subject": "math1"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act3_xiao8_arrived",
+      "title": "肖八到货",
+      "act": "act3_sprint",
+      "min_week": 31,
+      "max_week": 34,
+      "description": "十一月初《肖秀荣8套卷》快递终于到货，自习室人手一册，政治选择题刷分正式进入白热化阶段。",
+      "tags": ["politics", "xiao8", "sprint"],
+      "choices": [
+        {
+          "choice_id": "timed_mcq_plus_ma_yuan_notes",
+          "label": "限时刷单选多选并逐条吃透马原/史纲错题解析",
+          "description": "每天45分钟高效刷肖八并回溯FSRS易混陷阱点，不挤占数一和408大块时间。",
+          "archetype_weights": {"steady": 0.85, "gambler": 0.15, "anxious": 0.18},
+          "hours_delta": 0.0,
+          "san_delta": 2.5,
+          "fatigue_delta": 1.0,
+          "review_boost": 3.5,
+          "depth_boost": 0.02,
+          "prof_boost": 0.04,
+          "target_subject": "politics"
+        },
+        {
+          "choice_id": "speedrun_answers_only",
+          "label": "速刷一遍直接背正确选项关键字，省出工时冲刺数一",
+          "description": "快速过完8套选择题求个大致印象，把全部火力留给高权重专业课。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.78, "anxious": 0.12},
+          "hours_delta": 2.0,
+          "san_delta": 1.0,
+          "fatigue_delta": 2.0,
+          "review_boost": 1.0,
+          "depth_boost": -0.01,
+          "prof_boost": 0.015,
+          "target_subject": "politics"
+        },
+        {
+          "choice_id": "panic_over_24_mcq_score",
+          "label": "第一套多选错一半直接破防，狂买市面上所有模拟卷",
+          "description": "被肖八多选坑到怀疑人生，盲目加量刷政治反而打乱冲刺主轴。",
+          "archetype_weights": {"steady": 0.07, "gambler": 0.07, "anxious": 0.70},
+          "hours_delta": -2.0,
+          "san_delta": -6.0,
+          "fatigue_delta": 5.0,
+          "review_boost": 1.0,
+          "depth_boost": 0.0,
+          "prof_boost": -0.015,
+          "target_subject": "politics"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act3_408_pv_tcp_drill",
+      "title": "408历年大题魔鬼复盘",
+      "act": "act3_sprint",
+      "min_week": 31,
+      "max_week": 36,
+      "description": "进入冲刺期对近十年408真题大题做专场复盘，重点核对PV信号量前驱互斥死锁、五级流水线数据旁路及TCP快恢复拥塞窗口细节。",
+      "tags": ["cs408", "past_paper", "sprint"],
+      "choices": [
+        {
+          "choice_id": "checklist_every_rubric_point",
+          "label": "按408标准阅卷采分点逐条重推并核对边界条件",
+          "description": "把时间复杂度分析、互斥初值1与TCP序号消耗逐一校验，大幅降低考场丢步骤分风险。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.16, "anxious": 0.22},
+          "hours_delta": 0.0,
+          "san_delta": 3.0,
+          "fatigue_delta": 1.5,
+          "review_boost": 3.5,
+          "depth_boost": 0.03,
+          "prof_boost": 0.035,
+          "target_subject": "cs408"
+        },
+        {
+          "choice_id": "bet_on_os_pv_and_ds_only",
+          "label": "只重练408高分大题模板，冷门IO/应用层协议靠蒙",
+          "description": "激进压缩408复习面，用时间换取单题压轴冲击力。",
+          "archetype_weights": {"steady": 0.16, "gambler": 0.84, "anxious": 0.78},
+          "hours_delta": 2.0,
+          "san_delta": -1.5,
+          "fatigue_delta": 4.0,
+          "review_boost": 1.0,
+          "depth_boost": 0.025,
+          "prof_boost": 0.01,
+          "target_subject": "cs408"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act3_registration_confirm",
+      "title": "研招网网上确认与报考人数风声",
+      "act": "act3_sprint",
+      "min_week": 31,
+      "max_week": 35,
+      "description": "报考点网上确认刚通过，各大考研群忽然流出目标985院校11408今年网报人数创新高、推免名额微调的小道消息。",
+      "tags": ["mentality", "school", "san"],
+      "choices": [
+        {
+          "choice_id": "focus_on_controllable_score",
+          "label": "忽略无法验证的报录比噪音，专注可控的自身模考残差",
+          "description": "明确竞争本质是过线与高分实力，稳定输出每日计划。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.16, "anxious": 0.14},
+          "hours_delta": 0.0,
+          "san_delta": 2.5,
+          "fatigue_delta": -1.0,
+          "review_boost": 2.0,
+          "depth_boost": 0.0,
+          "prof_boost": 0.01,
+          "target_subject": null
+        },
+        {
+          "choice_id": "push_sprint_hours_for_safety",
+          "label": "干脆每周再加4小时夜自习，用绝对分数砸穿分数线",
+          "description": "赌徒式加码拉满冲刺强度，强行扩充总学时储备。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.74, "anxious": 0.16},
+          "hours_delta": 4.0,
+          "san_delta": -3.0,
+          "fatigue_delta": 6.5,
+          "review_boost": 1.0,
+          "depth_boost": 0.01,
+          "prof_boost": 0.015,
+          "target_subject": null
+        },
+        {
+          "choice_id": "refresh_statistics_all_night",
+          "label": "连续两天反复刷论坛统计表和复试线预测心里发慌",
+          "description": "被内卷人数消息搞得心神不宁，背书和算题频频分神。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.10, "anxious": 0.70},
+          "hours_delta": -3.0,
+          "san_delta": -7.5,
+          "fatigue_delta": 4.5,
+          "review_boost": 0.0,
+          "depth_boost": -0.005,
+          "prof_boost": -0.01,
+          "target_subject": null
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act3_hegongda_losing_streak",
+      "title": "合工大超越卷连跪",
+      "act": "act3_sprint",
+      "min_week": 32,
+      "max_week": 36,
+      "description": "考前限时开做《合工大超越五套卷》，连续两套出现超大计算量积分与冷门微分不等式，分数双双跌破90分，整个自习室哀鸿遍野。",
+      "tags": ["math1", "mock", "tilt"],
+      "choices": [
+        {
+          "choice_id": "extract_calc_traps_skip_weird",
+          "label": "只吸收常规计算防坑点，果断战略放弃偏怪题型",
+          "description": "明确超越卷以难着称，重在锤炼考场止损跳题纪律与心态抗压。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.10, "anxious": 0.14},
+          "hours_delta": 0.0,
+          "san_delta": -1.0,
+          "fatigue_delta": 1.0,
+          "review_boost": 3.5,
+          "depth_boost": 0.015,
+          "prof_boost": 0.03,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "stay_up_solving_every_monster",
+          "label": "赌气把五套超越卷所有压轴证明死磕到底",
+          "description": "极大锤炼硬核计算与概念深度，但严重透支冲刺期体力与 SAN。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.80, "anxious": 0.14},
+          "hours_delta": 3.5,
+          "san_delta": -8.5,
+          "fatigue_delta": 9.0,
+          "review_boost": 0.0,
+          "depth_boost": 0.035,
+          "prof_boost": 0.01,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "lose_confidence_in_math_strategy",
+          "label": "被连跪彻底击穿自信，怀疑一年努力全白费",
+          "description": "考前出现严重自我怀疑，做简单常规选择也开始反复验算犹豫。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.10, "anxious": 0.72},
+          "hours_delta": -3.0,
+          "san_delta": -10.5,
+          "fatigue_delta": 5.5,
+          "review_boost": 0.0,
+          "depth_boost": -0.01,
+          "prof_boost": -0.025,
+          "target_subject": "math1"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act3_lilin4_hit",
+      "title": "李林四套卷押中同源大题",
+      "act": "act3_sprint",
+      "min_week": 35,
+      "max_week": 39,
+      "description": "认真做完并复盘《李林四套卷》时，惊喜发现其中的中值定理构造、级数求和与特征值正交大题精准覆盖了自己的薄弱环节，思路一气呵成。",
+      "tags": ["math1", "lilin4", "confidence"],
+      "choices": [
+        {
+          "choice_id": "rewrite_full_rubric_steps",
+          "label": "脱离答案独立重推三遍同源母题，锁死四步采分点",
+          "description": "不盲目迷信押题，而是借此彻底补全步骤衔接与算术复查盲区。",
+          "archetype_weights": {"steady": 0.82, "gambler": 0.14, "anxious": 0.22},
+          "hours_delta": 0.0,
+          "san_delta": 6.0,
+          "fatigue_delta": -2.5,
+          "review_boost": 4.0,
+          "depth_boost": 0.03,
+          "prof_boost": 0.04,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "bet_big_on_prediction_papers",
+          "label": "兴奋加购十套各家预测卷狂背押题结论",
+          "description": "期望靠押题直接命中压轴原题，放弃基础错题回顾转为狂刷预测。",
+          "archetype_weights": {"steady": 0.18, "gambler": 0.86, "anxious": 0.78},
+          "hours_delta": 2.0,
+          "san_delta": 3.0,
+          "fatigue_delta": 5.0,
+          "review_boost": 0.5,
+          "depth_boost": 0.02,
+          "prof_boost": 0.015,
+          "target_subject": "math1"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act3_xiao4_cram",
+      "title": "肖四全背冲刺",
+      "act": "act3_sprint",
+      "min_week": 36,
+      "max_week": 39,
+      "description": "十二月中旬《肖秀荣4套卷》终极到货，考研楼走廊、楼梯间清晨与深夜全是背诵声，冲刺进入最后倒计时。",
+      "tags": ["politics", "xiao4", "cram"],
+      "choices": [
+        {
+          "choice_id": "keyword_skeleton_spaced_recall",
+          "label": "提炼肖四前两套核心采分关键字，每日早晚各40分钟间隔默写",
+          "description": "科学背诵保住政治70+底线，同时不让专业课与数一手感生疏。",
+          "archetype_weights": {"steady": 0.84, "gambler": 0.12, "anxious": 0.16},
+          "hours_delta": 0.0,
+          "san_delta": 3.0,
+          "fatigue_delta": 1.0,
+          "review_boost": 4.0,
+          "depth_boost": 0.02,
+          "prof_boost": 0.045,
+          "target_subject": "politics"
+        },
+        {
+          "choice_id": "recite_only_first_two_sets_all_in_408",
+          "label": "只背肖四大题第一第二套赌命中率，其余时间梭哈数一408",
+          "description": "经典极简政治策略，若肖四命中率高则性价比爆表。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.78, "anxious": 0.10},
+          "hours_delta": 2.5,
+          "san_delta": 1.5,
+          "fatigue_delta": 3.5,
+          "review_boost": 1.0,
+          "depth_boost": 0.01,
+          "prof_boost": 0.02,
+          "target_subject": "politics"
+        },
+        {
+          "choice_id": "memorize_word_for_word_until_2am",
+          "label": "逐字逐句死背全部四套20道大题熬到凌晨两点",
+          "description": "生怕漏掉一句话导致极端透支，数一和408复盘被严重挤压。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.10, "anxious": 0.74},
+          "hours_delta": 1.5,
+          "san_delta": -7.0,
+          "fatigue_delta": 10.5,
+          "review_boost": 2.0,
+          "depth_boost": 0.01,
+          "prof_boost": 0.02,
+          "target_subject": "politics"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act3_mock_room_simulation",
+      "title": "全真考场生物钟踩点模拟",
+      "act": "act3_sprint",
+      "min_week": 36,
+      "max_week": 39,
+      "description": "最后冲刺阶段严格按初试日程演练：上午 8:30 政治/数一、下午 14:00 英语/408，含涂卡与草稿纸分区规范。",
+      "tags": ["simulation", "exam_craft", "routine"],
+      "choices": [
+        {
+          "choice_id": "calibrate_pass1_pass2_clock",
+          "label": "全流程演练两轮止损与终场10分钟算术复查节奏",
+          "description": "消除初试陌生感，让考场时间分配与填涂答题卡成为肌肉记忆。",
+          "archetype_weights": {"steady": 0.86, "gambler": 0.18, "anxious": 0.24},
+          "hours_delta": 0.0,
+          "san_delta": 4.5,
+          "fatigue_delta": -1.5,
+          "review_boost": 3.0,
+          "depth_boost": 0.01,
+          "prof_boost": 0.03,
+          "target_subject": "math1"
+        },
+        {
+          "choice_id": "skip_simulation_cram_more_notes",
+          "label": "跳过模拟演练，把这6小时直接拿来狂背笔记与押题",
+          "description": "追求考前最后一刻信息量最大化，但考场时间分配缺少实操磨合。",
+          "archetype_weights": {"steady": 0.14, "gambler": 0.82, "anxious": 0.76},
+          "hours_delta": 1.5,
+          "san_delta": -2.5,
+          "fatigue_delta": 4.0,
+          "review_boost": 2.0,
+          "depth_boost": 0.01,
+          "prof_boost": 0.0,
+          "target_subject": null
+        }
+      ]
+    },
+    {
+      "event_id": "evt_act3_pre_exam_insomnia",
+      "title": "考前失眠调整作息",
+      "act": "act3_sprint",
+      "min_week": 37,
+      "max_week": 40,
+      "description": "距初试仅剩最后几天，一闭眼满脑子都是泰勒展开余项、TCP四次挥手和肖四原题，凌晨两点仍毫无睡意，白天精神紧绷。",
+      "tags": ["sleep", "san", "final_week"],
+      "choices": [
+        {
+          "choice_id": "walk_and_light_formula_flashcards",
+          "label": "晚上九点半停笔散步泡脚，早睡稳住考前黄金睡眠",
+          "description": "接纳“考前已经学不进全新难题”，用好状态换取考场零低级算术失误。",
+          "archetype_weights": {"steady": 0.85, "gambler": 0.10, "anxious": 0.14},
+          "hours_delta": -4.0,
+          "san_delta": 7.5,
+          "fatigue_delta": -10.0,
+          "review_boost": 1.5,
+          "depth_boost": 0.0,
+          "prof_boost": 0.015,
+          "target_subject": null
+        },
+        {
+          "choice_id": "cram_redbull_last_minute",
+          "label": "睡不着干脆爬起来喝黑咖啡再刷两套卷到天亮",
+          "description": "彻底透支考前体力赌最后临场记忆，极易在真正进考场时断电。",
+          "archetype_weights": {"steady": 0.07, "gambler": 0.78, "anxious": 0.18},
+          "hours_delta": 3.0,
+          "san_delta": -9.0,
+          "fatigue_delta": 12.0,
+          "review_boost": 1.5,
+          "depth_boost": 0.0,
+          "prof_boost": -0.015,
+          "target_subject": null
+        },
+        {
+          "choice_id": "toss_and_turn_catastrophizing",
+          "label": "在床上越数羊越慌，生怕明天进考场脑子一片空白",
+          "description": "失眠导致 SAN 剧烈滑坡，第二天看熟悉公式也产生陌生感。",
+          "archetype_weights": {"steady": 0.08, "gambler": 0.12, "anxious": 0.68},
+          "hours_delta": -3.0,
+          "san_delta": -10.0,
+          "fatigue_delta": 8.0,
+          "review_boost": 0.0,
+          "depth_boost": -0.01,
+          "prof_boost": -0.02,
+          "target_subject": null
+        }
+      ]
+    }
+  ]
+}

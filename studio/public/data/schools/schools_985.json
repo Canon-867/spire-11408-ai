@@ -1,0 +1,472 @@
+[
+  {
+    "school_id": "sjtu_cs_11408",
+    "school_name": "上海交通大学（计算机科学与技术 / 11408）",
+    "tier": "C9",
+    "history": [
+      {
+        "year": 2023,
+        "total_cutoff": 378.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 90.0,
+          "cs408": 90.0
+        }
+      },
+      {
+        "year": 2024,
+        "total_cutoff": 375.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 90.0,
+          "cs408": 90.0
+        }
+      },
+      {
+        "year": 2025,
+        "total_cutoff": 372.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 90.0,
+          "cs408": 90.0
+        }
+      }
+    ],
+    "cutoff_model": {
+      "total_mean": 375.0,
+      "total_std": 8.5,
+      "single_cutoffs": {
+        "politics": 55.0,
+        "eng1": 55.0,
+        "math1": 90.0,
+        "cs408": 90.0
+      }
+    }
+  },
+  {
+    "school_id": "zju_cs_11408",
+    "school_name": "浙江大学（计算机科学与技术 / 11408）",
+    "tier": "C9",
+    "history": [
+      {
+        "year": 2023,
+        "total_cutoff": 374.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      },
+      {
+        "year": 2024,
+        "total_cutoff": 370.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      },
+      {
+        "year": 2025,
+        "total_cutoff": 372.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      }
+    ],
+    "cutoff_model": {
+      "total_mean": 372.0,
+      "total_std": 8.5,
+      "single_cutoffs": {
+        "politics": 55.0,
+        "eng1": 55.0,
+        "math1": 85.0,
+        "cs408": 85.0
+      }
+    }
+  },
+  {
+    "school_id": "fdu_cs_11408",
+    "school_name": "复旦大学（计算机科学与技术 / 11408）",
+    "tier": "C9",
+    "history": [
+      {
+        "year": 2023,
+        "total_cutoff": 370.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      },
+      {
+        "year": 2024,
+        "total_cutoff": 368.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      },
+      {
+        "year": 2025,
+        "total_cutoff": 366.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      }
+    ],
+    "cutoff_model": {
+      "total_mean": 368.0,
+      "total_std": 8.5,
+      "single_cutoffs": {
+        "politics": 55.0,
+        "eng1": 55.0,
+        "math1": 85.0,
+        "cs408": 85.0
+      }
+    }
+  },
+  {
+    "school_id": "nju_cs_11408",
+    "school_name": "南京大学（计算机科学与技术 / 11408）",
+    "tier": "C9",
+    "history": [
+      {
+        "year": 2023,
+        "total_cutoff": 368.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      },
+      {
+        "year": 2024,
+        "total_cutoff": 365.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      },
+      {
+        "year": 2025,
+        "total_cutoff": 362.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      }
+    ],
+    "cutoff_model": {
+      "total_mean": 365.0,
+      "total_std": 8.5,
+      "single_cutoffs": {
+        "politics": 55.0,
+        "eng1": 55.0,
+        "math1": 85.0,
+        "cs408": 85.0
+      }
+    }
+  },
+  {
+    "school_id": "ustc_cs_11408",
+    "school_name": "中国科学技术大学（计算机科学与技术 / 11408）",
+    "tier": "C9",
+    "history": [
+      {
+        "year": 2023,
+        "total_cutoff": 365.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      },
+      {
+        "year": 2024,
+        "total_cutoff": 362.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      },
+      {
+        "year": 2025,
+        "total_cutoff": 359.0,
+        "single_cutoffs": {
+          "politics": 55.0,
+          "eng1": 55.0,
+          "math1": 85.0,
+          "cs408": 85.0
+        }
+      }
+    ],
+    "cutoff_model": {
+      "total_mean": 362.0,
+      "total_std": 8.0,
+      "single_cutoffs": {
+        "politics": 55.0,
+        "eng1": 55.0,
+        "math1": 85.0,
+        "cs408": 85.0
+      }
+    }
+  },
+  {
+    "school_id": "buaa_cs_11408",
+    "school_name": "北京航空航天大学（计算机科学与技术 / 11408）",
+    "tier": "强985",
+    "history": [
+      {
+        "year": 2023,
+        "total_cutoff": 358.0,
+        "single_cutoffs": {
+          "politics": 50.0,
+          "eng1": 50.0,
+          "math1": 80.0,
+          "cs408": 85.0
+        }
+      },
+      {
+        "year": 2024,
+        "total_cutoff": 356.0,
+        "single_cutoffs": {
+          "politics": 50.0,
+          "eng1": 50.0,
+          "math1": 80.0,
+          "cs408": 85.0
+        }
+      },
+      {
+        "year": 2025,
+        "total_cutoff": 354.0,
+        "single_cutoffs": {
+          "politics": 50.0,
+          "eng1": 50.0,
+          "math1": 80.0,
+          "cs408": 85.0
+        }
+      }
+    ],
+    "cutoff_model": {
+      "total_mean": 356.0,
+      "total_std": 8.0,
+      "single_cutoffs": {
+        "politics": 50.0,
+        "eng1": 50.0,
+        "math1": 80.0,
+        "cs408": 85.0
+      }
+    }
+  },
+  {
+    "school_id": "hust_cs_11408",
+    "school_name": "华中科技大学（计算机科学与技术 / 11408）",
+    "tier": "强985",
+    "history": [
+      {
+        "year": 2023,
+        "total_cutoff": 350.0,
+        "single_cutoffs": {
+          "politics": 50.0,
+          "eng1": 50.0,
+          "math1": 80.0,
+          "cs408": 80.0
+        }
+      },
+      {
+        "year": 2024,
+        "total_cutoff": 348.0,
+        "single_cutoffs": {
+          "politics": 50.0,
+          "eng1": 50.0,
+          "math1": 80.0,
+          "cs408": 80.0
+        }
+      },
+      {
+        "year": 2025,
+        "total_cutoff": 346.0,
+        "single_cutoffs": {
+          "politics": 50.0,
+          "eng1": 50.0,
+          "math1": 80.0,
+          "cs408": 80.0
+        }
+      }
+    ],
+    "cutoff_model": {
+      "total_mean": 348.0,
+      "total_std": 8.0,
+      "single_cutoffs": {
+        "politics": 50.0,
+        "eng1": 50.0,
+        "math1": 80.0,
+        "cs408": 80.0
+      }
+    }
+  },
+  {
+    "school_id": "whu_cs_11408",
+    "school_name": "武汉大学（计算机科学与技术 / 11408）",
+    "tier": "中上985",
+    "history": [
+      {
+        "year": 2023,
+        "total_cutoff": 346.0,
+        "single_cutoffs": {
+          "politics": 50.0,
+          "eng1": 50.0,
+          "math1": 80.0,
+          "cs408": 80.0
+        }
+      },
+      {
+        "year": 2024,
+        "total_cutoff": 344.0,
+        "single_cutoffs": {
+          "politics": 50.0,
+          "eng1": 50.0,
+          "math1": 80.0,
+          "cs408": 80.0
+        }
+      },
+      {
+        "year": 2025,
+        "total_cutoff": 342.0,
+        "single_cutoffs": {
+          "politics": 50.0,
+          "eng1": 50.0,
+          "math1": 80.0,
+          "cs408": 80.0
+        }
+      }
+    ],
+    "cutoff_model": {
+      "total_mean": 344.0,
+      "total_std": 7.5,
+      "single_cutoffs": {
+        "politics": 50.0,
+        "eng1": 50.0,
+        "math1": 80.0,
+        "cs408": 80.0
+      }
+    }
+  },
+  {
+    "school_id": "csu_cs_11408",
+    "school_name": "中南大学（计算机科学与技术 / 11408）",
+    "tier": "中档985",
+    "history": [
+      {
+        "year": 2023,
+        "total_cutoff": 338.0,
+        "single_cutoffs": {
+          "politics": 48.0,
+          "eng1": 48.0,
+          "math1": 75.0,
+          "cs408": 75.0
+        }
+      },
+      {
+        "year": 2024,
+        "total_cutoff": 336.0,
+        "single_cutoffs": {
+          "politics": 48.0,
+          "eng1": 48.0,
+          "math1": 75.0,
+          "cs408": 75.0
+        }
+      },
+      {
+        "year": 2025,
+        "total_cutoff": 334.0,
+        "single_cutoffs": {
+          "politics": 48.0,
+          "eng1": 48.0,
+          "math1": 75.0,
+          "cs408": 75.0
+        }
+      }
+    ],
+    "cutoff_model": {
+      "total_mean": 336.0,
+      "total_std": 7.5,
+      "single_cutoffs": {
+        "politics": 48.0,
+        "eng1": 48.0,
+        "math1": 75.0,
+        "cs408": 75.0
+      }
+    }
+  },
+  {
+    "school_id": "scu_cs_11408",
+    "school_name": "四川大学（计算机科学与技术 / 11408）",
+    "tier": "稳妥985",
+    "history": [
+      {
+        "year": 2023,
+        "total_cutoff": 330.0,
+        "single_cutoffs": {
+          "politics": 45.0,
+          "eng1": 45.0,
+          "math1": 70.0,
+          "cs408": 75.0
+        }
+      },
+      {
+        "year": 2024,
+        "total_cutoff": 328.0,
+        "single_cutoffs": {
+          "politics": 45.0,
+          "eng1": 45.0,
+          "math1": 70.0,
+          "cs408": 75.0
+        }
+      },
+      {
+        "year": 2025,
+        "total_cutoff": 326.0,
+        "single_cutoffs": {
+          "politics": 45.0,
+          "eng1": 45.0,
+          "math1": 70.0,
+          "cs408": 75.0
+        }
+      }
+    ],
+    "cutoff_model": {
+      "total_mean": 328.0,
+      "total_std": 7.5,
+      "single_cutoffs": {
+        "politics": 45.0,
+        "eng1": 45.0,
+        "math1": 70.0,
+        "cs408": 75.0
+      }
+    }
+  }
+]

@@ -1,0 +1,573 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { DeskStage, type DeskLightingMode } from './components/desk/DeskStage';
+import {
+  AdmissionCardSurface,
+  ScratchPadSurface,
+  StopwatchLcdSurface,
+  WeeklyPaperSurface,
+} from './components/desk/ReplayDeskSurfaces';
+import { SpireTopHud } from './components/hud/SpireTopHud';
+import { TimelineDock, type PlaybackSpeed } from './components/hud/TimelineDock';
+import { KnowledgeDeckDrawer } from './components/modals/KnowledgeDeckDrawer';
+import { Wave2PlaceholderBanner } from './components/modals/Wave2PlaceholderBanner';
+import { WeekDecisionModal } from './components/modals/WeekDecisionModal';
+import {
+  createFallbackRunLog,
+  getSchoolCutoffOrFallback,
+  loadAllStaticCatalogs,
+  loadRunLogFromManifestEntry,
+  loadRunManifest,
+  parseAndValidateRunLog,
+} from './lib/logLoader';
+import type {
+  CompactRunLog,
+  RunManifestEntry,
+  SchoolCutoff,
+  StaticCatalogsBundle,
+  StudioViewMode,
+  WeekRunRecord,
+} from './types/schema';
+
+export interface StudioSlotContext {
+  run: CompactRunLog;
+  currentStep: number;
+  isFinal: boolean;
+  currentWeek: WeekRunRecord;
+  catalogs: StaticCatalogsBundle;
+  schoolCutoff: SchoolCutoff;
+  manifestRuns: RunManifestEntry[];
+  focusedMockWeek: number | null;
+  onSelectStep: (step: number) => void;
+  onSelectRunId: (runId: string) => void;
+  onChangeViewMode: (mode: StudioViewMode) => void;
+  onCloseStarMap: () => void;
+}
+
+export interface ExamDeskSlotRenderResult {
+  paperSlot?: React.ReactNode;
+  cardSlot?: React.ReactNode;
+  scratchSlot?: React.ReactNode;
+  lcdSlot?: React.ReactNode;
+  modalOverlay?: React.ReactNode;
+  bottomDock?: React.ReactNode;
+}
+
+export interface StudioAppProps {
+  initialRun?: CompactRunLog;
+  renderExamView?: (ctx: StudioSlotContext) => ExamDeskSlotRenderResult;
+  renderArenaView?: (ctx: StudioSlotContext) => React.ReactNode;
+  renderCopilotView?: (ctx: StudioSlotContext) => React.ReactNode;
+  renderReportView?: (ctx: StudioSlotContext) => React.ReactNode;
+  renderStarMapView?: (ctx: StudioSlotContext) => React.ReactNode;
+}
+
+const SPEED_INTERVAL_MS: Record<PlaybackSpeed, number> = {
+  1: 1100,
+  2: 550,
+  4: 260,
+};
+
+export const App: React.FC<StudioAppProps> = ({
+  initialRun,
+  renderExamView,
+  renderArenaView,
+  renderCopilotView,
+  renderReportView,
+  renderStarMapView,
+}) => {
+  const [run, setRun] = useState<CompactRunLog>(() => initialRun ?? createFallbackRunLog());
+  const [manifestRuns, setManifestRuns] = useState<RunManifestEntry[]>([]);
+  const [importedRuns, setImportedRuns] = useState<Record<string, CompactRunLog>>({});
+  const [catalogs, setCatalogs] = useState<StaticCatalogsBundle>({
+    cards: [],
+    fullCards: [],
+    schools: [],
+    math1Routes: null,
+    events: [],
+  });
+
+  const [currentStep, setCurrentStep] = useState<number>(1);
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [speed, setSpeed] = useState<PlaybackSpeed>(1);
+  const [viewMode, setViewMode] = useState<StudioViewMode>('replay');
+  const [focusedMockWeek, setFocusedMockWeek] = useState<number | null>(null);
+
+  const [isDeckOpen, setIsDeckOpen] = useState<boolean>(false);
+  const [isStarMapOpen, setIsStarMapOpen] = useState<boolean>(false);
+  const [isWinRateOpen, setIsWinRateOpen] = useState<boolean>(false);
+  const [isDecisionCollapsed, setIsDecisionCollapsed] = useState<boolean>(false);
+
+  const [lightingMode, setLightingMode] = useState<DeskLightingMode>('daylight');
+  const [exposure, setExposure] = useState<number>(1.0);
+  const [notice, setNotice] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+
+  const finalStep = run.weeks.length + 1;
+  const isFinal = currentStep > run.weeks.length;
+  const currentWeek =
+    run.weeks[Math.min(run.weeks.length - 1, Math.max(0, currentStep - 1))];
+
+  // Bootstrap manifest, initial run log, and static data catalogs
+  useEffect(() => {
+    let cancelled = false;
+
+    void loadAllStaticCatalogs().then((bundle) => {
+      if (!cancelled) setCatalogs(bundle);
+    });
+
+    if (initialRun) {
+      setManifestRuns([
+        {
+          run_id: initialRun.run_id,
+          filename: `${initialRun.run_id}.run_log.json`,
+          profile_id: initialRun.profile_id,
+          profile_name: initialRun.profile_name,
+          archetype: initialRun.archetype,
+          target_school_id: initialRun.target_school_id,
+          target_school_name: initialRun.target_school_name,
+          seed: initialRun.seed,
+        },
+      ]);
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    void loadRunManifest().then(async (manifest) => {
+      if (cancelled) return;
+      setManifestRuns(manifest.runs);
+      if (manifest.runs.length > 0) {
+        const loaded = await loadRunLogFromManifestEntry(manifest.runs[0]);
+        if (!cancelled) {
+          setRun(loaded);
+          setCurrentStep(1);
+        }
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialRun]);
+
+  // Playback loop across W1 -> W40 -> Final
+  useEffect(() => {
+    if (!isPlaying || viewMode !== 'replay') return;
+    if (currentStep >= finalStep) {
+      setIsPlaying(false);
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setCurrentStep((prev) => {
+        if (prev >= finalStep) {
+          setIsPlaying(false);
+          return finalStep;
+        }
+        const next = prev + 1;
+        if (next >= finalStep) {
+          setIsPlaying(false);
+        }
+        return next;
+      });
+    }, SPEED_INTERVAL_MS[speed]);
+
+    return () => window.clearInterval(timer);
+  }, [isPlaying, speed, viewMode, currentStep, finalStep]);
+
+  // Auto-dismiss transient status notices
+  useEffect(() => {
+    if (!notice) return;
+    const t = window.setTimeout(() => setNotice(null), 4000);
+    return () => window.clearTimeout(t);
+  }, [notice]);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'SELECT' ||
+          target.tagName === 'TEXTAREA')
+      ) {
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        setIsWinRateOpen(false);
+        setIsStarMapOpen(false);
+        setIsDeckOpen(false);
+        return;
+      }
+
+      if (viewMode !== 'replay') return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        setIsPlaying((p) => {
+          if (!p && currentStep >= finalStep) {
+            setCurrentStep(1);
+          }
+          return !p;
+        });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setIsPlaying(false);
+        setCurrentStep((s) => Math.max(1, s - 1));
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setIsPlaying(false);
+        setCurrentStep((s) => Math.min(finalStep, s + 1));
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [viewMode, currentStep, finalStep]);
+
+  const handleSelectRunId = useCallback(
+    async (runId: string) => {
+      setIsPlaying(false);
+      if (importedRuns[runId]) {
+        setRun(importedRuns[runId]);
+        setCurrentStep(1);
+        setFocusedMockWeek(null);
+        return;
+      }
+      const entry = manifestRuns.find((r) => r.run_id === runId);
+      if (!entry) return;
+      const loaded = await loadRunLogFromManifestEntry(entry);
+      setRun(loaded);
+      setCurrentStep(1);
+      setFocusedMockWeek(null);
+    },
+    [importedRuns, manifestRuns]
+  );
+
+  const handleImportRunFile = useCallback((jsonText: string, filename: string) => {
+    try {
+      const parsed = parseAndValidateRunLog(jsonText);
+      const uniqueId = parsed.run_id || filename.replace(/\.json$/, '');
+      const normalizedRun: CompactRunLog = { ...parsed, run_id: uniqueId };
+      setImportedRuns((prev) => ({ ...prev, [uniqueId]: normalizedRun }));
+      setManifestRuns((prev) => {
+        const entry: RunManifestEntry = {
+          run_id: uniqueId,
+          filename,
+          schema_version: normalizedRun.schema_version,
+          profile_id: normalizedRun.profile_id,
+          profile_name: `${normalizedRun.profile_name} (导入)`,
+          archetype: normalizedRun.archetype,
+          target_school_id: normalizedRun.target_school_id,
+          target_school_name: normalizedRun.target_school_name,
+          seed: normalizedRun.seed,
+          candidate_id: normalizedRun.candidate_id,
+          exam_year_difficulty: normalizedRun.exam_year_difficulty,
+          admitted: normalizedRun.summary.admitted,
+          final_total_score: normalizedRun.summary.final_total_score,
+          pre_exam_win_rate: normalizedRun.summary.pre_exam_win_rate,
+        };
+        const rest = prev.filter((item) => item.run_id !== uniqueId);
+        return [entry, ...rest];
+      });
+      setRun(normalizedRun);
+      setCurrentStep(1);
+      setIsPlaying(false);
+      setFocusedMockWeek(null);
+      setViewMode('replay');
+      setNotice({ kind: 'ok', text: `已导入实况日志：${filename}` });
+    } catch (err) {
+      setNotice({
+        kind: 'err',
+        text: err instanceof Error ? err.message : '导入 .run_log.json 失败',
+      });
+    }
+  }, []);
+
+  const schoolCutoff = useMemo(
+    () =>
+      getSchoolCutoffOrFallback(
+        catalogs.schools,
+        run.target_school_id,
+        run.target_school_name
+      ),
+    [catalogs.schools, run.target_school_id, run.target_school_name]
+  );
+
+  const slotContext: StudioSlotContext = useMemo(
+    () => ({
+      run,
+      currentStep,
+      isFinal,
+      currentWeek,
+      catalogs,
+      schoolCutoff,
+      manifestRuns,
+      focusedMockWeek,
+      onSelectStep: (step: number) => {
+        setIsPlaying(false);
+        setCurrentStep(Math.max(1, Math.min(finalStep, step)));
+      },
+      onSelectRunId: handleSelectRunId,
+      onChangeViewMode: (mode: StudioViewMode) => {
+        setIsPlaying(false);
+        setViewMode(mode);
+      },
+      onCloseStarMap: () => setIsStarMapOpen(false),
+    }),
+    [
+      run,
+      currentStep,
+      isFinal,
+      currentWeek,
+      catalogs,
+      schoolCutoff,
+      manifestRuns,
+      focusedMockWeek,
+      finalStep,
+      handleSelectRunId,
+    ]
+  );
+
+  // Resolve desk surface slots & overlays by active viewMode
+  const examSlotResult =
+    viewMode === 'exam' && renderExamView ? renderExamView(slotContext) : null;
+
+  const cardSlot =
+    viewMode === 'exam' && examSlotResult?.cardSlot ? (
+      examSlotResult.cardSlot
+    ) : (
+      <AdmissionCardSurface run={run} currentStep={currentStep} />
+    );
+
+  const scratchSlot =
+    viewMode === 'exam' && examSlotResult?.scratchSlot ? (
+      examSlotResult.scratchSlot
+    ) : (
+      <ScratchPadSurface run={run} currentStep={currentStep} />
+    );
+
+  const lcdSlot =
+    viewMode === 'exam' && examSlotResult?.lcdSlot ? (
+      examSlotResult.lcdSlot
+    ) : (
+      <StopwatchLcdSurface run={run} currentStep={currentStep} />
+    );
+
+  const paperSlot =
+    viewMode === 'exam' && examSlotResult?.paperSlot ? (
+      examSlotResult.paperSlot
+    ) : (
+      <WeeklyPaperSurface run={run} currentStep={currentStep} />
+    );
+
+  let activeModalOverlay: React.ReactNode = null;
+  if (isStarMapOpen) {
+    activeModalOverlay = renderStarMapView ? (
+      renderStarMapView(slotContext)
+    ) : (
+      <Wave2PlaceholderBanner
+        view="starmap"
+        run={run}
+        currentStep={currentStep}
+        focusedMockWeek={focusedMockWeek}
+        schoolCutoff={schoolCutoff}
+        catalogs={catalogs}
+        manifestCount={manifestRuns.length}
+        onBackToReplay={() => {
+          setIsStarMapOpen(false);
+          setViewMode('replay');
+        }}
+        onCloseStarMap={() => setIsStarMapOpen(false)}
+      />
+    );
+  } else if (viewMode === 'replay') {
+    activeModalOverlay = (
+      <WeekDecisionModal
+        run={run}
+        currentStep={currentStep}
+        collapsed={isDecisionCollapsed}
+        onToggleCollapsed={() => setIsDecisionCollapsed((c) => !c)}
+        onInspectMock={(wk) => {
+          setIsPlaying(false);
+          setFocusedMockWeek(wk);
+          setViewMode('exam');
+        }}
+        onInspectFinal={() => {
+          setIsPlaying(false);
+          setFocusedMockWeek(null);
+          setViewMode('exam');
+        }}
+      />
+    );
+  } else if (viewMode === 'exam') {
+    activeModalOverlay = examSlotResult?.modalOverlay ?? (
+      renderExamView ? null : (
+        <Wave2PlaceholderBanner
+          view="exam"
+          run={run}
+          currentStep={currentStep}
+          focusedMockWeek={focusedMockWeek}
+          schoolCutoff={schoolCutoff}
+          catalogs={catalogs}
+          manifestCount={manifestRuns.length}
+          onBackToReplay={() => setViewMode('replay')}
+        />
+      )
+    );
+  } else if (viewMode === 'arena') {
+    activeModalOverlay = renderArenaView ? (
+      renderArenaView(slotContext)
+    ) : (
+      <Wave2PlaceholderBanner
+        view="arena"
+        run={run}
+        currentStep={currentStep}
+        focusedMockWeek={focusedMockWeek}
+        schoolCutoff={schoolCutoff}
+        catalogs={catalogs}
+        manifestCount={manifestRuns.length}
+        onBackToReplay={() => setViewMode('replay')}
+      />
+    );
+  } else if (viewMode === 'copilot') {
+    activeModalOverlay = renderCopilotView ? (
+      renderCopilotView(slotContext)
+    ) : (
+      <Wave2PlaceholderBanner
+        view="copilot"
+        run={run}
+        currentStep={currentStep}
+        focusedMockWeek={focusedMockWeek}
+        schoolCutoff={schoolCutoff}
+        catalogs={catalogs}
+        manifestCount={manifestRuns.length}
+        onBackToReplay={() => setViewMode('replay')}
+      />
+    );
+  } else if (viewMode === 'report') {
+    activeModalOverlay = renderReportView ? (
+      renderReportView(slotContext)
+    ) : (
+      <Wave2PlaceholderBanner
+        view="report"
+        run={run}
+        currentStep={currentStep}
+        focusedMockWeek={focusedMockWeek}
+        schoolCutoff={schoolCutoff}
+        catalogs={catalogs}
+        manifestCount={manifestRuns.length}
+        onBackToReplay={() => setViewMode('replay')}
+      />
+    );
+  }
+
+  const bottomDock =
+    viewMode === 'exam' && examSlotResult?.bottomDock ? (
+      examSlotResult.bottomDock
+    ) : (
+      <TimelineDock
+        run={run}
+        currentStep={currentStep}
+        isPlaying={isPlaying}
+        speed={speed}
+        onTogglePlay={() => {
+          if (viewMode !== 'replay') {
+            setViewMode('replay');
+          }
+          setIsPlaying((p) => {
+            if (!p && currentStep >= finalStep) {
+              setCurrentStep(1);
+            }
+            return !p;
+          });
+        }}
+        onChangeSpeed={setSpeed}
+        onSelectStep={(step) => {
+          setIsPlaying(false);
+          setCurrentStep(Math.max(1, Math.min(finalStep, step)));
+        }}
+        onPrevStep={() => {
+          setIsPlaying(false);
+          setCurrentStep((s) => Math.max(1, s - 1));
+        }}
+        onNextStep={() => {
+          setIsPlaying(false);
+          setCurrentStep((s) => Math.min(finalStep, s + 1));
+        }}
+      />
+    );
+
+  const drawerOverlay = isDeckOpen ? (
+    <KnowledgeDeckDrawer
+      run={run}
+      currentStep={currentStep}
+      cards={catalogs.cards}
+      onOpenStarMap={() => setIsStarMapOpen(true)}
+      onClose={() => setIsDeckOpen(false)}
+    />
+  ) : null;
+
+  const topHud = (
+    <SpireTopHud
+      run={run}
+      currentStep={currentStep}
+      schoolCutoff={schoolCutoff}
+      viewMode={viewMode}
+      onChangeViewMode={(mode) => {
+        setIsPlaying(false);
+        setViewMode(mode);
+      }}
+      isDeckOpen={isDeckOpen}
+      onToggleDeck={() => setIsDeckOpen((d) => !d)}
+      isWinRateOpen={isWinRateOpen}
+      onToggleWinRate={() => setIsWinRateOpen((o) => !o)}
+      onCloseWinRate={() => setIsWinRateOpen(false)}
+      onSelectWeek={(wk) => {
+        setIsPlaying(false);
+        setCurrentStep(wk);
+        setViewMode('replay');
+      }}
+      lightingMode={lightingMode}
+      onChangeLightingMode={setLightingMode}
+      exposure={exposure}
+      onChangeExposure={setExposure}
+      manifestRuns={manifestRuns}
+      activeRunId={run.run_id}
+      onSelectRunId={handleSelectRunId}
+      onImportRunFile={handleImportRunFile}
+    />
+  );
+
+  return (
+    <DeskStage
+      lightingMode={lightingMode}
+      exposure={exposure}
+      cardSlot={cardSlot}
+      scratchSlot={scratchSlot}
+      lcdSlot={lcdSlot}
+      paperSlot={paperSlot}
+      topHud={topHud}
+      bottomDock={bottomDock}
+      modalOverlay={activeModalOverlay}
+      drawerOverlay={drawerOverlay}
+      onDropJsonText={handleImportRunFile}
+    >
+      {notice && (
+        <div
+          role="status"
+          className={`absolute top-20 right-3 z-50 px-3 py-1.5 rounded-md border text-xs shadow-lg ${
+            notice.kind === 'ok'
+              ? 'bg-[#0e1b14]/95 border-emerald-500/50 text-emerald-200'
+              : 'bg-[#1f0d0d]/95 border-[#dc2626]/60 text-red-200'
+          }`}
+        >
+          {notice.text}
+        </div>
+      )}
+    </DeskStage>
+  );
+};
+
+export default App;

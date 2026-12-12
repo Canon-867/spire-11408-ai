@@ -45,6 +45,12 @@ from spire_sim.exam.models import (
     QuestionStatus,
     QuestionType,
 )
+from spire_sim.exam.verifier import (
+    UnsafeExpressionError,
+    issue_recall_memory,
+    verify_human_math_answer,
+    verify_submission,
+)
 
 __all__ = [
     "ANXIOUS_PROFILE",
@@ -74,6 +80,7 @@ __all__ = [
     "RubricStepResult",
     "RubricStepSpec",
     "SolvingOrder",
+    "UnsafeExpressionError",
     "apply_math1_route_modifier",
     "benchmark_math1_strategies",
     "build_cs408_paper",
@@ -83,5 +90,8 @@ __all__ = [
     "evaluate_rubric_step_prob",
     "get_behavior_profile",
     "get_math1_stem",
+    "issue_recall_memory",
     "judge_math1_exam",
+    "verify_human_math_answer",
+    "verify_submission",
 ]

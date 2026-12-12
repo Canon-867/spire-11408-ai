@@ -1,0 +1,1074 @@
+{
+  "schema_version": "0.1.0",
+  "subject": "math1",
+  "routes": [
+    {
+      "route_id": "math1_blue_zhangyu",
+      "title": "张宇基础30讲 + 高数18讲 · 蓝开",
+      "short_name": "蓝开 · 张宇体系",
+      "subject": "math1",
+      "route_kind": "main",
+      "is_main_route": true,
+      "color_tag": "blue",
+      "instructors": ["张宇"],
+      "textbooks": [
+        "张宇考研数学基础30讲",
+        "张宇高等数学18讲",
+        "张宇线性代数9讲",
+        "张宇概率论与数理统计9讲"
+      ],
+      "description": "概念直觉与反例思维先行：基础阶段便早早铺垫数列极限反例、微分中值定理构造、多元几何直觉与点火公式化简，强化阶段以18讲强攻线面积分、幂级数与高难压轴题。深度拉满、压轴上限高，但前期耗时略多且对 SAN 消耗更高。",
+      "recommended_entry_stage": "foundation",
+      "gain_profile": {
+        "depth_mult": 1.28,
+        "proficiency_mult": 0.96,
+        "hours_mult": 1.06,
+        "san_drain_mult": 1.12
+      },
+      "meta_traits": [
+        {
+          "trait_id": "ignition_formula",
+          "name": "点火公式与对称性化简",
+          "description": "熟练运用华里士点火公式、区间再现与奇偶/轮换对称性化简，大幅压缩定积分与重积分计算耗时。",
+          "target_sub_domains": ["calculus"],
+          "modifiers": {
+            "integral_speed_bonus": 0.18,
+            "calc_error_reduction": 0.08
+          }
+        },
+        {
+          "trait_id": "counterexample_intuition",
+          "name": "反例直觉",
+          "description": "从定义本质出发快速构造极端反例，显著提升抽象概念选择题与间断/敛散辨析题的防坑能力。",
+          "target_sub_domains": ["calculus", "linear_algebra", "probability"],
+          "modifiers": {
+            "concept_trap_resist": 0.22,
+            "mcq_depth_bonus": 0.12
+          }
+        },
+        {
+          "trait_id": "hard_problem_ceiling",
+          "name": "压轴深度上限加成",
+          "description": "面对中值定理证明、线面积分奇点挖洞与综合级数等高难度压轴题时，解锁更高的深度得分上限。",
+          "target_sub_domains": ["calculus", "linear_algebra"],
+          "modifiers": {
+            "hard_node_depth_cap_bonus": 0.10,
+            "proof_score_bonus": 0.14
+          }
+        }
+      ],
+      "switch_cost_efficiency": 0.88,
+      "monologue_style": {
+        "style_tag": "蓝开·概念直觉流",
+        "tone": "硬核犀利、敢啃硬骨头、以几何直觉和反例思维破局",
+        "signature_lines": [
+          "先别急着背套路，把定义拆透了举个反例，四个选项自己就筛出答案了。",
+          "对称区间先看奇偶再点火，这步积分直接省下半页草稿纸。",
+          "中值定理看着唬人，本质就是把 ξ 换回 x 找原函数，基础段先啃下来后面才敢碰压轴。",
+          "前期多交点 SAN 学费没关系，我要的是 135+ 的压轴突破上限。"
+        ]
+      },
+      "stages": {
+        "foundation": [
+          {
+            "node_id": "math1.calculus.limit_equiv",
+            "stage": "foundation",
+            "order": 1,
+            "emphasis": 1.15,
+            "study_note": "基础30讲开篇直接上泰勒展开上下同阶与七类未定式统一化归。"
+          },
+          {
+            "node_id": "math1.calculus.sequence_limit_continuity",
+            "stage": "foundation",
+            "order": 2,
+            "emphasis": 1.15,
+            "study_note": "趁热打铁铺垫单调有界、压缩映射与概念反例直觉。"
+          },
+          {
+            "node_id": "math1.calculus.diff_concept_calc",
+            "stage": "foundation",
+            "order": 3,
+            "emphasis": 1.0,
+            "study_note": "强调一动点一定点定义辨析与高阶导数泰勒比对法。"
+          },
+          {
+            "node_id": "math1.calculus.mean_value_theorems",
+            "stage": "foundation",
+            "order": 4,
+            "emphasis": 1.25,
+            "study_note": "蓝开核心前置：早早建立罗尔辅助函数与双中值区间拆分直觉。"
+          },
+          {
+            "node_id": "math1.calculus.diff_geometry_extrema",
+            "stage": "foundation",
+            "order": 5,
+            "emphasis": 1.0,
+            "study_note": "结合函数性态与几何草图统领极值、拐点、渐近线与曲率。"
+          },
+          {
+            "node_id": "math1.calculus.indefinite_integral",
+            "stage": "foundation",
+            "order": 6,
+            "emphasis": 1.05,
+            "study_note": "强训换元、分部表格法与有理函数积分基本功。"
+          },
+          {
+            "node_id": "math1.calculus.definite_improper_integral",
+            "stage": "foundation",
+            "order": 7,
+            "emphasis": 1.2,
+            "study_note": "重点植入华里士点火公式、区间再现与反常积分 p-判别。"
+          },
+          {
+            "node_id": "math1.calculus.vector_analytic_geometry",
+            "stage": "foundation",
+            "order": 8,
+            "emphasis": 0.95,
+            "study_note": "先建三维空间向量与二次曲面几何直觉，为多元微积分铺路。"
+          },
+          {
+            "node_id": "math1.calculus.multivar_diff_extrema",
+            "stage": "foundation",
+            "order": 9,
+            "emphasis": 1.15,
+            "study_note": "蓝开提早切入多元可微性几何直觉、梯度方向导数与条件极值。"
+          },
+          {
+            "node_id": "math1.calculus.double_triple_integral",
+            "stage": "foundation",
+            "order": 10,
+            "emphasis": 1.1,
+            "study_note": "主打普通对称、轮换对称与柱/球坐标几何切片。"
+          },
+          {
+            "node_id": "math1.calculus.ode_methods",
+            "stage": "foundation",
+            "order": 11,
+            "emphasis": 1.0,
+            "study_note": "梳理一阶/二阶常系数与数一专属欧拉方程算子变换。"
+          },
+          {
+            "node_id": "math1.calculus.numerical_series",
+            "stage": "foundation",
+            "order": 12,
+            "emphasis": 1.1,
+            "study_note": "基础段即纳入常数项级数与交错级数反例判敛。"
+          },
+          {
+            "node_id": "math1.linear_algebra.determinants",
+            "stage": "foundation",
+            "order": 13,
+            "emphasis": 0.95,
+            "study_note": "线代9讲起点：爪形、三对角递推与抽象行列式公式。"
+          },
+          {
+            "node_id": "math1.linear_algebra.matrix_rank",
+            "stage": "foundation",
+            "order": 14,
+            "emphasis": 1.1,
+            "study_note": "深入初等矩阵左行右列与秩不等式全家桶。"
+          },
+          {
+            "node_id": "math1.linear_algebra.vector_space",
+            "stage": "foundation",
+            "order": 15,
+            "emphasis": 1.1,
+            "study_note": "从几何空间与基变换视角打通线性相关性与过渡矩阵。"
+          },
+          {
+            "node_id": "math1.linear_algebra.linear_systems",
+            "stage": "foundation",
+            "order": 16,
+            "emphasis": 1.0,
+            "study_note": "以矩阵空间与解空间结构统一处理同解与公共解。"
+          },
+          {
+            "node_id": "math1.probability.events_bayes",
+            "stage": "foundation",
+            "order": 17,
+            "emphasis": 0.9,
+            "study_note": "概率9讲基础：完备事件组与全概率/贝叶斯建模。"
+          },
+          {
+            "node_id": "math1.probability.rv_1d_dist",
+            "stage": "foundation",
+            "order": 18,
+            "emphasis": 1.0,
+            "study_note": "八大常见分布与分布函数法处理非单调变换。"
+          }
+        ],
+        "reinforcement": [
+          {
+            "node_id": "math1.calculus.line_surface_integral",
+            "stage": "reinforcement",
+            "order": 1,
+            "emphasis": 1.35,
+            "study_note": "高数18讲数一压轴核心：格林/高斯/斯托克斯奇点挖洞与补面大题。"
+          },
+          {
+            "node_id": "math1.calculus.power_fourier_series",
+            "stage": "reinforcement",
+            "order": 2,
+            "emphasis": 1.25,
+            "study_note": "幂级数先导后积、微分方程求和与傅里叶狄利克雷定理拔高。"
+          },
+          {
+            "node_id": "math1.calculus.mean_value_theorems",
+            "stage": "reinforcement",
+            "order": 3,
+            "emphasis": 1.3,
+            "study_note": "18讲专题二轮深挖：泰勒中点展开证明与高阶导数不等式。"
+          },
+          {
+            "node_id": "math1.calculus.sequence_limit_continuity",
+            "stage": "reinforcement",
+            "order": 4,
+            "emphasis": 1.15,
+            "study_note": "二轮专攻抽象递推数列与变限积分嵌套数列极限压轴。"
+          },
+          {
+            "node_id": "math1.linear_algebra.eigen_diagonalization",
+            "stage": "reinforcement",
+            "order": 5,
+            "emphasis": 1.2,
+            "study_note": "强化攻克相似判别、重特征值几何重数与实对称正交对角化。"
+          },
+          {
+            "node_id": "math1.linear_algebra.quadratic_forms",
+            "stage": "reinforcement",
+            "order": 6,
+            "emphasis": 1.1,
+            "study_note": "惯性指数合同判别、二次型最值与正定综合证明。"
+          },
+          {
+            "node_id": "math1.probability.rv_2d_dist",
+            "stage": "reinforcement",
+            "order": 7,
+            "emphasis": 1.15,
+            "study_note": "联合/条件分布、卷积公式与离散+连续混合分布突破。"
+          },
+          {
+            "node_id": "math1.probability.numerical_characteristics",
+            "stage": "reinforcement",
+            "order": 8,
+            "emphasis": 1.1,
+            "study_note": "指示变量分解、全期望公式与不相关/独立经典反例。"
+          },
+          {
+            "node_id": "math1.probability.sampling_distributions",
+            "stage": "reinforcement",
+            "order": 9,
+            "emphasis": 1.0,
+            "study_note": "三大抽样分布构造与自由度识别强化。"
+          },
+          {
+            "node_id": "math1.probability.parameter_est_hypothesis",
+            "stage": "reinforcement",
+            "order": 10,
+            "emphasis": 1.15,
+            "study_note": "边界支撑区间的最大似然估计、无偏性与假设检验综合。"
+          }
+        ],
+        "sprint": [
+          {
+            "node_id": "math1.calculus.line_surface_integral",
+            "stage": "sprint",
+            "order": 1,
+            "emphasis": 1.3,
+            "study_note": "冲刺复盘三类场论公式定向与奇点扣分点。"
+          },
+          {
+            "node_id": "math1.calculus.mean_value_theorems",
+            "stage": "sprint",
+            "order": 2,
+            "emphasis": 1.25,
+            "study_note": "速览中值定理辅助函数与泰勒证明高阶模板。"
+          },
+          {
+            "node_id": "math1.calculus.definite_improper_integral",
+            "stage": "sprint",
+            "order": 3,
+            "emphasis": 1.15,
+            "study_note": "保持点火公式与反常积分敛散秒杀手感。"
+          },
+          {
+            "node_id": "math1.calculus.power_fourier_series",
+            "stage": "sprint",
+            "order": 4,
+            "emphasis": 1.15,
+            "study_note": "考前核对收敛域端点检验与下标起始值切换。"
+          },
+          {
+            "node_id": "math1.calculus.multivar_diff_extrema",
+            "stage": "sprint",
+            "order": 5,
+            "emphasis": 1.1,
+            "study_note": "复查抽象复合二阶混合偏导与闭区域边界最值。"
+          },
+          {
+            "node_id": "math1.linear_algebra.eigen_diagonalization",
+            "stage": "sprint",
+            "order": 6,
+            "emphasis": 1.15,
+            "study_note": "确认特征向量正交单位化与相似/合同区分。"
+          },
+          {
+            "node_id": "math1.probability.rv_2d_dist",
+            "stage": "sprint",
+            "order": 7,
+            "emphasis": 1.1,
+            "study_note": "复盘分段积分区域画图与二维正态独立判据。"
+          },
+          {
+            "node_id": "math1.probability.parameter_est_hypothesis",
+            "stage": "sprint",
+            "order": 8,
+            "emphasis": 1.1,
+            "study_note": "核对矩估计/MLE 边界最值与单双侧检验分位数。"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": "math1_red_wuzhongxiang",
+      "title": "武忠祥高数基础/辅导讲义 + 李永乐线代 + 余丙森概率 · 红开",
+      "short_name": "红开 · 武李余稳健体系",
+      "subject": "math1",
+      "route_kind": "main",
+      "is_main_route": true,
+      "color_tag": "red",
+      "instructors": ["武忠祥", "李永乐", "余丙森"],
+      "textbooks": [
+        "武忠祥高等数学基础篇",
+        "武忠祥高等数学辅导讲义",
+        "武忠祥17堂课专题讲义",
+        "李永乐线性代数辅导讲义",
+        "余丙森概率论与数理统计辅导讲义"
+      ],
+      "description": "经典考纲顺推与题型模板化：基础阶段先把常规计算、选填高频题和李永乐线代六章主线一次铺平，把极难证明压轴后置到强化阶段集中爆破。题型熟练度拉升快、单位耗时更省且大幅保护 SAN 与考场稳定性。",
+      "recommended_entry_stage": "foundation",
+      "gain_profile": {
+        "depth_mult": 0.98,
+        "proficiency_mult": 1.26,
+        "hours_mult": 0.96,
+        "san_drain_mult": 0.88
+      },
+      "meta_traits": [
+        {
+          "trait_id": "seventeen_lessons_templates",
+          "name": "17 堂课专题模板",
+          "description": "按考研真题母题固化解答步骤模板，在常规及中等偏难解答大题中稳定拿满步骤保底分。",
+          "target_sub_domains": ["calculus", "linear_algebra", "probability"],
+          "modifiers": {
+            "essay_step_floor_bonus": 0.16,
+            "proficiency_retention_bonus": 0.10
+          }
+        },
+        {
+          "trait_id": "mcq_special_value_trick",
+          "name": "选填特值/排除法",
+          "description": "针对选填客观题善用特值函数、量纲核验与极限趋势排除，提升客观题作答速度与容错率。",
+          "target_sub_domains": ["calculus", "linear_algebra", "probability"],
+          "modifiers": {
+            "mcq_speed_bonus": 0.20,
+            "mcq_fallback_accuracy": 0.14
+          }
+        },
+        {
+          "trait_id": "exam_stability_anchor",
+          "name": "发挥方差收敛",
+          "description": "系统化的题型—解法映射显著收敛考场临场波动，降低因焦虑或偶发卡壳导致的崩盘概率。",
+          "target_sub_domains": ["calculus", "linear_algebra", "probability"],
+          "modifiers": {
+            "exam_variance_mult": 0.84,
+            "san_stress_resist": 0.12
+          }
+        }
+      ],
+      "switch_cost_efficiency": 0.90,
+      "monologue_style": {
+        "style_tag": "红开·考纲稳健流",
+        "tone": "沉稳笃定、题型归类极细、先保选填手速再稳大题步骤分",
+        "signature_lines": [
+          "这道题落在咱们归过的第二类常规结构里，按步骤写，一分都不会丢。",
+          "选择题别死算，代个特值函数十秒排掉三个坑，剩下的直接稳拿。",
+          "李永乐老师把线代六章全串在‘秩’这一根线上，基础段一次打通太丝滑了。",
+          "先把 125 分的基本盘焊死、方差压下来，压轴证明留到强化 17 堂课逐个拆。"
+        ]
+      },
+      "stages": {
+        "foundation": [
+          {
+            "node_id": "math1.calculus.limit_equiv",
+            "stage": "foundation",
+            "order": 1,
+            "emphasis": 1.2,
+            "study_note": "武氏基础开篇：抓牢等价无穷小、洛必达与泰勒常规选填保底计算。"
+          },
+          {
+            "node_id": "math1.calculus.diff_concept_calc",
+            "stage": "foundation",
+            "order": 2,
+            "emphasis": 1.15,
+            "study_note": "红开先打常规计算地基：紧接导数计算与复合/隐函数/参数求导，暂缓抽象数列证明。"
+          },
+          {
+            "node_id": "math1.calculus.diff_geometry_extrema",
+            "stage": "foundation",
+            "order": 3,
+            "emphasis": 1.15,
+            "study_note": "一气呵成吃透极值、拐点、渐近线与曲率高频选填题。"
+          },
+          {
+            "node_id": "math1.calculus.indefinite_integral",
+            "stage": "foundation",
+            "order": 4,
+            "emphasis": 1.2,
+            "study_note": "按标准题型逐一固化换元、分部与有理函数积分手速。"
+          },
+          {
+            "node_id": "math1.calculus.definite_improper_integral",
+            "stage": "foundation",
+            "order": 5,
+            "emphasis": 1.2,
+            "study_note": "打牢变上限求导、几何物理微元应用与反常积分敛散判定。"
+          },
+          {
+            "node_id": "math1.calculus.ode_methods",
+            "stage": "foundation",
+            "order": 6,
+            "emphasis": 1.15,
+            "study_note": "红开提前锁定微分方程高频送分题，不拖到后段。"
+          },
+          {
+            "node_id": "math1.calculus.vector_analytic_geometry",
+            "stage": "foundation",
+            "order": 7,
+            "emphasis": 1.0,
+            "study_note": "提炼空间点面距离、投影曲线与旋转曲面标准口诀。"
+          },
+          {
+            "node_id": "math1.calculus.multivar_diff_extrema",
+            "stage": "foundation",
+            "order": 8,
+            "emphasis": 1.15,
+            "study_note": "固化全微分形式不变性、方向导数与拉格朗日乘数法步骤。"
+          },
+          {
+            "node_id": "math1.calculus.double_triple_integral",
+            "stage": "foundation",
+            "order": 9,
+            "emphasis": 1.15,
+            "study_note": "按画图—定限—选坐标系三步法铺平重积分计算。"
+          },
+          {
+            "node_id": "math1.calculus.sequence_limit_continuity",
+            "stage": "foundation",
+            "order": 10,
+            "emphasis": 1.0,
+            "study_note": "在常规计算地基稳固后，再补齐递推数列与间断点分类。"
+          },
+          {
+            "node_id": "math1.linear_algebra.determinants",
+            "stage": "foundation",
+            "order": 11,
+            "emphasis": 1.0,
+            "study_note": "李永乐线代一条龙第1章：数字与抽象行列式计算套路。"
+          },
+          {
+            "node_id": "math1.linear_algebra.matrix_rank",
+            "stage": "foundation",
+            "order": 12,
+            "emphasis": 1.15,
+            "study_note": "李永乐主线核心：伴随矩阵、初等变换与秩的统一视角。"
+          },
+          {
+            "node_id": "math1.linear_algebra.vector_space",
+            "stage": "foundation",
+            "order": 13,
+            "emphasis": 1.1,
+            "study_note": "紧扣行变换保列关系，贯通线性表出与向量空间过渡矩阵。"
+          },
+          {
+            "node_id": "math1.linear_algebra.linear_systems",
+            "stage": "foundation",
+            "order": 14,
+            "emphasis": 1.15,
+            "study_note": "参数方程组讨论、基础解系与同解公共解标准化流程。"
+          },
+          {
+            "node_id": "math1.linear_algebra.eigen_diagonalization",
+            "stage": "foundation",
+            "order": 15,
+            "emphasis": 1.2,
+            "study_note": "李永乐基础段直接一气呵成贯通特征值与相似对角化，避免线代割裂。"
+          },
+          {
+            "node_id": "math1.linear_algebra.quadratic_forms",
+            "stage": "foundation",
+            "order": 16,
+            "emphasis": 1.1,
+            "study_note": "趁热收尾二次型正交变换、配方法与正定性判别，线代全书闭环。"
+          },
+          {
+            "node_id": "math1.probability.events_bayes",
+            "stage": "foundation",
+            "order": 17,
+            "emphasis": 1.0,
+            "study_note": "余丙森概率基础：容斥、独立性辨析与贝叶斯常规计算。"
+          },
+          {
+            "node_id": "math1.probability.rv_1d_dist",
+            "stage": "foundation",
+            "order": 18,
+            "emphasis": 1.1,
+            "study_note": "表格化梳理八大常见分布与分布函数分段写法。"
+          },
+          {
+            "node_id": "math1.probability.rv_2d_dist",
+            "stage": "foundation",
+            "order": 19,
+            "emphasis": 1.15,
+            "study_note": "余丙森画图定限法提前夯实二维边缘/条件分布基本盘。"
+          }
+        ],
+        "reinforcement": [
+          {
+            "node_id": "math1.calculus.mean_value_theorems",
+            "stage": "reinforcement",
+            "order": 1,
+            "emphasis": 1.25,
+            "study_note": "红开核心编排：将极难中值定理证明后置到强化17堂课专题集中拆解。"
+          },
+          {
+            "node_id": "math1.calculus.numerical_series",
+            "stage": "reinforcement",
+            "order": 2,
+            "emphasis": 1.1,
+            "study_note": "按正项/交错/抽象级数决策树归类敛散判别。"
+          },
+          {
+            "node_id": "math1.calculus.power_fourier_series",
+            "stage": "reinforcement",
+            "order": 3,
+            "emphasis": 1.2,
+            "study_note": "幂级数收敛域端点、和函数模板与傅里叶奇偶延拓专题强化。"
+          },
+          {
+            "node_id": "math1.calculus.line_surface_integral",
+            "stage": "reinforcement",
+            "order": 4,
+            "emphasis": 1.3,
+            "study_note": "强化重难点：一投二代三定号、格林/高斯补面与斯托克斯保底流程。"
+          },
+          {
+            "node_id": "math1.probability.numerical_characteristics",
+            "stage": "reinforcement",
+            "order": 5,
+            "emphasis": 1.15,
+            "study_note": "强化期望方差协方差计算技巧与中心极限定理标准化。"
+          },
+          {
+            "node_id": "math1.probability.sampling_distributions",
+            "stage": "reinforcement",
+            "order": 6,
+            "emphasis": 1.05,
+            "study_note": "卡方/t/F分布识别与正态总体统计量高频选填精练。"
+          },
+          {
+            "node_id": "math1.probability.parameter_est_hypothesis",
+            "stage": "reinforcement",
+            "order": 7,
+            "emphasis": 1.2,
+            "study_note": "余丙森统计大题模板：矩估计、最大似然估计与无偏性稳拿满分。"
+          },
+          {
+            "node_id": "math1.calculus.limit_equiv",
+            "stage": "reinforcement",
+            "order": 8,
+            "emphasis": 1.1,
+            "study_note": "武氏辅导讲义二轮拔高：选填特值法与含参极限综合题。"
+          },
+          {
+            "node_id": "math1.calculus.multivar_diff_extrema",
+            "stage": "reinforcement",
+            "order": 9,
+            "emphasis": 1.15,
+            "study_note": "二轮防漏项：抽象复合高阶偏导与闭域边界最值规范书写。"
+          },
+          {
+            "node_id": "math1.linear_algebra.eigen_diagonalization",
+            "stage": "reinforcement",
+            "order": 10,
+            "emphasis": 1.2,
+            "study_note": "李永乐强化串讲：方程组、特征值与二次型联立大题。"
+          }
+        ],
+        "sprint": [
+          {
+            "node_id": "math1.calculus.limit_equiv",
+            "stage": "sprint",
+            "order": 1,
+            "emphasis": 1.15,
+            "study_note": "考前保持选填极限零失误与特值速排手感。"
+          },
+          {
+            "node_id": "math1.calculus.definite_improper_integral",
+            "stage": "sprint",
+            "order": 2,
+            "emphasis": 1.2,
+            "study_note": "复查瑕点拆分与旋转体体积微元公式。"
+          },
+          {
+            "node_id": "math1.calculus.ode_methods",
+            "stage": "sprint",
+            "order": 3,
+            "emphasis": 1.1,
+            "study_note": "确认二阶非齐次特解重根因子 x^k 不丢分。"
+          },
+          {
+            "node_id": "math1.calculus.multivar_diff_extrema",
+            "stage": "sprint",
+            "order": 4,
+            "emphasis": 1.15,
+            "study_note": "稳住多元极值与隐函数大题标准步骤。"
+          },
+          {
+            "node_id": "math1.calculus.double_triple_integral",
+            "stage": "sprint",
+            "order": 5,
+            "emphasis": 1.15,
+            "study_note": "核对极/球坐标雅可比因子与偏心圆角度限。"
+          },
+          {
+            "node_id": "math1.linear_algebra.linear_systems",
+            "stage": "sprint",
+            "order": 6,
+            "emphasis": 1.1,
+            "study_note": "守住线代含参方程组分类讨论送分大题。"
+          },
+          {
+            "node_id": "math1.linear_algebra.eigen_diagonalization",
+            "stage": "sprint",
+            "order": 7,
+            "emphasis": 1.15,
+            "study_note": "核对实对称矩阵施密特正交化与列顺序对齐。"
+          },
+          {
+            "node_id": "math1.probability.parameter_est_hypothesis",
+            "stage": "sprint",
+            "order": 8,
+            "emphasis": 1.15,
+            "study_note": "稳拿数理统计点估计与区间估计保底分。"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": "math1_hybrid_wu_zhang_reinforce",
+      "title": "武基张强 · 强化混搭线（武忠祥常规保底 + 张宇18讲压轴 + 李永乐/余丙森）",
+      "short_name": "混搭 · 武基张强强化线",
+      "subject": "math1",
+      "route_kind": "hybrid",
+      "is_main_route": false,
+      "color_tag": "hybrid",
+      "instructors": ["武忠祥", "张宇", "李永乐", "余丙森"],
+      "textbooks": [
+        "武忠祥高等数学辅导讲义",
+        "张宇高等数学18讲（压轴专题）",
+        "李永乐线性代数辅导讲义",
+        "余丙森概率论与数理统计辅导讲义"
+      ],
+      "description": "经典考研强化期混搭路线：沿用武忠祥常规计算模板与李永乐/余丙森线代概率主线稳住基本盘，并在中值定理、线面积分与无穷级数三大硬核专题切入张宇18讲破局思维。兼顾深度与熟练度，且中途切入摩擦极低。",
+      "recommended_entry_stage": "reinforcement",
+      "gain_profile": {
+        "depth_mult": 1.16,
+        "proficiency_mult": 1.18,
+        "hours_mult": 1.03,
+        "san_drain_mult": 1.00
+      },
+      "meta_traits": [
+        {
+          "trait_id": "dual_track_synthesis",
+          "name": "双轨模板与压轴破局",
+          "description": "常规题走武氏模板稳拿速度与步骤分，高难证明与场论压轴切张宇反例与构造视角拉升上限。",
+          "target_sub_domains": ["calculus"],
+          "modifiers": {
+            "hard_node_depth_cap_bonus": 0.06,
+            "essay_step_floor_bonus": 0.10
+          }
+        },
+        {
+          "trait_id": "cross_school_trap_radar",
+          "name": "双流派排雷雷达",
+          "description": "交叉对照蓝/红双流派经典易错点与反例库，显著降低隐蔽边界条件踩坑率。",
+          "target_sub_domains": ["calculus", "linear_algebra", "probability"],
+          "modifiers": {
+            "concept_trap_resist": 0.16,
+            "exam_variance_mult": 0.90
+          }
+        },
+        {
+          "trait_id": "reinforcement_tempo_control",
+          "name": "强化节奏双控",
+          "description": "中后期在深度攻坚与题型熟练之间保持均衡分配，避免单向透支 SAN。",
+          "target_sub_domains": ["calculus", "linear_algebra", "probability"],
+          "modifiers": {
+            "san_stress_resist": 0.08,
+            "proficiency_retention_bonus": 0.08
+          }
+        }
+      ],
+      "switch_cost_efficiency": 0.94,
+      "monologue_style": {
+        "style_tag": "混搭·红底蓝峰流",
+        "tone": "务实灵活、取长补短、常规稳步压轴敢拼",
+        "signature_lines": [
+          "常规计算按武老师模板稳推，碰到中值定理和线面积分再切张宇的破局视角。",
+          "基础地基铺平后再切强化混搭线几乎零内耗，上限和稳健我全都要。",
+          "线代继续跟紧李永乐主线、概率抓稳余丙森，高数双流派互补不留短板。",
+          "两家的坑我都见过，考场既不慌常规题，也不怕压轴变式。"
+        ]
+      },
+      "stages": {
+        "foundation": [],
+        "reinforcement": [
+          {
+            "node_id": "math1.calculus.limit_equiv",
+            "stage": "reinforcement",
+            "order": 1,
+            "emphasis": 1.1,
+            "study_note": "武氏特值法 + 张宇泰勒高阶展开双视角扫尾极限。"
+          },
+          {
+            "node_id": "math1.calculus.sequence_limit_continuity",
+            "stage": "reinforcement",
+            "order": 2,
+            "emphasis": 1.15,
+            "study_note": "切张宇压缩映射与反例直觉补强抽象数列。"
+          },
+          {
+            "node_id": "math1.calculus.diff_concept_calc",
+            "stage": "reinforcement",
+            "order": 3,
+            "emphasis": 1.0,
+            "study_note": "按武氏专题速刷高阶导数与分段点可导判定。"
+          },
+          {
+            "node_id": "math1.calculus.mean_value_theorems",
+            "stage": "reinforcement",
+            "order": 4,
+            "emphasis": 1.3,
+            "study_note": "混搭高光专题：用张宇18讲辅助函数构造 + 武氏17堂课分类表双修。"
+          },
+          {
+            "node_id": "math1.calculus.diff_geometry_extrema",
+            "stage": "reinforcement",
+            "order": 5,
+            "emphasis": 1.0,
+            "study_note": "固化极值拐点与渐近线双侧核查。"
+          },
+          {
+            "node_id": "math1.calculus.indefinite_integral",
+            "stage": "reinforcement",
+            "order": 6,
+            "emphasis": 1.05,
+            "study_note": "强化不定积分换元与分部手速。"
+          },
+          {
+            "node_id": "math1.calculus.definite_improper_integral",
+            "stage": "reinforcement",
+            "order": 7,
+            "emphasis": 1.2,
+            "study_note": "融合张宇点火公式提速与武氏反常积分判敛流程。"
+          },
+          {
+            "node_id": "math1.calculus.ode_methods",
+            "stage": "reinforcement",
+            "order": 8,
+            "emphasis": 1.1,
+            "study_note": "按武氏题型速通微分方程与欧拉方程大题。"
+          },
+          {
+            "node_id": "math1.calculus.vector_analytic_geometry",
+            "stage": "reinforcement",
+            "order": 9,
+            "emphasis": 0.95,
+            "study_note": "速览空间解析几何选填高频结论。"
+          },
+          {
+            "node_id": "math1.calculus.multivar_diff_extrema",
+            "stage": "reinforcement",
+            "order": 10,
+            "emphasis": 1.15,
+            "study_note": "武氏全微分防漏项流程结合几何梯度理解。"
+          },
+          {
+            "node_id": "math1.calculus.double_triple_integral",
+            "stage": "reinforcement",
+            "order": 11,
+            "emphasis": 1.15,
+            "study_note": "强化重积分对称性化简与柱/球坐标综合。"
+          },
+          {
+            "node_id": "math1.calculus.line_surface_integral",
+            "stage": "reinforcement",
+            "order": 12,
+            "emphasis": 1.35,
+            "study_note": "混搭高光专题：张宇场论奇点挖洞直觉 + 武氏补面步骤保底。"
+          },
+          {
+            "node_id": "math1.calculus.numerical_series",
+            "stage": "reinforcement",
+            "order": 13,
+            "emphasis": 1.15,
+            "study_note": "强化正项/交错级数泰勒展开判敛与反例排雷。"
+          },
+          {
+            "node_id": "math1.calculus.power_fourier_series",
+            "stage": "reinforcement",
+            "order": 14,
+            "emphasis": 1.25,
+            "study_note": "张宇微分方程求和法 + 武氏端点核对清单。"
+          },
+          {
+            "node_id": "math1.linear_algebra.determinants",
+            "stage": "reinforcement",
+            "order": 15,
+            "emphasis": 0.95,
+            "study_note": "沿用李永乐线代强化框架快速过抽象行列式。"
+          },
+          {
+            "node_id": "math1.linear_algebra.matrix_rank",
+            "stage": "reinforcement",
+            "order": 16,
+            "emphasis": 1.1,
+            "study_note": "以秩不等式与伴随恒等式串联矩阵题型。"
+          },
+          {
+            "node_id": "math1.linear_algebra.vector_space",
+            "stage": "reinforcement",
+            "order": 17,
+            "emphasis": 1.1,
+            "study_note": "向量组等价与过渡矩阵专项防错。"
+          },
+          {
+            "node_id": "math1.linear_algebra.linear_systems",
+            "stage": "reinforcement",
+            "order": 18,
+            "emphasis": 1.15,
+            "study_note": "含参方程组与公共解/同解大题固化。"
+          },
+          {
+            "node_id": "math1.linear_algebra.eigen_diagonalization",
+            "stage": "reinforcement",
+            "order": 19,
+            "emphasis": 1.2,
+            "study_note": "李永乐特征值相似对角化综合压轴。"
+          },
+          {
+            "node_id": "math1.linear_algebra.quadratic_forms",
+            "stage": "reinforcement",
+            "order": 20,
+            "emphasis": 1.1,
+            "study_note": "正交变换、合同惯性指数与正定判别综合。"
+          },
+          {
+            "node_id": "math1.probability.events_bayes",
+            "stage": "reinforcement",
+            "order": 21,
+            "emphasis": 0.95,
+            "study_note": "沿用余丙森概率体系快速复盘独立与贝叶斯。"
+          },
+          {
+            "node_id": "math1.probability.rv_1d_dist",
+            "stage": "reinforcement",
+            "order": 22,
+            "emphasis": 1.05,
+            "study_note": "混合型随机变量分布函数法精练。"
+          },
+          {
+            "node_id": "math1.probability.rv_2d_dist",
+            "stage": "reinforcement",
+            "order": 23,
+            "emphasis": 1.15,
+            "study_note": "二维联合/边缘/条件分布与卷积最值大题。"
+          },
+          {
+            "node_id": "math1.probability.numerical_characteristics",
+            "stage": "reinforcement",
+            "order": 24,
+            "emphasis": 1.1,
+            "study_note": "协方差相关系数辨析与大数/中心极限定理。"
+          },
+          {
+            "node_id": "math1.probability.sampling_distributions",
+            "stage": "reinforcement",
+            "order": 25,
+            "emphasis": 1.0,
+            "study_note": "正态总体抽样定理与自由度速判。"
+          },
+          {
+            "node_id": "math1.probability.parameter_est_hypothesis",
+            "stage": "reinforcement",
+            "order": 26,
+            "emphasis": 1.15,
+            "study_note": "矩估计/最大似然估计与假设检验收官。"
+          }
+        ],
+        "sprint": [
+          {
+            "node_id": "math1.calculus.line_surface_integral",
+            "stage": "sprint",
+            "order": 1,
+            "emphasis": 1.25,
+            "study_note": "冲刺复盘三类场论压轴大题定向与奇点。"
+          },
+          {
+            "node_id": "math1.calculus.mean_value_theorems",
+            "stage": "sprint",
+            "order": 2,
+            "emphasis": 1.2,
+            "study_note": "双流派中值定理证明套路快速过目。"
+          },
+          {
+            "node_id": "math1.calculus.definite_improper_integral",
+            "stage": "sprint",
+            "order": 3,
+            "emphasis": 1.15,
+            "study_note": "保持点火公式与反常积分手感。"
+          },
+          {
+            "node_id": "math1.calculus.multivar_diff_extrema",
+            "stage": "sprint",
+            "order": 4,
+            "emphasis": 1.15,
+            "study_note": "核对多元偏导链式交叉项与边界极值。"
+          },
+          {
+            "node_id": "math1.calculus.power_fourier_series",
+            "stage": "sprint",
+            "order": 5,
+            "emphasis": 1.15,
+            "study_note": "核对幂级数收敛域端点与傅里叶间断点取值。"
+          },
+          {
+            "node_id": "math1.linear_algebra.eigen_diagonalization",
+            "stage": "sprint",
+            "order": 6,
+            "emphasis": 1.15,
+            "study_note": "复查相似对角化与实对称正交化步骤。"
+          },
+          {
+            "node_id": "math1.probability.rv_2d_dist",
+            "stage": "sprint",
+            "order": 7,
+            "emphasis": 1.1,
+            "study_note": "复盘二维支撑区域分段定限。"
+          },
+          {
+            "node_id": "math1.probability.parameter_est_hypothesis",
+            "stage": "sprint",
+            "order": 8,
+            "emphasis": 1.1,
+            "study_note": "核对最大似然边界极值与检验统计量。"
+          }
+        ]
+      }
+    }
+  ],
+  "drill_packs": [
+    {
+      "drill_id": "drill_660",
+      "title": "李永乐数学基础过关 660 题",
+      "subject": "math1",
+      "author": "李永乐 / 武忠祥 / 王式安",
+      "description": "全书纯选填题构成，专攻概念辨析、边界条件与经典反例陷阱，是拉升概念深度与选填防坑能力的口碑基石。",
+      "focus_question_types": ["选择题", "填空题"],
+      "unlocked_acts": [
+        "act1_foundation",
+        "act2_reinforcement",
+        "act3_sprint"
+      ],
+      "recommended_stages": ["foundation", "reinforcement"],
+      "depth_mult": 1.30,
+      "proficiency_mult": 1.10,
+      "san_cost": 1.08,
+      "hours_per_session": 5.0,
+      "exam_variance_mult": 0.96,
+      "synergy_route_ids": [
+        "math1_red_wuzhongxiang",
+        "math1_hybrid_wu_zhang_reinforce"
+      ]
+    },
+    {
+      "drill_id": "drill_880",
+      "title": "李林考研数学精讲精练 880 题",
+      "subject": "math1",
+      "author": "李林",
+      "description": "题风高度贴近近年数一真题难度与命题逻辑，选填与解答配比均衡，适合强化期稳步拉升题型熟练度与综合实战力。",
+      "focus_question_types": ["选择题", "填空题", "解答题"],
+      "unlocked_acts": [
+        "act1_foundation",
+        "act2_reinforcement",
+        "act3_sprint"
+      ],
+      "recommended_stages": ["reinforcement", "sprint"],
+      "depth_mult": 1.12,
+      "proficiency_mult": 1.22,
+      "san_cost": 1.00,
+      "hours_per_session": 6.0,
+      "exam_variance_mult": 0.94,
+      "synergy_route_ids": [
+        "math1_red_wuzhongxiang",
+        "math1_hybrid_wu_zhang_reinforce"
+      ]
+    },
+    {
+      "drill_id": "drill_1000",
+      "title": "张宇考研数学题源探析经典 1000 题",
+      "subject": "math1",
+      "author": "张宇",
+      "description": "计算量与技巧变形强度极高，B/C组硬核压轴题能显著拉高概念深度上限，但刷题挫败感强、单位 SAN 消耗显著偏高。",
+      "focus_question_types": ["选择题", "填空题", "解答题", "证明题"],
+      "unlocked_acts": [
+        "act1_foundation",
+        "act2_reinforcement",
+        "act3_sprint"
+      ],
+      "recommended_stages": ["reinforcement"],
+      "depth_mult": 1.35,
+      "proficiency_mult": 1.08,
+      "san_cost": 1.28,
+      "hours_per_session": 6.5,
+      "exam_variance_mult": 1.02,
+      "synergy_route_ids": [
+        "math1_blue_zhangyu",
+        "math1_hybrid_wu_zhang_reinforce"
+      ]
+    },
+    {
+      "drill_id": "drill_past_papers",
+      "title": "近 15 年数学一真题套卷（限时模考）",
+      "subject": "math1",
+      "author": "教育部考试中心历年真题",
+      "description": "强化中后期与冲刺期解锁的核心套卷训练，按 3 小时全真限时成套作答，综合提速解题节奏并显著收敛考场发挥方差。",
+      "focus_question_types": ["选择题", "填空题", "解答题", "证明题"],
+      "unlocked_acts": [
+        "act2_reinforcement",
+        "act3_sprint"
+      ],
+      "recommended_stages": ["reinforcement", "sprint"],
+      "depth_mult": 1.10,
+      "proficiency_mult": 1.28,
+      "san_cost": 0.95,
+      "hours_per_session": 4.5,
+      "exam_variance_mult": 0.85,
+      "synergy_route_ids": [
+        "math1_blue_zhangyu",
+        "math1_red_wuzhongxiang",
+        "math1_hybrid_wu_zhang_reinforce"
+      ]
+    }
+  ]
+}

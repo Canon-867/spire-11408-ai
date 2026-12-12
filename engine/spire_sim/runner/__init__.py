@@ -1,5 +1,13 @@
-"""WS-4: 40-week 3-act + Final Exam simulation runner and compact RunLog models."""
+"""WS-4: 40-week 3-act + Final Exam simulation runner, Random Events, Same-Seed Arena, and Markdown Reports."""
 
+from spire_sim.runner.arena import (
+    DEFAULT_ARENA_PROFILES,
+    ArenaComparisonBundle,
+    ArenaLeaderboardEntry,
+    ArenaTrajectorySummary,
+    run_arena_comparison,
+    save_arena_bundle,
+)
 from spire_sim.runner.engine import (
     MATH1_MOCK_SCHEDULE,
     RUN_PROFILES,
@@ -7,21 +15,38 @@ from spire_sim.runner.engine import (
     RunProfileSpec,
     save_run_log,
 )
+from spire_sim.runner.events import (
+    DEFAULT_EVENTS_PATH,
+    EventCatalog,
+    EventValidationError,
+    RandomEventChoice,
+    RandomEventDef,
+    choose_event_option,
+    load_events,
+    schedule_run_events,
+)
 from spire_sim.runner.models import (
+    CompactBigRubric,
     CompactMonteCarlo,
+    CompactRubricStep,
     CompactRunLog,
     CompactSheetSlot,
     FinalExamBundle,
     HighlightQuestionItem,
+    Math1PassSummary,
     MockCalibrationRecord,
     MockExamRecord,
     RouteSwitchRecord,
     RunLogSummary,
     RunProfileId,
     WeekActionRecord,
+    WeekEventRecord,
     WeekRunRecord,
 )
-
+from spire_sim.runner.report_export import (
+    render_arena_markdown_report,
+    render_markdown_battle_report,
+)
 from spire_sim.runner.what_if import (
     PlanOutcome,
     RealisticPlanSpec,
@@ -32,17 +57,29 @@ from spire_sim.runner.what_if import (
 )
 
 __all__ = [
+    "DEFAULT_ARENA_PROFILES",
+    "DEFAULT_EVENTS_PATH",
+    "MATH1_MOCK_SCHEDULE",
+    "RUN_PROFILES",
+    "ArenaComparisonBundle",
+    "ArenaLeaderboardEntry",
+    "ArenaTrajectorySummary",
+    "CompactBigRubric",
     "CompactMonteCarlo",
+    "CompactRubricStep",
     "CompactRunLog",
     "CompactSheetSlot",
+    "EventCatalog",
+    "EventValidationError",
     "FinalExamBundle",
     "FortyWeekRunner",
     "HighlightQuestionItem",
-    "MATH1_MOCK_SCHEDULE",
+    "Math1PassSummary",
     "MockCalibrationRecord",
     "MockExamRecord",
     "PlanOutcome",
-    "RUN_PROFILES",
+    "RandomEventChoice",
+    "RandomEventDef",
     "RealisticPlanSpec",
     "RealisticSimSnapshot",
     "RealisticSimulator",
@@ -52,7 +89,15 @@ __all__ = [
     "RunProfileSpec",
     "UrgentReviewAlert",
     "WeekActionRecord",
+    "WeekEventRecord",
     "WeekRunRecord",
     "WhatIfReport",
+    "choose_event_option",
+    "load_events",
+    "render_arena_markdown_report",
+    "render_markdown_battle_report",
+    "run_arena_comparison",
+    "save_arena_bundle",
     "save_run_log",
+    "schedule_run_events",
 ]

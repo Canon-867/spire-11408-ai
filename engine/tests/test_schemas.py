@@ -5,7 +5,6 @@ from __future__ import annotations
 import unittest
 
 from pydantic import ValidationError
-
 from spire_sim.schemas import (
     Act,
     Archetype,

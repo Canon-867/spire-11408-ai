@@ -1,0 +1,526 @@
+[
+  {
+    "card_id": "eng1.eng_reading.vocab_high_freq",
+    "parent_node_id": "eng1.eng_reading.vocab_core",
+    "title": "大纲 5500 核心词群与学术议论文高频词",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）词汇基础与熟词僻义",
+    "exam_weight": 6.0,
+    "difficulty_base": 4.0,
+    "estimated_learn_hours": 28.0,
+    "unlock_week": 1,
+    "prereq_ids": [],
+    "tags": [
+      "词汇地基",
+      "高频复现",
+      "同义替换"
+    ],
+    "key_points": [
+      "优先攻克历年真题反复复现的 1800 核心高频学术词与议论文动词群（主张、质疑、监管、妥协）",
+      "背词同步记忆词性搭配、正负情感色彩与名词化变形，直接服务阅读同义改写定位",
+      "坚持每日短时高频滚动抗遗忘复现，避免刷完一轮后长间隔失忆"
+    ],
+    "common_traps": [
+      "只背拼写与单一汉语释义而不记情感褒贬和常见及物搭配",
+      "一轮背词耗时过长却缺乏真题语境复现导致形近词严重串台"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.vocab_polysemy",
+    "parent_node_id": "eng1.eng_reading.vocab_core",
+    "title": "真题熟词僻义、词根词缀与形近词辨析",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）词汇基础与熟词僻义",
+    "exam_weight": 4.0,
+    "difficulty_base": 4.8,
+    "estimated_learn_hours": 20.0,
+    "unlock_week": 1,
+    "prereq_ids": [
+      "eng1.eng_reading.vocab_high_freq"
+    ],
+    "tags": [
+      "熟词僻义",
+      "词根词缀",
+      "防坑必背"
+    ],
+    "key_points": [
+      "集中掌握高频熟词僻义（address 处理/演讲、court 招致、subject 受制于、yield 屈服/产出、check 遏制）",
+      "利用前缀（anti-/counter-/mis-/under-）与语境转折逻辑快速推断超纲派生词褒贬义",
+      "建立形近词对照本（如 adapt/adopt, compliment/complement, discrete/discreet）"
+    ],
+    "common_traps": [
+      "在阅读和英译汉中死套高中第一释义，忽视熟词僻义造成整句逻辑完全颠倒",
+      "只顾拼写相似而未核查词性与介词搭配导致完形二选一踩坑"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.syntax_clauses",
+    "parent_node_id": "eng1.eng_reading.syntax_long_sentence",
+    "title": "英语一长难句主干切分与三大从句嵌套",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）语法与长难句剖析",
+    "exam_weight": 4.5,
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 13.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "eng1.eng_reading.vocab_high_freq"
+    ],
+    "tags": [
+      "长难句",
+      "三大从句",
+      "主干定位"
+    ],
+    "key_points": [
+      "切分三步：找真主句谓语动词 -> 标定定语/状语/名词性从句边界 -> 剥离插入语与同位语",
+      "识别多重定语从句套嵌及介词+关系代词（in which/whereby）引导的复杂修饰链",
+      "准确追踪长句末尾指代词（it/this/that/which/such）回指的对象与形式主语结构"
+    ],
+    "common_traps": [
+      "遇到双破折号或双逗号插入语时张冠李戴，把后置定语从句安在错误先行词上",
+      "把过去分词短语 done 误当成主句一般过去时谓语动词导致主干切崩"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.syntax_inversion_nonfinite",
+    "parent_node_id": "eng1.eng_reading.syntax_long_sentence",
+    "title": "非谓语动词、倒装强调、虚拟语气与分隔结构",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）语法与长难句剖析",
+    "exam_weight": 3.5,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 2,
+    "prereq_ids": [
+      "eng1.eng_reading.syntax_clauses"
+    ],
+    "tags": [
+      "特殊句式",
+      "非谓语",
+      "倒装虚拟"
+    ],
+    "key_points": [
+      "非谓语 doing/done/to do 作定状语时须迅速锁定逻辑主语并还原主动/被动/目的关系",
+      "英语一高频特殊句式：否定词前置部分倒装、only+状语倒装、should/were/had 省略 if 虚拟倒装",
+      "主谓分隔与“动宾分隔”往往用于将重点长宾语后置，阅读时须跳过中间状语还原动词搭配"
+    ],
+    "common_traps": [
+      "未能识别省略 if 的倒装虚拟条件句而按普通疑问或陈述句误读",
+      "在复杂并列结构中漏掉承前省略的助动词或不定式标记"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.reading_detail_inference",
+    "parent_node_id": "eng1.eng_reading.reading_part_a",
+    "title": "阅读 Part A 细节定位、题文同序与推理边界",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）阅读理解 Part A（40分核心模块）",
+    "exam_weight": 10.0,
+    "difficulty_base": 7.0,
+    "estimated_learn_hours": 16.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "eng1.eng_reading.vocab_polysemy",
+      "eng1.eng_reading.syntax_clauses"
+    ],
+    "tags": [
+      "阅读PartA",
+      "细节题",
+      "同义改写"
+    ],
+    "key_points": [
+      "题文同序原则：结合题干专有名词/年份/核心谓词回原文精确锁定对应句子及上下两句语境",
+      "正确答案绝大多数是原文关键句的抽象同义改写，而非原文词句的机械拼凑",
+      "推理题（infer/imply）严守“基于文本最小一步推理”，拒绝个人常识过度外推"
+    ],
+    "common_traps": [
+      "定位区间不看转折词后真正落脚句，断章取义误选前句传统旧观点",
+      "推理题掺入主观常识或选了原文未明确表态的极端推论"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.reading_main_idea",
+    "parent_node_id": "eng1.eng_reading.reading_part_a",
+    "title": "阅读 Part A 主旨大意、标题选择与全文行文脉络",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）阅读理解 Part A（40分核心模块）",
+    "exam_weight": 8.0,
+    "difficulty_base": 7.2,
+    "estimated_learn_hours": 14.0,
+    "unlock_week": 3,
+    "prereq_ids": [
+      "eng1.eng_reading.reading_detail_inference"
+    ],
+    "tags": [
+      "主旨题",
+      "全文结构",
+      "主题词"
+    ],
+    "key_points": [
+      "串联各段首句、尾句及转折信号词（but/however/yet）提取全文核心论题与高频主题词",
+      "识别典型英语一议论文开篇模式：抛砖引玉（故事/现象引出新观点）或花开两朵对比",
+      "主旨正确项必须完整覆盖全文主题词并保持合理概括度（既不过宽也不以偏概全）"
+    ],
+    "common_traps": [
+      "被第一段引子里的具体事例或某一段局部细节误导，错选以偏概全的标题",
+      "忽略末段总结转折句，导致全文中心立意判断相反"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.reading_attitude_example",
+    "parent_node_id": "eng1.eng_reading.reading_part_a",
+    "title": "阅读 Part A 例证题、作者态度与词义句意题",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）阅读理解 Part A（40分核心模块）",
+    "exam_weight": 8.0,
+    "difficulty_base": 7.4,
+    "estimated_learn_hours": 14.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "eng1.eng_reading.reading_main_idea"
+    ],
+    "tags": [
+      "例证题",
+      "态度题",
+      "词义推断"
+    ],
+    "key_points": [
+      "例证题核心铁律：答案不在例子内部细节，而在例子紧邻的前后中心论点句（尤其段首/转折后）",
+      "态度题重点抓取情态动词（should/must）、褒贬形容词/副词及作者对他人观点的让步反驳",
+      "警惕态度干扰陪跑词：indifferent/uninterested/puzzled/biased/prejudiced 通常不选"
+    ],
+    "common_traps": [
+      "做例证题时死盯例子本身发生了什么事，漏看例子上方真正要证明的论点",
+      "把文中引用某学者或反方的态度错当成作者本人的立场"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.reading_trap_elimination",
+    "parent_node_id": "eng1.eng_reading.reading_part_a",
+    "title": "阅读 Part A 六大干扰项特征识别与考场时间控制",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）阅读理解 Part A（40分核心模块）",
+    "exam_weight": 6.0,
+    "difficulty_base": 7.2,
+    "estimated_learn_hours": 12.0,
+    "unlock_week": 4,
+    "prereq_ids": [
+      "eng1.eng_reading.reading_attitude_example"
+    ],
+    "tags": [
+      "干扰项排除",
+      "考场节奏",
+      "高分技巧"
+    ],
+    "key_points": [
+      "识别六大干扰项：偷换概念、拼凑原文原词、范围扩大/缩小、因果倒置、无中生有、正反混淆",
+      "二选一纠结时回归原文动词主被动关系、时态限定词与逻辑绝对化程度逐字核验",
+      "考场 4 篇 Part A 总耗时控制在 70~75 分钟，单篇卡壳超过 20 分钟果断先标记推进"
+    ],
+    "common_traps": [
+      "见到选项大量出现原文高辨识度原词就草率勾选，掉入拼凑偷换陷阱",
+      "在一道难题上反复纠结超 5 分钟，挤压后续翻译与大作文时间"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.part_b_seven_five",
+    "parent_node_id": "eng1.eng_reading.new_type_part_b",
+    "title": "新题型 Part B 七选五指代衔接与词汇复现链",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）阅读理解 Part B 新题型",
+    "exam_weight": 4.0,
+    "difficulty_base": 5.6,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "eng1.eng_reading.reading_trap_elimination"
+    ],
+    "tags": [
+      "新题型",
+      "七选五",
+      "衔接线索"
+    ],
+    "key_points": [
+      "优先匹配空缺前后句中的强指代词（this/these/such/the+名词）与代词人称单复数一致性",
+      "捕捉同词复现、近义替换与上下义词链，并结合转折（however/instead）与递进（moreover）锁定逻辑",
+      "填完后通读设空前后三句检验语义连贯度，避免一处错位引发多空连环雪崩"
+    ],
+    "common_traps": [
+      "只看孤立局部原词复现，忽略上下句之间的转折否定或因果方向冲突",
+      "第一空不确定先硬填导致后续所有空跟着连环错位"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.part_b_order_heading",
+    "parent_node_id": "eng1.eng_reading.new_type_part_b",
+    "title": "新题型 Part B 段落排序捆绑与小标题中心提炼",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）阅读理解 Part B 新题型",
+    "exam_weight": 4.0,
+    "difficulty_base": 5.8,
+    "estimated_learn_hours": 8.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "eng1.eng_reading.part_b_seven_five"
+    ],
+    "tags": [
+      "段落排序",
+      "小标题",
+      "新题型"
+    ],
+    "key_points": [
+      "段落排序先锁定首段候选（不含段落开篇强指代词、引入背景），再寻找“首尾句强绑定相邻段对”",
+      "利用已知固定段落位置切分整体排列空间，大幅降低组合试错难度",
+      "小标题匹配聚焦段首、段尾及转折后主题句，警惕段中举例专有名词的局部迷惑"
+    ],
+    "common_traps": [
+      "小标题题被段落中某个具体案例名词误导，选出以偏概全的局部标题",
+      "段落排序未先捆绑强衔接相邻对而盲目按全文内容脑补"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.part_c_attributive",
+    "parent_node_id": "eng1.eng_reading.translation_part_c",
+    "title": "英译汉 Part C 长定语拆分、状语及从句重组",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）阅读理解 Part C 英译汉",
+    "exam_weight": 4.0,
+    "difficulty_base": 6.8,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "eng1.eng_reading.syntax_inversion_nonfinite",
+      "eng1.eng_reading.reading_trap_elimination"
+    ],
+    "tags": [
+      "英译汉",
+      "定语从句",
+      "采分点"
+    ],
+    "key_points": [
+      "英语一翻译按意群切分采分点（每句 2 分拆 3~4 点），切分结构准确优先于文采修饰",
+      "短定语前置译“……的”，长定语后置拆为独立分句或重复先行词顺译",
+      "遇到复杂并列及状语嵌套时先确定主谓宾主干骨架，再按汉语习惯调整定状语序"
+    ],
+    "common_traps": [
+      "把数十词的长定语从句硬塞成超长前置定语，产出不通顺的翻译腔导致扣结构分",
+      "漏翻插入语、比较级结构或部分否定表达丢掉明确采分点"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.part_c_passive_pronoun",
+    "parent_node_id": "eng1.eng_reading.translation_part_c",
+    "title": "英译汉 Part C 被动语态转译、代词还原与专业词义",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）阅读理解 Part C 英译汉",
+    "exam_weight": 4.0,
+    "difficulty_base": 7.0,
+    "estimated_learn_hours": 9.0,
+    "unlock_week": 5,
+    "prereq_ids": [
+      "eng1.eng_reading.part_c_attributive"
+    ],
+    "tags": [
+      "被动转译",
+      "代词还原",
+      "语境选义"
+    ],
+    "key_points": [
+      "被动语态灵活转译为主动句、无主句或用“由/受到/加以”结构避免生硬“被”字堆砌",
+      "结合划线句前后上下文把抽象代词 it/they/this 与抽象名词转化为具体动作或明确指代对象",
+      "学术社科类多义词须结合上下文语境选取贴切中文译法，避免机械生硬直译"
+    ],
+    "common_traps": [
+      "孤立只看划线句不读前后文，导致代词指代错误或专业多义词选错义项",
+      "所有被动语态一律机械译成“被……”，造成语句别扭失分"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.cloze_logic_cohesion",
+    "parent_node_id": "eng1.eng_reading.cloze_use_of_english",
+    "title": "完形填空句间逻辑信号词、让步对比与考场限时",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）英语知识运用（完形填空）",
+    "exam_weight": 3.0,
+    "difficulty_base": 5.8,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "eng1.eng_reading.syntax_inversion_nonfinite"
+    ],
+    "tags": [
+      "完形填空",
+      "逻辑词",
+      "性价比控制"
+    ],
+    "key_points": [
+      "精读不设空的首句锁定全文中心主题与基调，围绕上下文因果/让步/转折逻辑选词",
+      "重点辨析高频逻辑连词语义细微差别（while/whereas 表对比、in that 表原因、unless 除非）",
+      "每空仅 0.5 分，考场总耗时严格控制在 15 分钟左右，严禁为两三个难空挤占阅读写作时间"
+    ],
+    "common_traps": [
+      "只看空格前后三四个词做局部语感拼配，忽略跨句甚至跨段的语义转折",
+      "在单题 0.5 分的完形上耗时超过 25 分钟导致大作文没写完"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_reading.cloze_collocation",
+    "parent_node_id": "eng1.eng_reading.cloze_use_of_english",
+    "title": "完形填空固定介短搭配、近义辨析与红花绿叶规律",
+    "subject": "eng1",
+    "sub_domain": "eng_reading",
+    "chapter": "英语（一）英语知识运用（完形填空）",
+    "exam_weight": 3.0,
+    "difficulty_base": 6.0,
+    "estimated_learn_hours": 6.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "eng1.eng_reading.cloze_logic_cohesion"
+    ],
+    "tags": [
+      "固定搭配",
+      "词义辨析",
+      "平行结构"
+    ],
+    "key_points": [
+      "利用 and/or 平行对称结构锁定前后词性、语法形式与情感褒贬色彩一致性",
+      "积累真题高频动词短语、介词搭配及同义近义词辨析（尤其语义轻重与主语生命性要求）",
+      "复现与反义对照是完形高命中率的语义线索"
+    ],
+    "common_traps": [
+      "忽视选项动词是及物还是不及物、或主语必须是人还是抽象事物而选错搭配",
+      "死记所谓“红花绿叶词”口诀而不核对真题上下文真实逻辑"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_writing.part_a_letter_formats",
+    "parent_node_id": "eng1.eng_writing.writing_part_a",
+    "title": "小作文 Part A 书信格式规范与高分功能句型",
+    "subject": "eng1",
+    "sub_domain": "eng_writing",
+    "chapter": "英语（一）写作 Part A 应用文",
+    "exam_weight": 5.0,
+    "difficulty_base": 4.8,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "eng1.eng_reading.vocab_high_freq",
+      "eng1.eng_reading.syntax_clauses"
+    ],
+    "tags": [
+      "小作文",
+      "书信格式",
+      "应用文"
+    ],
+    "key_points": [
+      "严格遵守书信格式：称呼（Dear...,）+ 三段正文（目的 -> 详述要点 -> 期待回复）+ 落款（Yours sincerely, Li Ming）",
+      "熟练掌握建议、邀请、感谢、道歉、推荐、投诉、咨询七大高频书信功能句",
+      "根据收信人身份严格区分正式语域（教授/编辑/机构）与半正式/非正式语域（外国好友）"
+    ],
+    "common_traps": [
+      "漏掉题目指令中的某一个具体要点导致内容档位直接下调",
+      "落款忘记写成题目规定的 Li Ming 或误写自己真实姓名引发格式硬伤"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_writing.part_a_notice_memo",
+    "parent_node_id": "eng1.eng_writing.writing_part_a",
+    "title": "小作文 Part A 告示/纪要格式与审题要点全覆盖",
+    "subject": "eng1",
+    "sub_domain": "eng_writing",
+    "chapter": "英语（一）写作 Part A 应用文",
+    "exam_weight": 5.0,
+    "difficulty_base": 5.0,
+    "estimated_learn_hours": 7.0,
+    "unlock_week": 6,
+    "prereq_ids": [
+      "eng1.eng_writing.part_a_letter_formats"
+    ],
+    "tags": [
+      "告示Notice",
+      "纪要格式",
+      "应用文审题"
+    ],
+    "key_points": [
+      "掌握告示 Notice（居中标题 Notice + 无需顶格称呼 + 落款部门与日期）与备忘录/纪要规范",
+      "逐条核对题目全部 bullet points，保证活动时间地点、目的意义与注意事项无一遗漏",
+      "字数控制在 100~130 词，确保拼写零失误与主谓一致、时态一致零硬伤"
+    ],
+    "common_traps": [
+      "把告示 Notice 错写成普通书信格式，或者搞反正式公文语态",
+      "过度堆砌复杂生僻词汇却出现低级拼写与语法错误"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_writing.part_b_cartoon_chart",
+    "parent_node_id": "eng1.eng_writing.writing_part_b",
+    "title": "大作文 Part B 图画/图表精准描图与立意审题",
+    "subject": "eng1",
+    "sub_domain": "eng_writing",
+    "chapter": "英语（一）写作 Part B 短文写作",
+    "exam_weight": 9.0,
+    "difficulty_base": 6.2,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 7,
+    "prereq_ids": [
+      "eng1.eng_writing.part_a_notice_memo",
+      "eng1.eng_reading.reading_trap_elimination"
+    ],
+    "tags": [
+      "大作文",
+      "图画图表",
+      "审题立意"
+    ],
+    "key_points": [
+      "兼备图画描写与新考向图表/图画组合描述能力：首段 2~3 句简洁精准描图/数据趋势 + 点明寓意",
+      "务必仔细阅读图画下方全部中文提示字样，精准判别歌颂褒扬类与批判讽刺类主题",
+      "三段黄金布局：首段描图引题（~50词）-> 中段分析原因意义（~100词）-> 尾段建议展望（~40词）"
+    ],
+    "common_traps": [
+      "遗漏图画角落关键文字提示或把讽刺反面现象的图画错写成正面赞美导致偏题",
+      "首段描图过于冗长占去百词，挤压中段实质论证篇幅"
+    ]
+  },
+  {
+    "card_id": "eng1.eng_writing.part_b_argument_corpus",
+    "parent_node_id": "eng1.eng_writing.writing_part_b",
+    "title": "大作文 Part B 非模板高分语料库与主题句型打磨",
+    "subject": "eng1",
+    "sub_domain": "eng_writing",
+    "chapter": "英语（一）写作 Part B 短文写作",
+    "exam_weight": 9.0,
+    "difficulty_base": 6.6,
+    "estimated_learn_hours": 11.0,
+    "unlock_week": 8,
+    "prereq_ids": [
+      "eng1.eng_writing.part_b_cartoon_chart"
+    ],
+    "tags": [
+      "个性化语料",
+      "主题拓展",
+      "防模板降档"
+    ],
+    "key_points": [
+      "分类打磨个人专属四大话题语料：个人品质（坚持/合作/创新）、文化传承、科技生活、环保治理",
+      "将定语从句、倒装、强调句、非谓语自然融入主题关键词中，打造“非雷同”高分功能句",
+      "考前亲笔限时默写与整篇实战演练 8~10 篇并逐句修正语法硬伤"
+    ],
+    "common_traps": [
+      "生搬硬套市面烂大街万能模板导致主题贴合度低，触发阅卷“模板化降档”",
+      "强行使用把握不准的复杂句式出现双谓语或中式硬译硬伤"
+    ]
+  }
+]
