@@ -1,5 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Box, ChevronDown, ChevronUp, Palette, Settings2, Upload, X } from 'lucide-react';
+import {
+  BookOpen,
+  Box,
+  ChevronDown,
+  ChevronUp,
+  HeartPulse,
+  Home,
+  Palette,
+  Settings,
+  Upload,
+  X,
+} from 'lucide-react';
 import {
   ACT_SHORT_LABELS,
   ARCHETYPE_LABELS,
@@ -21,12 +32,18 @@ import {
 } from '../desk/DeskStage';
 import { WinRateChartPopover } from './WinRateChartPopover';
 
-const VIEW_TABS: Array<{ id: StudioViewMode; label: string }> = [
+const AI_VIEW_TABS: Array<{ id: StudioViewMode; label: string }> = [
   { id: 'map', label: '进度地图' },
   { id: 'replay', label: '40周演播' },
   { id: 'exam', label: '考桌真卷与手操' },
   { id: 'arena', label: '多流派同台' },
   { id: 'copilot', label: '人类What-If参谋' },
+  { id: 'report', label: '战报导出' },
+];
+
+const HUMAN_VIEW_TABS: Array<{ id: StudioViewMode; label: string }> = [
+  { id: 'replay', label: '游玩桌面' },
+  { id: 'map', label: '进度地图' },
   { id: 'report', label: '战报导出' },
 ];
 
@@ -38,6 +55,7 @@ export interface SpireTopHudProps {
   schoolCutoff: SchoolCutoff;
   viewMode: StudioViewMode;
   onChangeViewMode: (mode: StudioViewMode) => void;
+  isHumanMode?: boolean;
   isDeckOpen: boolean;
   onToggleDeck: () => void;
   isWinRateOpen: boolean;
@@ -53,6 +71,8 @@ export interface SpireTopHudProps {
   renderMode?: '3d' | 'photo';
   onToggleRenderMode?: () => void;
   onOpenArtModal?: () => void;
+  onOpenCodex?: (tab?: 'events' | 'routes' | 'resources') => void;
+  onReturnToStart?: () => void;
   manifestRuns: RunManifestEntry[];
   activeRunId: string;
   onSelectRunId: (runId: string) => void;
@@ -65,6 +85,7 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
   schoolCutoff,
   viewMode,
   onChangeViewMode,
+  isHumanMode = false,
   isDeckOpen,
   onToggleDeck,
   isWinRateOpen,
@@ -80,6 +101,8 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
   renderMode,
   onToggleRenderMode,
   onOpenArtModal,
+  onOpenCodex,
+  onReturnToStart,
   manifestRuns,
   activeRunId,
   onSelectRunId,
@@ -109,8 +132,10 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
   );
   const currentAct = isFinal ? 'final_exam' : weekRec.act;
   const san = isFinal ? run.summary.final_san : weekRec.san;
+  const health = weekRec.health ?? Math.max(35, Math.min(100, 96 - weekRec.fatigue * 0.65));
   const hoursCum = isFinal ? run.summary.total_hours_spent : weekRec.hours_cumulative;
   const unlockedCount = isFinal ? run.summary.cards_unlocked : weekRec.unlocked_count;
+  const viewTabs = isHumanMode ? HUMAN_VIEW_TABS : AI_VIEW_TABS;
 
   const winRate = weekRec.monte_carlo.win_rate;
   const winDelta = prevWeekRec ? winRate - prevWeekRec.monte_carlo.win_rate : 0;
@@ -123,6 +148,9 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
     san < 50 ? 'bg-[#dc2626]' : san < 72 ? 'bg-[#d4aa5c]' : 'bg-emerald-500';
   const sanTextColor =
     san < 50 ? 'text-red-300' : san < 72 ? 'text-[#d4aa5c]' : 'text-[#f3ede2]';
+
+  const healthTextColor =
+    health < 55 ? 'text-red-300' : health < 75 ? 'text-amber-300' : 'text-emerald-300';
 
   const routeDotColor =
     activeRoute.tagColor === 'red'
@@ -142,9 +170,9 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
   return (
     <>
       <header className="spire-bar absolute inset-x-0 top-0 z-30 px-3 pt-2 pb-1.5 select-none">
-        {/* Tier 1: Minimalist Game Broadcast Bar (Left core stats · Center Win Rate · Right profile + Settings) */}
+        {/* Tier 1: Minimalist Game Broadcast Bar (Left core stats · Center Win Rate · Right Codex + Classic Gear Settings) */}
         <div className="flex items-center justify-between gap-2.5 text-xs leading-tight">
-          {/* Top-Left: Knowledge Deck + Week/Act + SAN */}
+          {/* Top-Left: Knowledge Deck + Week/Act + SAN + Health */}
           <div className="flex items-center gap-1.5 min-w-0 flex-1 overflow-hidden">
             <button
               type="button"
@@ -173,11 +201,11 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
 
             {/* SAN Compact Bar */}
             <div
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 shrink-0"
-              title={`心态 SAN ${san.toFixed(1)}/100 · 疲劳 ${weekRec.fatigue.toFixed(0)} · 累计 ${Math.round(hoursCum)}/${Math.round(run.budget_hours_total)}h`}
+              className="flex items-center gap-1.5 px-2 py-1.5 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 shrink-0"
+              title={`心态 SAN ${san.toFixed(1)}/100 · 健康 ${health.toFixed(0)}/100 · 疲劳 ${weekRec.fatigue.toFixed(0)} · 累计 ${Math.round(hoursCum)}/${Math.round(run.budget_hours_total)}h`}
             >
               <span className="text-[11px] text-[#f3ede2]/70 font-semibold">SAN</span>
-              <div className="w-9 h-1.5 rounded-xs bg-[#261f18] overflow-hidden">
+              <div className="w-8 h-1.5 rounded-xs bg-[#261f18] overflow-hidden">
                 <div
                   className={`h-full transition-all duration-300 ${sanBarColor}`}
                   style={{ width: `${Math.max(0, Math.min(100, san))}%` }}
@@ -185,6 +213,17 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
               </div>
               <span className={`font-mono font-bold tabular-nums ${sanTextColor}`}>
                 {Math.round(san)}
+              </span>
+            </div>
+
+            {/* Health Compact Pill */}
+            <div
+              className="hidden md:flex items-center gap-1 px-2 py-1.5 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 shrink-0"
+              title={`健康 ${health.toFixed(0)}/100（心态与健康偏低会提高负面/低收益事件概率）`}
+            >
+              <HeartPulse className="w-3.5 h-3.5 text-emerald-400/90" />
+              <span className={`font-mono font-bold tabular-nums ${healthTextColor}`}>
+                {Math.round(health)}
               </span>
             </div>
           </div>
@@ -199,7 +238,7 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
           >
             <div className="text-left">
               <div className="text-[11px] text-[#d4aa5c]/90 font-medium tracking-wide">
-                AI 预测胜率 · {shortSchoolName(run.target_school_name)}
+                {isHumanMode ? '预测胜率' : 'AI 预测胜率'} · {shortSchoolName(run.target_school_name)}
               </div>
               <div className="mt-0.5 flex items-baseline gap-1.5 tabular-nums">
                 <span
@@ -253,10 +292,10 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
             )}
           </button>
 
-          {/* Top-Right: Compact Profile Pill + Settings Popover Trigger */}
+          {/* Top-Right: Compact Profile Pill + Codex + Classic Gear Settings */}
           <div className="flex items-center justify-end gap-1.5 min-w-0 flex-1">
             <div
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 text-[#f3ede2]/90 max-w-[185px]"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 text-[#f3ede2]/90 max-w-[175px]"
               title={`${run.profile_name} · ${ARCHETYPE_LABELS[run.archetype]} · ${activeRoute.shortLabel}`}
             >
               <span className={`w-2 h-2 rounded-full shrink-0 ${routeDotColor}`} />
@@ -267,6 +306,18 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
                 </span>
               )}
             </div>
+
+            {onOpenCodex && (
+              <button
+                type="button"
+                onClick={() => onOpenCodex('events')}
+                className="shrink-0 px-2.5 py-1.5 rounded border bg-[#15110d]/90 hover:bg-[#221b15] border-[#d4aa5c]/35 text-[#f3ede2] font-semibold flex items-center gap-1.5 transition-colors"
+                title="打开事件池图鉴、考研流派路线与视频课/教材/习题评级"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-[#d4aa5c]" />
+                <span>图鉴</span>
+              </button>
+            )}
 
             <input
               ref={fileInputRef}
@@ -281,26 +332,26 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
               type="button"
               onClick={() => setIsSettingsOpen((o) => !o)}
               aria-expanded={isSettingsOpen}
-              className={`shrink-0 px-2.5 py-1.5 rounded border font-semibold flex items-center gap-1.5 transition-colors ${
+              aria-label="设置"
+              className={`shrink-0 p-1.5 rounded border transition-colors ${
                 isSettingsOpen
                   ? 'bg-[#2a2117] border-[#d4aa5c] text-[#f3ede2]'
                   : 'bg-[#15110d]/90 hover:bg-[#221b15] border-[#d4aa5c]/40 text-[#d4aa5c]'
               }`}
-              title="打开场景光源、3D机位、实况局切换与日志导入设置"
+              title="设置（场景光源、3D机位、美术初版、实况局与返回主界面）"
             >
-              <Settings2 className="w-3.5 h-3.5" />
-              <span>场景与局</span>
+              <Settings className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Tier 2: Clean Centered Studio Navigation + Art Gallery */}
+        {/* Tier 2: Clean Centered Studio Navigation (misc buttons moved into Settings) */}
         <nav
           aria-label="演播室视图模式"
           className="mt-1.5 flex items-center justify-center gap-2 flex-wrap"
         >
           <div className="inline-flex items-center gap-0.5 rounded-md bg-[#15110d]/85 border border-[#d4aa5c]/25 p-0.5 text-xs">
-            {VIEW_TABS.map((tab) => {
+            {viewTabs.map((tab) => {
               const active = viewMode === tab.id;
               return (
                 <button
@@ -319,42 +370,30 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
               );
             })}
           </div>
-
-          {onOpenArtModal && (
-            <button
-              type="button"
-              onClick={onOpenArtModal}
-              className="px-2.5 py-1 rounded-md bg-[#15110d]/85 hover:bg-[#221b15] border border-[#d4aa5c]/35 text-[#d4aa5c] text-xs font-medium flex items-center gap-1.5 transition-colors"
-              title="查看《邪恶冥刻》风格美术初版资产与后续排期"
-            >
-              <Palette className="w-3.5 h-3.5" />
-              <span>美术初版</span>
-            </button>
-          )}
         </nav>
       </header>
 
-      {/* Click-away Backdrop & Popover for 场景与实况设置 */}
+      {/* Click-away Backdrop & Popover for Settings (经典齿轮设置) */}
       {isSettingsOpen && (
         <div
-          className="absolute inset-0 z-40 flex items-start justify-end pt-14 pr-3 bg-[#0d0a08]/35"
+          className="absolute inset-0 z-40 flex items-start justify-end pt-14 pr-3 bg-[#0d0a08]/40"
           onClick={() => setIsSettingsOpen(false)}
         >
           <div
             role="dialog"
-            aria-label="场景与实况设置"
+            aria-label="设置"
             onClick={(e) => e.stopPropagation()}
-            className="w-[min(92vw,340px)] spire-panel rounded-xl p-4 text-xs text-[#f3ede2] space-y-3.5 shadow-2xl"
+            className="w-[min(92vw,340px)] max-h-[82vh] overflow-y-auto spire-panel rounded-xl p-4 text-xs text-[#f3ede2] space-y-3.5 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-[#d4aa5c]/25 pb-2">
               <div className="font-bold text-sm text-[#d4aa5c] flex items-center gap-1.5">
-                <Settings2 className="w-4 h-4" />
-                <span>场景与实况设置</span>
+                <Settings className="w-4 h-4" />
+                <span>设置</span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsSettingsOpen(false)}
-                aria-label="关闭场景与实况设置"
+                aria-label="关闭设置"
                 className="p-1 rounded hover:bg-[#221b15] text-[#f3ede2]/75 hover:text-[#f3ede2]"
               >
                 <X className="w-4 h-4" />
@@ -364,7 +403,7 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
             {/* Active Run Metadata */}
             <div className="rounded-lg bg-[#0d0a08]/75 border border-[#d4aa5c]/20 px-3 py-2 text-[#f3ede2]/85 space-y-1">
               <div className="font-semibold text-[#d4aa5c]">
-                {ARCHETYPE_LABELS[run.archetype]} · {activeRoute.shortLabel}
+                {run.profile_name} · {activeRoute.shortLabel}
               </div>
               <div className="font-mono text-[11px] text-[#f3ede2]/70 tabular-nums">
                 累计学时 {Math.round(hoursCum)} / {Math.round(run.budget_hours_total)}h · 已开{' '}
@@ -372,30 +411,32 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
               </div>
             </div>
 
-            {/* Run Log Switcher & JSON Import */}
-            <div className="space-y-1.5">
-              <div className="text-[#d4aa5c]/90 font-semibold">实况对局与日志导入</div>
-              <select
-                aria-label="切换实况局日志"
-                value={activeRunId}
-                onChange={(e) => onSelectRunId(e.target.value)}
-                className="w-full bg-[#15110d] border border-[#d4aa5c]/35 rounded-md px-2.5 py-1.5 text-xs text-[#f3ede2] outline-none"
-              >
-                {manifestRuns.map((entry) => (
-                  <option key={entry.run_id} value={entry.run_id}>
-                    {entry.profile_name}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="w-full px-3 py-1.5 rounded-md bg-[#1d1711] hover:bg-[#2a2119] border border-[#d4aa5c]/35 text-[#d4aa5c] font-semibold flex items-center justify-center gap-1.5 transition-colors"
-              >
-                <Upload className="w-3.5 h-3.5" />
-                <span>导入本地 .run_log.json</span>
-              </button>
-            </div>
+            {/* Run Log Switcher & JSON Import (AI Studio Mode) */}
+            {!isHumanMode && (
+              <div className="space-y-1.5">
+                <div className="text-[#d4aa5c]/90 font-semibold">实况对局与日志导入</div>
+                <select
+                  aria-label="切换实况局日志"
+                  value={activeRunId}
+                  onChange={(e) => onSelectRunId(e.target.value)}
+                  className="w-full bg-[#15110d] border border-[#d4aa5c]/35 rounded-md px-2.5 py-1.5 text-xs text-[#f3ede2] outline-none"
+                >
+                  {manifestRuns.map((entry) => (
+                    <option key={entry.run_id} value={entry.run_id}>
+                      {entry.profile_name}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-full px-3 py-1.5 rounded-md bg-[#1d1711] hover:bg-[#2a2119] border border-[#d4aa5c]/35 text-[#d4aa5c] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>导入本地 .run_log.json</span>
+                </button>
+              </div>
+            )}
 
             {/* 3D Camera Preset */}
             {onChangeCameraPreset && renderMode === '3d' && (
@@ -460,9 +501,9 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
               </label>
             </div>
 
-            {/* 3D / 2D Render Mode */}
-            {onToggleRenderMode && renderMode && (
-              <div className="pt-2 border-t border-[#d4aa5c]/20">
+            {/* Misc UI: 3D/2D Toggle, Art Assets, Return to Start Screen */}
+            <div className="pt-2 border-t border-[#d4aa5c]/20 space-y-2">
+              {onToggleRenderMode && renderMode && (
                 <button
                   type="button"
                   onClick={onToggleRenderMode}
@@ -475,8 +516,36 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
                       : '当前：2D 实拍底图（点击切 3D 建模桌）'}
                   </span>
                 </button>
-              </div>
-            )}
+              )}
+
+              {onOpenArtModal && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsSettingsOpen(false);
+                    onOpenArtModal();
+                  }}
+                  className="w-full px-3 py-1.5 rounded-md bg-[#15110d] hover:bg-[#221b15] border border-[#d4aa5c]/35 text-[#d4aa5c] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <Palette className="w-3.5 h-3.5" />
+                  <span>美术初版资产与排期</span>
+                </button>
+              )}
+
+              {onReturnToStart && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsSettingsOpen(false);
+                    onReturnToStart();
+                  }}
+                  className="w-full px-3 py-1.5 rounded-md bg-[#221510] hover:bg-[#311c14] border border-[#d4aa5c]/40 text-[#f3ede2] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <Home className="w-3.5 h-3.5 text-[#d4aa5c]" />
+                  <span>返回开始界面</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

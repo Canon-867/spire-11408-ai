@@ -156,14 +156,14 @@ describe('v0.4.1 Centered Slay-the-Spire 3-Choice Decision Deck', () => {
     fireEvent.click(expandBtn);
     expect(screen.getByRole('region', { name: '第 1 周策略抉择卡' })).toBeTruthy();
 
-    // Open minimalist HUD 场景与局 popover dialog
-    fireEvent.click(screen.getByRole('button', { name: /场景与局/i }));
-    const settingsDialog = screen.getByRole('dialog', { name: '场景与实况设置' });
+    // Open minimalist HUD classic gear Settings popover dialog
+    fireEvent.click(screen.getByRole('button', { name: '设置' }));
+    const settingsDialog = screen.getByRole('dialog', { name: '设置' });
     expect(within(settingsDialog).getByLabelText('切换实况局日志')).toBeTruthy();
     expect(within(settingsDialog).getByRole('button', { name: /🕯 冥刻台灯/ })).toBeTruthy();
     expect(within(settingsDialog).getByLabelText('桌面曝光')).toBeTruthy();
-    fireEvent.click(within(settingsDialog).getByRole('button', { name: '关闭场景与实况设置' }));
-    expect(screen.queryByRole('dialog', { name: '场景与实况设置' })).toBeNull();
+    fireEvent.click(within(settingsDialog).getByRole('button', { name: '关闭设置' }));
+    expect(screen.queryByRole('dialog', { name: '设置' })).toBeNull();
 
     // Verify W17 route switch and W24 event still render cleanly in 3-card layout
     fireEvent.click(screen.getByRole('button', { name: '跳转到第 17 周' }));

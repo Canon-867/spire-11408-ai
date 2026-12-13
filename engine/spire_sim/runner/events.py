@@ -190,10 +190,74 @@ def load_events(path: Path | str | None = None) -> EventCatalog:
     return EventCatalog.model_validate(raw)
 
 
+_NEGATIVE_EVENT_TAGS: Final[frozenset[str]] = frozenset({
+    "burnout",
+    "health",
+    "illness",
+    "anxiety",
+    "distraction",
+    "setback",
+    "insomnia",
+    "noise",
+    "weather",
+    "pressure",
+    "cutoff",
+    "conflict",
+})
+
+EventPolarity = Literal["negative", "low_yield", "neutral", "positive"]
+
+
+def classify_event_polarity(ev: RandomEventDef) -> EventPolarity:
+    """Classify an event as negative, low_yield, neutral, or positive from its choices and tags."""
+    if not ev.choices:
+        return "neutral"
+    avg_san = sum(ch.san_delta for ch in ev.choices) / len(ev.choices)
+    avg_hours = sum(ch.hours_delta for ch in ev.choices) / len(ev.choices)
+    avg_gain = sum(ch.depth_boost + ch.prof_boost for ch in ev.choices) / len(ev.choices)
+    has_neg_tag = any(t.lower() in _NEGATIVE_EVENT_TAGS for t in ev.tags)
+
+    if avg_san <= -2.0 or (has_neg_tag and avg_hours < 0.0):
+        return "negative"
+    if avg_hours <= -0.5 or avg_gain <= 0.008:
+        return "low_yield"
+    if avg_san >= 1.0 and avg_gain >= 0.025:
+        return "positive"
+    return "neutral"
+
+
+def compute_san_health_risk(
+    san: float,
+    health: float,
+) -> dict[str, float]:
+    """Compute how SAN (心态) and Health (健康) shift negative/low-yield event weights and SAN recovery.
+
+    Lower SAN or lower Health increases the probability of rolling negative or low-yield events;
+    when such an event resolves under low SAN, a rebound SAN recovery bonus helps stabilize mindset.
+    """
+    san_deficit = max(0.0, 68.0 - san) / 68.0
+    health_deficit = max(0.0, 72.0 - health) / 72.0
+    neg_mult = round(min(2.8, 1.0 + san_deficit * 1.15 + health_deficit * 0.95), 3)
+    low_yield_mult = round(min(2.2, 1.0 + san_deficit * 0.75 + health_deficit * 0.70), 3)
+    pos_mult = round(max(0.45, 1.0 - san_deficit * 0.35 - health_deficit * 0.25), 3)
+    # Rebound SAN recovery after enduring a negative/low-yield event while心态偏低
+    rebound_san_recovery = round(
+        4.0 + san_deficit * 10.0 if (san < 65.0 or health < 68.0) else 2.0, 1
+    )
+    return {
+        "negative_weight_mult": neg_mult,
+        "low_yield_weight_mult": low_yield_mult,
+        "positive_weight_mult": pos_mult,
+        "rebound_san_recovery": rebound_san_recovery,
+    }
+
+
 def _effective_event_weight(
     ev: RandomEventDef,
     diff_val: str | None,
     candidate_id: str | None,
+    san: float | None = None,
+    health: float | None = None,
 ) -> float:
     tier_mult = 1.35 if ev.event_tier == "milestone" else 1.0
     cond_mult = 1.0
@@ -207,7 +271,22 @@ def _effective_event_weight(
         )
         if matches_diff and matches_cand:
             cond_mult = tc.boost_multiplier
-    return max(0.01, ev.weight * tier_mult * cond_mult)
+
+    state_mult = 1.0
+    if san is not None or health is not None:
+        risk = compute_san_health_risk(
+            san if san is not None else 80.0,
+            health if health is not None else 85.0,
+        )
+        polarity = classify_event_polarity(ev)
+        if polarity == "negative":
+            state_mult = risk["negative_weight_mult"]
+        elif polarity == "low_yield":
+            state_mult = risk["low_yield_weight_mult"]
+        elif polarity == "positive":
+            state_mult = risk["positive_weight_mult"]
+
+    return max(0.01, ev.weight * tier_mult * cond_mult * state_mult)
 
 
 def _weighted_shuffle(

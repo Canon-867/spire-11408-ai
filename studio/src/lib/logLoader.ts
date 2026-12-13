@@ -5,6 +5,7 @@ import type {
   CompactRunLog,
   FinalExamBundle,
   FullKnowledgeCard,
+  KaoyanRoutesAndResourcesCatalog,
   KnowledgeNode,
   Math1RoutesCatalog,
   MockExamRecord,
@@ -809,15 +810,22 @@ export async function loadEventsCatalog(): Promise<RandomEventDef[]> {
   return [];
 }
 
+export async function loadKaoyanGuide(): Promise<KaoyanRoutesAndResourcesCatalog | null> {
+  return fetchJsonSafe<KaoyanRoutesAndResourcesCatalog>(
+    '/data/curricula/kaoyan_routes_and_resources.json'
+  );
+}
+
 export async function loadAllStaticCatalogs(): Promise<StaticCatalogsBundle> {
-  const [cards, fullCards, schools, math1Routes, events] = await Promise.all([
+  const [cards, fullCards, schools, math1Routes, events, kaoyanGuide] = await Promise.all([
     loadKnowledgeCards(),
     loadFullKnowledgeCards(),
     loadSchools985(),
     loadMath1Routes(),
     loadEventsCatalog(),
+    loadKaoyanGuide(),
   ]);
-  return { cards, fullCards, schools, math1Routes, events };
+  return { cards, fullCards, schools, math1Routes, events, kaoyanGuide };
 }
 
 export function getSchoolCutoffOrFallback(

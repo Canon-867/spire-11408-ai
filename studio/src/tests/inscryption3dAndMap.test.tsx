@@ -54,8 +54,10 @@ describe('v0.4.0 Linear Progress Map & Art Modal in App', () => {
     fireEvent.click(within(mapRegion).getByRole('button', { name: /在 3D 考桌看本场试卷/i }));
     expect(screen.getByRole('region', { name: /考桌真卷与交互手操/i })).toBeTruthy();
 
-    // Open Art Assets modal
-    fireEvent.click(screen.getByRole('button', { name: /美术初版/i }));
+    // Open Art Assets modal via classic gear Settings menu
+    fireEvent.click(screen.getByRole('button', { name: '设置' }));
+    const settingsDialog = screen.getByRole('dialog', { name: '设置' });
+    fireEvent.click(within(settingsDialog).getByRole('button', { name: /美术初版/i }));
     const artRegion = screen.getByRole('region', { name: '美术资源初版与排期' });
     expect(artRegion).toBeTruthy();
     expect(within(artRegion).getByText('陈旧胡桃木板桌面漫反射贴图')).toBeTruthy();

@@ -15,13 +15,26 @@ import { SpireTopHud } from './components/hud/SpireTopHud';
 import { TimelineDock, type PlaybackSpeed } from './components/hud/TimelineDock';
 import { ArenaComparisonView } from './components/arena/ArenaComparisonView';
 import { ArtAssetsModal } from './components/art/ArtAssetsModal';
+import { CodexModal, type CodexTabId } from './components/codex/CodexModal';
 import { HumanCopilotView } from './components/copilot/HumanCopilotView';
 import { useExamDeskController } from './components/exam/useExamDeskController';
 import { KnowledgeStarMapModal } from './components/knowledge/KnowledgeStarMapModal';
 import { LinearProgressMapView } from './components/map/LinearProgressMapView';
 import { KnowledgeDeckDrawer } from './components/modals/KnowledgeDeckDrawer';
 import { WeekDecisionModal } from './components/modals/WeekDecisionModal';
+import { HumanPlayOverlay } from './components/play/HumanPlayOverlay';
 import { BattleReportView } from './components/report/BattleReportView';
+import { StartScreen } from './components/start/StartScreen';
+import {
+  acknowledgeHumanMockExam,
+  applyHumanEventChoice,
+  applyHumanRouteSelection,
+  applyHumanStudyCard,
+  buildHumanRunLog,
+  createNewHumanGame,
+  loadSavedHumanGame,
+  type HumanGameState,
+} from './lib/humanGameEngine';
 import type { UnifiedExamPayload, UnifiedExamQuestion } from './lib/irtEngine';
 import {
   createFallbackRunLog,
@@ -91,7 +104,16 @@ export const App: React.FC<StudioAppProps> = ({
   renderReportView,
   renderStarMapView,
 }) => {
-  const [run, setRun] = useState<CompactRunLog>(() => initialRun ?? createFallbackRunLog());
+  const [appMode, setAppMode] = useState<'start' | 'human_play' | 'ai_studio'>(() =>
+    initialRun ? 'ai_studio' : 'start'
+  );
+  const [humanGame, setHumanGame] = useState<HumanGameState | null>(() => loadSavedHumanGame());
+  const [codexState, setCodexState] = useState<{ open: boolean; tab: CodexTabId }>({
+    open: false,
+    tab: 'events',
+  });
+
+  const [aiRun, setRun] = useState<CompactRunLog>(() => initialRun ?? createFallbackRunLog());
   const [manifestRuns, setManifestRuns] = useState<RunManifestEntry[]>([]);
   const [importedRuns, setImportedRuns] = useState<Record<string, CompactRunLog>>({});
   const [catalogs, setCatalogs] = useState<StaticCatalogsBundle>({
@@ -100,9 +122,10 @@ export const App: React.FC<StudioAppProps> = ({
     schools: [],
     math1Routes: null,
     events: [],
+    kaoyanGuide: null,
   });
 
-  const [currentStep, setCurrentStep] = useState<number>(1);
+  const [aiCurrentStep, setCurrentStep] = useState<number>(1);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [speed, setSpeed] = useState<PlaybackSpeed>(1);
   const [viewMode, setViewMode] = useState<StudioViewMode>('replay');
@@ -123,8 +146,15 @@ export const App: React.FC<StudioAppProps> = ({
   const [exposure, setExposure] = useState<number>(1.0);
   const [notice, setNotice] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
+  const isHumanMode = appMode === 'human_play' && humanGame !== null;
+  const run = useMemo(
+    () => (isHumanMode && humanGame ? buildHumanRunLog(humanGame) : aiRun),
+    [isHumanMode, humanGame, aiRun]
+  );
+  const currentStep = isHumanMode && humanGame ? humanGame.week : aiCurrentStep;
+
   const finalStep = run.weeks.length + 1;
-  const isFinal = currentStep > run.weeks.length;
+  const isFinal = isHumanMode && humanGame ? humanGame.week > 40 : currentStep > run.weeks.length;
   const currentWeek =
     run.weeks[Math.min(run.weeks.length - 1, Math.max(0, currentStep - 1))];
 
@@ -420,8 +450,48 @@ export const App: React.FC<StudioAppProps> = ({
     }
   }, []);
 
+  const openCodex = useCallback((tab: CodexTabId = 'events') => {
+    setCodexState({ open: true, tab });
+  }, []);
+
+  const encounteredEventIds = useMemo(() => {
+    if (isHumanMode && humanGame) return humanGame.triggeredEventIds;
+    return run.weeks.map((w) => w.event?.event_id).filter((id): id is string => Boolean(id));
+  }, [isHumanMode, humanGame, run.weeks]);
+
   let activeModalOverlay: React.ReactNode = null;
-  if (isArtModalOpen) {
+  if (appMode === 'start') {
+    activeModalOverlay = (
+      <StartScreen
+        schools={catalogs.schools}
+        savedHumanGame={humanGame}
+        onStartNewHumanGame={(params) => {
+          const fresh = createNewHumanGame(params);
+          setHumanGame(fresh);
+          setAppMode('human_play');
+          setViewMode('replay');
+          setIsPlaying(false);
+        }}
+        onContinueHumanGame={() => {
+          if (humanGame) {
+            setAppMode('human_play');
+            setViewMode('replay');
+            setIsPlaying(false);
+          }
+        }}
+        onEnterAiStudio={() => {
+          setAppMode('ai_studio');
+          setViewMode('replay');
+        }}
+        onOpenCodex={(tab) => openCodex(tab)}
+        onOpenSettings={() => {
+          setAppMode('ai_studio');
+          setIsArtModalOpen(false);
+          setNotice({ kind: 'ok', text: '已进入桌面，点击右上角齿轮图标可调整光源、机位与美术资产' });
+        }}
+      />
+    );
+  } else if (isArtModalOpen) {
     activeModalOverlay = <ArtAssetsModal onClose={() => setIsArtModalOpen(false)} />;
   } else if (isStarMapOpen) {
     activeModalOverlay = renderStarMapView ? (
@@ -440,15 +510,42 @@ export const App: React.FC<StudioAppProps> = ({
       <LinearProgressMapView
         ctx={slotContext}
         onInspectMock={(wk) => {
+          if (isHumanMode) return;
           setIsPlaying(false);
           setFocusedMockWeek(wk);
           setViewMode('exam');
         }}
         onInspectFinal={() => {
+          if (isHumanMode) return;
           setIsPlaying(false);
           setFocusedMockWeek(null);
           setViewMode('exam');
         }}
+      />
+    );
+  } else if (viewMode === 'replay' && isHumanMode && humanGame) {
+    activeModalOverlay = (
+      <HumanPlayOverlay
+        game={humanGame}
+        routes={catalogs.kaoyanGuide?.routes ?? []}
+        onPickEventChoice={(choice) =>
+          setHumanGame((prev) => (prev ? applyHumanEventChoice(prev, choice, catalogs.events) : prev))
+        }
+        onPickRoute={(route) =>
+          setHumanGame((prev) => (prev ? applyHumanRouteSelection(prev, route, catalogs.events) : prev))
+        }
+        onPickStudyCard={(card) =>
+          setHumanGame((prev) => (prev ? applyHumanStudyCard(prev, card, catalogs.events) : prev))
+        }
+        onAcknowledgeMockExam={() =>
+          setHumanGame((prev) => (prev ? acknowledgeHumanMockExam(prev, catalogs.events) : prev))
+        }
+        onOpenCodex={(tab) => openCodex(tab)}
+        onRestartNewGame={() => {
+          setAppMode('start');
+          setViewMode('replay');
+        }}
+        onViewBattleReport={() => setViewMode('report')}
       />
     );
   } else if (viewMode === 'replay') {
@@ -495,7 +592,7 @@ export const App: React.FC<StudioAppProps> = ({
   }
 
   const bottomDock =
-    viewMode === 'exam' && examSlotResult?.bottomDock ? (
+    appMode === 'start' || isHumanMode ? null : viewMode === 'exam' && examSlotResult?.bottomDock ? (
       examSlotResult.bottomDock
     ) : (
       <TimelineDock
@@ -533,63 +630,76 @@ export const App: React.FC<StudioAppProps> = ({
       />
     );
 
-  const drawerOverlay = isDeckOpen ? (
-    <KnowledgeDeckDrawer
-      run={run}
-      currentStep={currentStep}
-      cards={catalogs.cards}
-      onOpenStarMap={() => {
-        setFocusedStarMapNodeId(null);
-        setIsStarMapOpen(true);
-      }}
-      onSelectNode={(nodeId) => {
-        setFocusedStarMapNodeId(nodeId);
-        setIsStarMapOpen(true);
-      }}
-      onClose={() => setIsDeckOpen(false)}
-    />
-  ) : null;
+  const drawerOverlay =
+    appMode !== 'start' && isDeckOpen ? (
+      <KnowledgeDeckDrawer
+        run={run}
+        currentStep={currentStep}
+        cards={catalogs.cards}
+        onOpenStarMap={() => {
+          setFocusedStarMapNodeId(null);
+          setIsStarMapOpen(true);
+        }}
+        onSelectNode={(nodeId) => {
+          setFocusedStarMapNodeId(nodeId);
+          setIsStarMapOpen(true);
+        }}
+        onClose={() => setIsDeckOpen(false)}
+      />
+    ) : null;
 
-  const topHud = (
-    <SpireTopHud
-      run={run}
-      currentStep={currentStep}
-      schoolCutoff={schoolCutoff}
-      viewMode={viewMode}
-      onChangeViewMode={(mode) => {
-        setIsPlaying(false);
-        setIsArtModalOpen(false);
-        setViewMode(mode);
-      }}
-      isDeckOpen={isDeckOpen}
-      onToggleDeck={() => setIsDeckOpen((d) => !d)}
-      isWinRateOpen={isWinRateOpen}
-      onToggleWinRate={() => setIsWinRateOpen((o) => !o)}
-      onCloseWinRate={() => setIsWinRateOpen(false)}
-      onSelectWeek={(wk) => {
-        setIsPlaying(false);
-        setCurrentStep(wk);
-        setViewMode('replay');
-      }}
-      lightingMode={lightingMode}
-      onChangeLightingMode={setLightingMode}
-      exposure={exposure}
-      onChangeExposure={setExposure}
-      cameraPreset={cameraPreset}
-      onChangeCameraPreset={setCameraPreset}
-      renderMode={renderMode}
-      onToggleRenderMode={() => setRenderMode((m) => (m === '3d' ? 'photo' : '3d'))}
-      onOpenArtModal={() => setIsArtModalOpen((o) => !o)}
-      manifestRuns={manifestRuns}
-      activeRunId={run.run_id}
-      onSelectRunId={handleSelectRunId}
-      onImportRunFile={handleImportRunFile}
-    />
-  );
+  const topHud =
+    appMode === 'start' ? null : (
+      <SpireTopHud
+        run={run}
+        currentStep={currentStep}
+        schoolCutoff={schoolCutoff}
+        viewMode={viewMode}
+        isHumanMode={isHumanMode}
+        onChangeViewMode={(mode) => {
+          setIsPlaying(false);
+          setIsArtModalOpen(false);
+          setViewMode(mode);
+        }}
+        isDeckOpen={isDeckOpen}
+        onToggleDeck={() => setIsDeckOpen((d) => !d)}
+        isWinRateOpen={isWinRateOpen}
+        onToggleWinRate={() => setIsWinRateOpen((o) => !o)}
+        onCloseWinRate={() => setIsWinRateOpen(false)}
+        onSelectWeek={(wk) => {
+          if (isHumanMode) return;
+          setIsPlaying(false);
+          setCurrentStep(wk);
+          setViewMode('replay');
+        }}
+        lightingMode={lightingMode}
+        onChangeLightingMode={setLightingMode}
+        exposure={exposure}
+        onChangeExposure={setExposure}
+        cameraPreset={cameraPreset}
+        onChangeCameraPreset={setCameraPreset}
+        renderMode={renderMode}
+        onToggleRenderMode={() => setRenderMode((m) => (m === '3d' ? 'photo' : '3d'))}
+        onOpenArtModal={() => setIsArtModalOpen((o) => !o)}
+        onOpenCodex={(tab) => openCodex(tab ?? 'events')}
+        onReturnToStart={() => {
+          setIsPlaying(false);
+          setIsDeckOpen(false);
+          setIsWinRateOpen(false);
+          setIsArtModalOpen(false);
+          setAppMode('start');
+        }}
+        manifestRuns={manifestRuns}
+        activeRunId={run.run_id}
+        onSelectRunId={handleSelectRunId}
+        onImportRunFile={handleImportRunFile}
+      />
+    );
 
   const pause3D =
     isArtModalOpen ||
     isStarMapOpen ||
+    codexState.open ||
     viewMode === 'map' ||
     viewMode === 'arena' ||
     viewMode === 'copilot' ||
@@ -620,6 +730,16 @@ export const App: React.FC<StudioAppProps> = ({
       drawerOverlay={drawerOverlay}
       onDropJsonText={handleImportRunFile}
     >
+      {codexState.open && (
+        <CodexModal
+          initialTab={codexState.tab}
+          events={catalogs.events}
+          kaoyanGuide={catalogs.kaoyanGuide}
+          encounteredEventIds={encounteredEventIds}
+          onClose={() => setCodexState((s) => ({ ...s, open: false }))}
+        />
+      )}
+
       {notice && (
         <div
           role="status"

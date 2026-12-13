@@ -162,6 +162,7 @@ class WeekRunRecord(BaseModel):
     hours_allocated: float
     hours_cumulative: float
     san: float
+    health: float = Field(default=88.0, ge=0.0, le=100.0)
     fatigue: float
     unlocked_count: int
     mean_r_unlocked: float

@@ -312,6 +312,7 @@ export interface WeekRunRecord {
   hours_allocated: number;
   hours_cumulative: number;
   san: number;
+  health?: number;
   fatigue: number;
   unlocked_count: number;
   mean_r_unlocked: number;
@@ -628,10 +629,67 @@ export interface ArenaComparisonBundle {
   comparison_notes?: string[];
 }
 
+export type KaoyanResourceTier = 'T0' | 'T1' | 'T2' | 'T3';
+
+export type KaoyanResourceCategory = 'video_course' | 'textbook' | 'problem_set' | 'mock_paper';
+
+export interface KaoyanRouteGameplayModifiers {
+  math_depth_mult: number;
+  math_prof_mult: number;
+  cs408_mult: number;
+  eng_pol_mult: number;
+  san_drain_mult: number;
+  health_drain_mult: number;
+  summary: string;
+}
+
+export interface KaoyanRouteDef {
+  route_id: string;
+  name: string;
+  short_label: string;
+  tag_color: 'blue' | 'red' | 'hybrid' | 'emerald' | 'amber' | string;
+  math1_base_route: 'blue' | 'red' | 'hybrid';
+  tagline: string;
+  senior_quote: string;
+  recommended_for: string;
+  pros: string[];
+  cons: string[];
+  stage_plan: {
+    foundation: string;
+    reinforcement: string;
+    sprint: string;
+  };
+  recommended_resource_ids: string[];
+  gameplay_modifiers: KaoyanRouteGameplayModifiers;
+}
+
+export interface KaoyanResourceDef {
+  resource_id: string;
+  name: string;
+  author: string;
+  subject: Subject;
+  category: KaoyanResourceCategory;
+  stage: string;
+  tier: KaoyanResourceTier;
+  tier_reason: string;
+  pros: string[];
+  cons: string[];
+  knowledge_covered: string[];
+  recommended_hours: number;
+}
+
+export interface KaoyanRoutesAndResourcesCatalog {
+  schema_version: string;
+  updated_note: string;
+  routes: KaoyanRouteDef[];
+  resources: KaoyanResourceDef[];
+}
+
 export interface StaticCatalogsBundle {
   cards: KnowledgeNode[];
   fullCards: FullKnowledgeCard[];
   schools: SchoolCutoff[];
   math1Routes: Math1RoutesCatalog | null;
   events: RandomEventDef[];
+  kaoyanGuide?: KaoyanRoutesAndResourcesCatalog | null;
 }

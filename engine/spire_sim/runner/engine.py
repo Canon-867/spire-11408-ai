@@ -60,6 +60,8 @@ from spire_sim.runner.events import (
     RandomEventChoice,
     RandomEventDef,
     choose_event_option,
+    classify_event_polarity,
+    compute_san_health_risk,
     load_events,
     schedule_run_events,
 )
@@ -572,6 +574,7 @@ class FortyWeekRunner:
         active_route_id = spec.initial_math1_route
 
         san = 86.0
+        health = 90.0
         fatigue = 10.0
         hours_cum = 0.0
         weeks: list[WeekRunRecord] = []
@@ -633,12 +636,22 @@ class FortyWeekRunner:
                 events_triggered_count += 1
                 san = max(18.0, min(100.0, san + chosen_choice.san_delta))
                 fatigue = max(0.0, min(100.0, fatigue + chosen_choice.fatigue_delta))
+                health = max(20.0, min(100.0, health - chosen_choice.fatigue_delta * 0.45))
+
+                polarity = classify_event_polarity(scheduled_ev)
+                rebound_bonus = 0.0
+                if polarity in ("negative", "low_yield") and (san < 65.0 or health < 68.0):
+                    risk = compute_san_health_risk(san, health)
+                    rebound_bonus = risk["rebound_san_recovery"]
+                    san = min(100.0, san + rebound_bonus)
 
                 effect_parts: list[str] = []
                 if chosen_choice.hours_delta:
                     effect_parts.append(f"工时{chosen_choice.hours_delta:+.1f}h")
                 if chosen_choice.san_delta:
                     effect_parts.append(f"SAN{chosen_choice.san_delta:+.1f}")
+                if rebound_bonus > 0:
+                    effect_parts.append(f"情绪缓冲回复SAN+{rebound_bonus:.1f}")
                 if chosen_choice.fatigue_delta:
                     effect_parts.append(f"疲劳{chosen_choice.fatigue_delta:+.1f}")
                 if chosen_choice.review_boost > 0:
@@ -713,6 +726,11 @@ class FortyWeekRunner:
                 else week_hours
             )
             san, fatigue = update_san_and_fatigue(san, fatigue, effective_load, is_rest)
+            if is_rest:
+                health = min(100.0, health + 7.5)
+            else:
+                health_delta = -max(0.0, (effective_load - 46.0) * 0.22) - max(0.0, (fatigue - 55.0) * 0.06) + 1.1
+                health = max(22.0, min(100.0, health + health_delta))
 
             # Apply event review_boost / depth_boost / prof_boost onto unlocked nodes
             if chosen_choice is not None:
@@ -1108,6 +1126,7 @@ class FortyWeekRunner:
                     hours_allocated=round(week_hours, 1),
                     hours_cumulative=round(hours_cum, 1),
                     san=round(san, 1),
+                    health=round(health, 1),
                     fatigue=round(fatigue, 1),
                     unlocked_count=len(unlocked_list),
                     mean_r_unlocked=round(mean_r, 3),
