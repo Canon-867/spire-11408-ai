@@ -8,9 +8,13 @@ import {
 } from './components/desk/ReplayDeskSurfaces';
 import { SpireTopHud } from './components/hud/SpireTopHud';
 import { TimelineDock, type PlaybackSpeed } from './components/hud/TimelineDock';
+import { ArenaComparisonView } from './components/arena/ArenaComparisonView';
+import { HumanCopilotView } from './components/copilot/HumanCopilotView';
+import { useExamDeskController } from './components/exam/useExamDeskController';
+import { KnowledgeStarMapModal } from './components/knowledge/KnowledgeStarMapModal';
 import { KnowledgeDeckDrawer } from './components/modals/KnowledgeDeckDrawer';
-import { Wave2PlaceholderBanner } from './components/modals/Wave2PlaceholderBanner';
 import { WeekDecisionModal } from './components/modals/WeekDecisionModal';
+import { BattleReportView } from './components/report/BattleReportView';
 import {
   createFallbackRunLog,
   getSchoolCutoffOrFallback,
@@ -94,6 +98,7 @@ export const App: React.FC<StudioAppProps> = ({
 
   const [isDeckOpen, setIsDeckOpen] = useState<boolean>(false);
   const [isStarMapOpen, setIsStarMapOpen] = useState<boolean>(false);
+  const [focusedStarMapNodeId, setFocusedStarMapNodeId] = useState<string | null>(null);
   const [isWinRateOpen, setIsWinRateOpen] = useState<boolean>(false);
   const [isDecisionCollapsed, setIsDecisionCollapsed] = useState<boolean>(false);
 
@@ -330,9 +335,19 @@ export const App: React.FC<StudioAppProps> = ({
     ]
   );
 
+  // Unconditional hook call for React hooks safety; returns {} when viewMode !== 'exam'
+  const builtInExamSlotResult = useExamDeskController(
+    slotContext,
+    viewMode === 'exam' && !renderExamView
+  );
+
   // Resolve desk surface slots & overlays by active viewMode
   const examSlotResult =
-    viewMode === 'exam' && renderExamView ? renderExamView(slotContext) : null;
+    viewMode === 'exam'
+      ? renderExamView
+        ? renderExamView(slotContext)
+        : builtInExamSlotResult
+      : null;
 
   const cardSlot =
     viewMode === 'exam' && examSlotResult?.cardSlot ? (
@@ -367,19 +382,12 @@ export const App: React.FC<StudioAppProps> = ({
     activeModalOverlay = renderStarMapView ? (
       renderStarMapView(slotContext)
     ) : (
-      <Wave2PlaceholderBanner
-        view="starmap"
+      <KnowledgeStarMapModal
         run={run}
         currentStep={currentStep}
-        focusedMockWeek={focusedMockWeek}
-        schoolCutoff={schoolCutoff}
         catalogs={catalogs}
-        manifestCount={manifestRuns.length}
-        onBackToReplay={() => {
-          setIsStarMapOpen(false);
-          setViewMode('replay');
-        }}
-        onCloseStarMap={() => setIsStarMapOpen(false)}
+        initialNodeId={focusedStarMapNodeId}
+        onClose={() => setIsStarMapOpen(false)}
       />
     );
   } else if (viewMode === 'replay') {
@@ -402,64 +410,24 @@ export const App: React.FC<StudioAppProps> = ({
       />
     );
   } else if (viewMode === 'exam') {
-    activeModalOverlay = examSlotResult?.modalOverlay ?? (
-      renderExamView ? null : (
-        <Wave2PlaceholderBanner
-          view="exam"
-          run={run}
-          currentStep={currentStep}
-          focusedMockWeek={focusedMockWeek}
-          schoolCutoff={schoolCutoff}
-          catalogs={catalogs}
-          manifestCount={manifestRuns.length}
-          onBackToReplay={() => setViewMode('replay')}
-        />
-      )
-    );
+    activeModalOverlay = examSlotResult?.modalOverlay ?? null;
   } else if (viewMode === 'arena') {
     activeModalOverlay = renderArenaView ? (
       renderArenaView(slotContext)
     ) : (
-      <Wave2PlaceholderBanner
-        view="arena"
-        run={run}
-        currentStep={currentStep}
-        focusedMockWeek={focusedMockWeek}
-        schoolCutoff={schoolCutoff}
-        catalogs={catalogs}
-        manifestCount={manifestRuns.length}
-        onBackToReplay={() => setViewMode('replay')}
-      />
+      <ArenaComparisonView ctx={slotContext} />
     );
   } else if (viewMode === 'copilot') {
     activeModalOverlay = renderCopilotView ? (
       renderCopilotView(slotContext)
     ) : (
-      <Wave2PlaceholderBanner
-        view="copilot"
-        run={run}
-        currentStep={currentStep}
-        focusedMockWeek={focusedMockWeek}
-        schoolCutoff={schoolCutoff}
-        catalogs={catalogs}
-        manifestCount={manifestRuns.length}
-        onBackToReplay={() => setViewMode('replay')}
-      />
+      <HumanCopilotView ctx={slotContext} />
     );
   } else if (viewMode === 'report') {
     activeModalOverlay = renderReportView ? (
       renderReportView(slotContext)
     ) : (
-      <Wave2PlaceholderBanner
-        view="report"
-        run={run}
-        currentStep={currentStep}
-        focusedMockWeek={focusedMockWeek}
-        schoolCutoff={schoolCutoff}
-        catalogs={catalogs}
-        manifestCount={manifestRuns.length}
-        onBackToReplay={() => setViewMode('replay')}
-      />
+      <BattleReportView ctx={slotContext} />
     );
   }
 
@@ -504,7 +472,14 @@ export const App: React.FC<StudioAppProps> = ({
       run={run}
       currentStep={currentStep}
       cards={catalogs.cards}
-      onOpenStarMap={() => setIsStarMapOpen(true)}
+      onOpenStarMap={() => {
+        setFocusedStarMapNodeId(null);
+        setIsStarMapOpen(true);
+      }}
+      onSelectNode={(nodeId) => {
+        setFocusedStarMapNodeId(nodeId);
+        setIsStarMapOpen(true);
+      }}
       onClose={() => setIsDeckOpen(false)}
     />
   ) : null;

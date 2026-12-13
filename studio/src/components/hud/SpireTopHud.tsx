@@ -123,12 +123,12 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
         {/* Tier 1: Ultra-Slim Spire Broadcast Bar */}
         <div className="flex items-center justify-between gap-2 text-[11px] leading-none">
           {/* Top-Left: Knowledge Deck + Route/Archetype + Week/Act + SAN + Hours */}
-          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+          <div className="flex items-center gap-1 min-w-0 flex-1 overflow-hidden">
             <button
               type="button"
               onClick={onToggleDeck}
               aria-expanded={isDeckOpen}
-              className={`shrink-0 px-2 py-1 rounded border font-semibold flex items-center gap-1.5 transition-colors ${
+              className={`shrink-0 px-2 py-1 rounded border font-semibold flex items-center gap-1 transition-colors ${
                 isDeckOpen
                   ? 'bg-[#2a2117] border-[#d4aa5c] text-[#f3ede2]'
                   : 'bg-[#15110d]/90 hover:bg-[#211b15] border-[#d4aa5c]/45 text-[#f3ede2]'
@@ -143,11 +143,11 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
 
             {/* Route & Archetype Pill */}
             <div
-              className="hidden sm:flex items-center gap-1.5 px-2 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 text-[#f3ede2]/90 shrink-0"
+              className="hidden md:flex items-center gap-1 px-1.5 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 text-[#f3ede2]/90 shrink-0"
               title={`${run.profile_name} · ${ARCHETYPE_LABELS[run.archetype]}`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${routeDotColor}`} />
-              <span className="font-medium truncate max-w-[110px]">
+              <span className="font-medium truncate max-w-[92px]">
                 {ARCHETYPE_LABELS[run.archetype]} · {activeRoute.shortLabel}
               </span>
               {run.exam_year_difficulty && run.exam_year_difficulty !== 'normal' && (
@@ -158,20 +158,20 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
             </div>
 
             {/* Week / Act Pill */}
-            <div className="px-2 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 text-[#d4aa5c] font-mono font-semibold shrink-0 tabular-nums">
+            <div className="px-1.5 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 text-[#d4aa5c] font-mono font-semibold shrink-0 tabular-nums">
               {isFinal ? 'Final' : `W${String(weekRec.week).padStart(2, '0')}/40`}
-              <span className="hidden xl:inline text-[#f3ede2]/75 font-sans font-normal ml-1">
+              <span className="hidden 2xl:inline text-[#f3ede2]/75 font-sans font-normal ml-1">
                 · {ACT_SHORT_LABELS[currentAct]}
               </span>
             </div>
 
             {/* SAN Blood Bar */}
             <div
-              className="flex items-center gap-1.5 px-2 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 shrink-0"
+              className="flex items-center gap-1 px-1.5 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 shrink-0"
               title={`心态 SAN ${san.toFixed(1)}/100 · 疲劳 ${weekRec.fatigue.toFixed(0)}`}
             >
               <span className="text-[10px] text-[#f3ede2]/65 font-semibold">SAN</span>
-              <div className="w-12 h-1.5 rounded-xs bg-[#261f18] overflow-hidden">
+              <div className="w-8 h-1.5 rounded-xs bg-[#261f18] overflow-hidden">
                 <div
                   className={`h-full transition-all duration-300 ${sanBarColor}`}
                   style={{ width: `${Math.max(0, Math.min(100, san))}%` }}
@@ -184,7 +184,7 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
 
             {/* Cumulative Hours */}
             <div
-              className="hidden lg:flex items-center gap-1 px-2 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 font-mono text-[#f3ede2]/80 shrink-0 tabular-nums"
+              className="hidden 2xl:flex items-center gap-1 px-1.5 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 font-mono text-[#f3ede2]/80 shrink-0 tabular-nums"
               title={`累计投入 ${hoursCum.toFixed(1)} 小时 / 总预算 ${run.budget_hours_total} 小时`}
             >
               <span>{Math.round(hoursCum)}</span>
@@ -197,7 +197,7 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
             type="button"
             onClick={onToggleWinRate}
             aria-expanded={isWinRateOpen}
-            className="spire-gold-badge shrink-0 rounded-lg px-3.5 py-1 flex items-center gap-3 hover:border-[#d4aa5c] transition-colors"
+            className="spire-gold-badge shrink-0 rounded-lg px-3 py-1 flex items-center gap-2.5 hover:border-[#d4aa5c] transition-colors"
             title="点击展开 40 周 985 胜率曲线、P10/P50/P90 区间与四科单科线"
           >
             <div className="text-left">

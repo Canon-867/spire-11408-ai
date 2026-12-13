@@ -52,14 +52,14 @@ flowchart LR
 
 ---
 
-## 里程碑与路线图
+## 里程碑与路线图（M0–M3 全部收官 · v0.3.0）
 
 完整规划与验收标准见 [docs/ROADMAP.md](docs/ROADMAP.md)：
 
-- **M0（第 1 周）**：`#1` 建仓与文档契约 · `#2` 验证① 40周 FSRS 遗忘 + 2500h + 蒙特卡洛胜率 PoC · `#3` 验证② 5张真实 408/数一卡 + 记忆腐蚀反作弊 PoC
-- **M1（第 2~3 周）**：`#4` 60~80 张核心卡池 · `#5` Mini-Mock 出卷与客观验证器 · `#6` 贝叶斯校准与 985 分数线库 · `#7` 40 周主循环产出 `run_log.json`
-- **M2（第 4~5 周）**：`#8` 演播室播放器框架 · `#9` 知识星图热力网 · `#10` 实时胜率 HUD 与内心独白流 · `#11` 模考真卷与 AI 答卷检视抽屉
-- **M3（第 6 周+）**：`#12` 多流派同台竞技 · `#13` 半自动扩充 150~200 张全量卡池 · `#14` 随机事件卡池与战报导出
+- **M0（已完成）**：`#1` 建仓与文档契约 · `#2` 验证① 40周 FSRS 遗忘 + 2500h + 蒙特卡洛胜率 PoC · `#3` 验证② Exam Judge + ExamTrace 事件流 PoC
+- **M1（已完成）**：`#4` 78 节点核心卡池 + 蓝开/红开课程覆盖层 · `#5` Mini-Mock 出卷与数一三轮做题/IRT 采分引擎 · `#6` 贝叶斯校准与 985 分数线库 · `#7` 40 周主循环产出 `run_log.json`
+- **M2（已完成）**：`#8` 75° 实拍考桌演播室框架 · `#9` 知识卡组与 78 节点知识星图 DAG · `#10` 实时胜率 HUD 与独白字幕流 · `#11` 考桌真卷演播、IRT 审计抽屉与交互手操
+- **M3（已完成）**：`#12` 多流派同台竞速擂台 & 人类 What-If 备考参谋 · `#13` 168 张细粒度全量卡池 + SymPy 反作弊 Verifier & QC 流水线 · `#14` 24 张考研真实随机事件卡 + 高清 PNG/Markdown 战报导出
 
 ---
 
@@ -69,23 +69,27 @@ flowchart LR
 spire-11408-ai/
 ├── docs/
 │   ├── ARCHITECTURE.md       # 系统架构与五大子系统设计
-│   ├── DATA_SCHEMA.md        # 跨战线 JSON / Pydantic 数据契约
+│   ├── DATA_SCHEMA.md        # 跨战线 JSON / Pydantic 数据契约 (v0.3.0)
 │   └── ROADMAP.md            # M0-M3 里程碑、WS-1~WS-5 分工与 #1-#14 验收标准
 ├── data/
-│   ├── cards/                # WS-1: 11408 结构化知识卡池
-│   ├── schools/              # WS-2: 985 院校 11408 历年复试线库
-│   └── events/               # WS-4: 备考随机事件卡池
+│   ├── cards/                # WS-1: 78 节点 11408 客观大纲地基 DAG
+│   ├── cards_full/           # WS-1 (#13): 168 张细粒度知识卡（88 量化公式卡 + 变式模板）
+│   ├── curricula/            # WS-1 (#4): 数学一红开/蓝开/武基张强混搭课程覆盖层与题集
+│   ├── schools/              # WS-2 (#6): 985 院校 11408 历年复试线库
+│   └── events/               # WS-4 (#14): 24 张真实考研随机事件卡池
 ├── engine/
-│   ├── spire_sim/            # Python 仿真与验证引擎
+│   ├── spire_sim/            # Python 仿真与验证引擎 (schema 0.3.0)
 │   │   ├── schemas.py        # 对应 DATA_SCHEMA.md 的 Pydantic v2 契约定义
-│   │   ├── knowledge/        # WS-1 卡池加载与 DAG 校验
-│   │   ├── dynamics/         # WS-2 FSRS + 贝叶斯 + 蒙特卡洛引擎
-│   │   ├── exam/             # WS-3 recall_memory 腐蚀 + Verifier
-│   │   └── runner/           # WS-4 策略 AI + 40 周跑局器
-│   └── tests/                # 契约与核心引擎单测
+│   │   ├── knowledge/        # WS-1 卡池加载、DAG 校验、168 全量卡池与 card_qc 质检
+│   │   ├── dynamics/         # WS-2 FSRS-5 + 贝叶斯校准 + 5000x 蒙特卡洛胜率引擎
+│   │   ├── exam/             # WS-3 recall_memory 腐蚀 + SymPy Verifier + 数一三轮 IRT 裁判
+│   │   └── runner/           # WS-4 策略 AI + 40 周跑局器 + Arena 对比 + Markdown 战报导出
+│   └── tests/                # 97 项核心引擎与验证器单测
 ├── poc/                      # M0 双核心 PoC 验证脚本 (#2, #3)
-├── studio/                   # WS-5 尖塔风格前端演播室 (M2)
-└── runs/                     # 产出的 run_log.json 回放日志
+├── studio/                   # WS-5 第一人称 75° 实拍考桌 × 尖塔前端演播室 (Vite + React + TS)
+│   ├── public/data/          # 预置 12 局 0.3.0 实况日志、3 套 Arena 对战包与全量静态库
+│   └── playable/             # 零依赖离线单页数一手操考桌生成脚本
+└── runs/                     # CLI 产出的 run_log.json 与战报
 ```
 
 ---
@@ -95,17 +99,28 @@ spire-11408-ai/
 - [系统架构设计（ARCHITECTURE.md）](docs/ARCHITECTURE.md)
 - [核心数据契约（DATA_SCHEMA.md）](docs/DATA_SCHEMA.md)
 - [里程碑与路线图（ROADMAP.md）](docs/ROADMAP.md)
+- [前端演播室说明（studio/README.md）](studio/README.md)
 
 ---
 
 ## 快速开始（开发环境）
 
 ```bash
-# Python >= 3.12
+# 1. Python 引擎 (Python >= 3.12)
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 
-# 运行数据契约自检
-PYTHONPATH=engine python3 -m unittest discover -s engine/tests -v
+# 运行 168 全量卡池质检与 97 项引擎测试
+PYTHONPATH=engine python3 -m spire_sim.knowledge.card_qc
+PYTHONPATH=engine pytest -q
+
+# 运行单局或同种子四流派 Arena 对战并导出 Markdown 战报
+PYTHONPATH=engine python3 -m spire_sim.runner.cli --school zju_cs_11408 --seed 42 --arena --export-md
+
+# 2. 前端演播室 (Node.js >= 20)
+cd studio
+npm install
+npm test -- --run
+npm run dev
 ```

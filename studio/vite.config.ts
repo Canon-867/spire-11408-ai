@@ -85,6 +85,10 @@ function repoDataFallbackPlugin(): Plugin {
 
     const inPublic = path.join(publicDataDir, safeRel);
     if (fs.existsSync(inPublic) && fs.statSync(inPublic).isFile()) {
+      if (inPublic.endsWith('.json')) {
+        serveJson(res, fs.readFileSync(inPublic));
+        return;
+      }
       next();
       return;
     }
@@ -130,6 +134,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), repoDataFallbackPlugin()],
   server: {
     port: 5173,
+    allowedHosts: true,
     fs: {
       allow: [path.resolve(__dirname, '..')],
     },

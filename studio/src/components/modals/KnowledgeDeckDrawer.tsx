@@ -13,6 +13,7 @@ export interface KnowledgeDeckDrawerProps {
   currentStep: number;
   cards: KnowledgeNode[];
   onOpenStarMap: () => void;
+  onSelectNode?: (nodeId: string) => void;
   onClose: () => void;
 }
 
@@ -29,6 +30,7 @@ export const KnowledgeDeckDrawer: React.FC<KnowledgeDeckDrawerProps> = ({
   currentStep,
   cards,
   onOpenStarMap,
+  onSelectNode,
   onClose,
 }) => {
   const [subjectFilter, setSubjectFilter] = useState<'all' | Subject>('all');
@@ -85,7 +87,7 @@ export const KnowledgeDeckDrawer: React.FC<KnowledgeDeckDrawerProps> = ({
   return (
     <aside
       aria-label="11408 知识卡组抽屉"
-      className="absolute left-3 top-16 bottom-20 w-[min(92vw,360px)] z-40 rounded-xl spire-panel flex flex-col overflow-hidden text-xs"
+      className="absolute left-3 top-[88px] bottom-[84px] w-[min(92vw,360px)] z-40 rounded-xl spire-panel flex flex-col overflow-hidden text-xs"
     >
       {/* Header */}
       <div className="px-3 py-2.5 border-b border-[#d4aa5c]/25 bg-[#0d0a08]/60 flex items-center justify-between gap-2">
@@ -172,7 +174,18 @@ export const KnowledgeDeckDrawer: React.FC<KnowledgeDeckDrawerProps> = ({
           return (
             <div
               key={node.node_id}
+              onClick={() => onSelectNode?.(node.node_id)}
+              role={onSelectNode ? 'button' : undefined}
+              tabIndex={onSelectNode ? 0 : undefined}
+              onKeyDown={(e) => {
+                if (onSelectNode && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  onSelectNode(node.node_id);
+                }
+              }}
               className={`rounded-md border p-2 transition-colors ${
+                onSelectNode ? 'cursor-pointer hover:border-[#d4aa5c]/70' : ''
+              } ${
                 unlocked
                   ? 'bg-[#1a1510]/90 border-[#d4aa5c]/25'
                   : 'bg-[#0d0a08]/75 border-[#dc2626]/25 opacity-60'

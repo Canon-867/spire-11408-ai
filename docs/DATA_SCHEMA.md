@@ -1,9 +1,9 @@
 # 核心数据契约（DATA_SCHEMA）
 
-> **Schema Version**: `0.1.0`
-> **对应代码模型**: [`engine/spire_sim/schemas.py`](../engine/spire_sim/schemas.py)
+> **Schema Version**: `0.3.0`（向下兼容 `0.2.0` / `0.1.0`）
+> **对应代码模型**: [`engine/spire_sim/schemas.py`](../engine/spire_sim/schemas.py) · [`engine/spire_sim/runner/models.py`](../engine/spire_sim/runner/models.py) · [`studio/src/types/schema.ts`](../studio/src/types/schema.ts)
 
-本文档定义 `WS-1` ~ `WS-5` 共享的核心 JSON 数据结构。所有跨模块落盘文件（知识卡池、985 分数线库、`run_log.json`）均须通过 Pydantic v2 强校验。
+本文档定义 `WS-1` ~ `WS-5` 共享的核心 JSON 数据结构。所有跨模块落盘文件（78 节点大纲知识库、168 细粒度全量卡池、985 分数线库、随机事件卡池、`run_log.json` 与 `arena.json`）均须通过 Pydantic v2 / TypeScript 运行时强校验。
 
 ---
 
@@ -303,3 +303,22 @@
   }
 }
 ```
+
+---
+
+## 9. `0.3.0` 生产演播扩展字段（Runner & Studio 契约）
+
+自 `schema_version = "0.3.0"` 起，`CompactRunLog`（[`engine/spire_sim/runner/models.py`](../engine/spire_sim/runner/models.py)）与前端 [`studio/src/types/schema.ts`](../studio/src/types/schema.ts) 同步新增以下字段，确保单局日志控制在 `< 285 KB` 内同时完整支持三轮做题演播与多流派对比：
+
+1. **顶层元信息**：
+   - `candidate_id`（如 `ordinary_fulltime`）、`exam_year_difficulty`（`easy | normal | hard`）、`math1_exam_strategy`（`two_pass_disciplined | red_tricks_review | linear_stubborn | big_first_attack`）。
+2. **每周状态与事件（`WeekRunRecord`）**：
+   - `node_states: Record<node_id, [R, D, P, S_days]>`：紧凑四元组快照，直接驱动 78 节点星图 DAG 热力与考场提取模拟。
+   - `event?: WeekEventRecord`：来自 `data/events/events.json`（24 张考研真实事件）的触发记录与流派抉择影响（`choice_id` / `san_delta` / `hours_delta` / `fatigue_delta`）。
+3. **数一三轮做题与步骤级 IRT 采分（`Math1SolvingTrace` / `Math1PassSummary`）**：
+   - 阶段模考携带紧凑 `pass_summary`（含 `deferred_count` / `comeback_recovered` / `review_recovered` / `big_rubrics`）。
+   - 初试终局携带完整 `final_exam.math1_solving_trace`（22 题 `QuestionSolvingResult`、每道解答大题 4 步 `RubricStepResult` 含 `effective_theta` / `step_difficulty` / `pass_prob` / `linked_node_id` / `fixed_in_review` 及三轮 `pass_events` 时间线）。
+4. **168 细粒度全量卡池与多流派 Arena 包**：
+   - `data/cards_full/*.json`：`FullKnowledgeCard`（168 张卡，绑定 `parent_node_id` 映射回 78 节点主干，提供 `canonical_formula`、`corruption_variants` 与 `question_templates`）。
+   - `studio/public/data/runs/manifest.json` & `arena_*.arena.json`：统一管理多批次同种子四流派对战榜单与回放入口。
+
