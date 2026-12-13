@@ -20,7 +20,7 @@ export type Archetype = 'steady' | 'gambler' | 'anxious';
 
 export type Act = 'act1_foundation' | 'act2_reinforcement' | 'act3_sprint' | 'final_exam';
 
-export type StudioViewMode = 'replay' | 'exam' | 'arena' | 'copilot' | 'report';
+export type StudioViewMode = 'map' | 'replay' | 'exam' | 'arena' | 'copilot' | 'report';
 
 export type ExamYearDifficulty = 'easy' | 'normal' | 'hard';
 

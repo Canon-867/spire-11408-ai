@@ -69,6 +69,7 @@ flowchart LR
 spire-11408-ai/
 ├── docs/
 │   ├── ARCHITECTURE.md       # 系统架构与五大子系统设计
+│   ├── ART_PIPELINE.md       # 《邪恶冥刻》暗黑木刻风美术规范与 P0/P1/P2 资产排期
 │   ├── DATA_SCHEMA.md        # 跨战线 JSON / Pydantic 数据契约 (v0.3.0)
 │   └── ROADMAP.md            # M0-M3 里程碑、WS-1~WS-5 分工与 #1-#14 验收标准
 ├── data/
@@ -86,7 +87,8 @@ spire-11408-ai/
 │   │   └── runner/           # WS-4 策略 AI + 40 周跑局器 + Arena 对比 + Markdown 战报导出
 │   └── tests/                # 97 项核心引擎与验证器单测
 ├── poc/                      # M0 双核心 PoC 验证脚本 (#2, #3)
-├── studio/                   # WS-5 第一人称 75° 实拍考桌 × 尖塔前端演播室 (Vite + React + TS)
+├── studio/                   # WS-5 Three.js 3D 建模考桌 × 线性进度地图 × 尖塔前端演播室 (v0.4.0)
+│   ├── public/assets/art/    # v1 8 套《邪恶冥刻》风格木板/卷轴/木刻插画 WebP 资产
 │   ├── public/data/          # 预置 12 局 0.3.0 实况日志、3 套 Arena 对战包与全量静态库
 │   └── playable/             # 零依赖离线单页数一手操考桌生成脚本
 └── runs/                     # CLI 产出的 run_log.json 与战报
@@ -98,6 +100,7 @@ spire-11408-ai/
 
 - [系统架构设计（ARCHITECTURE.md）](docs/ARCHITECTURE.md)
 - [核心数据契约（DATA_SCHEMA.md）](docs/DATA_SCHEMA.md)
+- [美术规范与排期（ART_PIPELINE.md）](docs/ART_PIPELINE.md)
 - [里程碑与路线图（ROADMAP.md）](docs/ROADMAP.md)
 - [前端演播室说明（studio/README.md）](studio/README.md)
 
@@ -118,9 +121,9 @@ PYTHONPATH=engine pytest -q
 # 运行单局或同种子四流派 Arena 对战并导出 Markdown 战报
 PYTHONPATH=engine python3 -m spire_sim.runner.cli --school zju_cs_11408 --seed 42 --arena --export-md
 
-# 2. 前端演播室 (Node.js >= 20)
+# 2. 前端 3D 演播室 (Node.js >= 20)
 cd studio
 npm install
 npm test -- --run
-npm run dev
+npm run dev -- --open
 ```

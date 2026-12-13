@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { AlertTriangle, BookOpen, Brain, GitBranch, ShieldAlert } from 'lucide-react';
+import { SUBJECT_CARD_ART } from '../../lib/artCatalog';
 import {
   getMetricHeatColor,
   simulateRecallPreview,
@@ -78,20 +79,29 @@ export const NodeDetailPanel: React.FC<NodeDetailPanelProps> = ({
 
   return (
     <div className="h-full overflow-y-auto thin-scroll p-4 space-y-3.5 text-xs text-[#f3ede2]">
+      {/* Subject Woodcut Card Art Banner (v1 Inscryption Art) */}
+      <div className="rounded-lg overflow-hidden border border-[#d4aa5c]/30 bg-[#0d0a08] relative h-24">
+        <img
+          src={SUBJECT_CARD_ART[node.subject]}
+          alt={`${SUBJECT_LABELS[node.subject]}木刻版画卡图`}
+          className="w-full h-full object-cover opacity-90"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0a08] via-transparent to-transparent" />
+        <span className="absolute bottom-1.5 left-2 px-1.5 py-0.5 rounded bg-[#0d0a08]/85 border border-[#d4aa5c]/40 text-[10px] text-[#d4aa5c] font-semibold">
+          {SUBJECT_LABELS[node.subject]} · {node.chapter}
+        </span>
+      </div>
+
       {/* Title & Taxonomy */}
       <div className="border-b border-[#d4aa5c]/25 pb-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="px-1.5 py-0.5 rounded bg-[#d4aa5c]/15 border border-[#d4aa5c]/35 text-[10px] text-[#d4aa5c] font-semibold">
-            {SUBJECT_LABELS[node.subject]} · {node.chapter}
-          </span>
+          <span className="font-mono text-[10px] text-[#d4aa5c]">{node.node_id}</span>
           <span className="font-mono text-[10px] text-[#f3ede2]/55">
             权重 {node.exam_weight}分 · W{node.unlock_week} 解锁
           </span>
         </div>
-        <h3 className="mt-1.5 text-sm font-bold text-[#f3ede2] leading-snug">{node.title}</h3>
+        <h3 className="mt-1 text-sm font-bold text-[#f3ede2] leading-snug">{node.title}</h3>
         <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] font-mono text-[#f3ede2]/55">
-          <span>{node.node_id}</span>
-          <span>·</span>
           <span>{FREQ_LABELS[node.frequency] ?? node.frequency}</span>
           <span>·</span>
           <span>{DECAY_LABELS[node.decay_profile] ?? node.decay_profile}</span>

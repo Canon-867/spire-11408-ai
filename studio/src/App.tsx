@@ -1,5 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { DeskStage, type DeskLightingMode } from './components/desk/DeskStage';
+import {
+  DeskStage,
+  type DeskCameraPreset,
+  type DeskInteractiveTarget,
+  type DeskLightingMode,
+} from './components/desk/DeskStage';
 import {
   AdmissionCardSurface,
   ScratchPadSurface,
@@ -9,12 +14,15 @@ import {
 import { SpireTopHud } from './components/hud/SpireTopHud';
 import { TimelineDock, type PlaybackSpeed } from './components/hud/TimelineDock';
 import { ArenaComparisonView } from './components/arena/ArenaComparisonView';
+import { ArtAssetsModal } from './components/art/ArtAssetsModal';
 import { HumanCopilotView } from './components/copilot/HumanCopilotView';
 import { useExamDeskController } from './components/exam/useExamDeskController';
 import { KnowledgeStarMapModal } from './components/knowledge/KnowledgeStarMapModal';
+import { LinearProgressMapView } from './components/map/LinearProgressMapView';
 import { KnowledgeDeckDrawer } from './components/modals/KnowledgeDeckDrawer';
 import { WeekDecisionModal } from './components/modals/WeekDecisionModal';
 import { BattleReportView } from './components/report/BattleReportView';
+import type { UnifiedExamPayload, UnifiedExamQuestion } from './lib/irtEngine';
 import {
   createFallbackRunLog,
   getSchoolCutoffOrFallback,
@@ -23,6 +31,7 @@ import {
   loadRunManifest,
   parseAndValidateRunLog,
 } from './lib/logLoader';
+import { isWebGLAvailable } from './lib/webglDetect';
 import type {
   CompactRunLog,
   RunManifestEntry,
@@ -54,6 +63,9 @@ export interface ExamDeskSlotRenderResult {
   lcdSlot?: React.ReactNode;
   modalOverlay?: React.ReactNode;
   bottomDock?: React.ReactNode;
+  examPayload?: UnifiedExamPayload;
+  activeQuestion?: UnifiedExamQuestion | null;
+  desk3dOverlay?: React.ReactNode;
 }
 
 export interface StudioAppProps {
@@ -98,11 +110,16 @@ export const App: React.FC<StudioAppProps> = ({
 
   const [isDeckOpen, setIsDeckOpen] = useState<boolean>(false);
   const [isStarMapOpen, setIsStarMapOpen] = useState<boolean>(false);
+  const [isArtModalOpen, setIsArtModalOpen] = useState<boolean>(false);
   const [focusedStarMapNodeId, setFocusedStarMapNodeId] = useState<string | null>(null);
   const [isWinRateOpen, setIsWinRateOpen] = useState<boolean>(false);
   const [isDecisionCollapsed, setIsDecisionCollapsed] = useState<boolean>(false);
 
-  const [lightingMode, setLightingMode] = useState<DeskLightingMode>('daylight');
+  const [renderMode, setRenderMode] = useState<'3d' | 'photo'>(() =>
+    isWebGLAvailable() ? '3d' : 'photo'
+  );
+  const [cameraPreset, setCameraPreset] = useState<DeskCameraPreset>('overview');
+  const [lightingMode, setLightingMode] = useState<DeskLightingMode>('lamp');
   const [exposure, setExposure] = useState<number>(1.0);
   const [notice, setNotice] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
@@ -186,6 +203,17 @@ export const App: React.FC<StudioAppProps> = ({
     return () => window.clearTimeout(t);
   }, [notice]);
 
+  // Sync 3D camera preset automatically with viewMode transitions
+  useEffect(() => {
+    if (viewMode === 'exam') {
+      setCameraPreset('paper');
+    } else if (viewMode === 'map') {
+      setCameraPreset('map');
+    } else if (viewMode === 'replay') {
+      setCameraPreset('overview');
+    }
+  }, [viewMode]);
+
   // Keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -202,6 +230,7 @@ export const App: React.FC<StudioAppProps> = ({
       if (e.key === 'Escape') {
         setIsWinRateOpen(false);
         setIsStarMapOpen(false);
+        setIsArtModalOpen(false);
         setIsDeckOpen(false);
         return;
       }
@@ -377,8 +406,24 @@ export const App: React.FC<StudioAppProps> = ({
       <WeeklyPaperSurface run={run} currentStep={currentStep} />
     );
 
+  const handleSelectDeskObject = useCallback((target: DeskInteractiveTarget) => {
+    setIsPlaying(false);
+    if (target === 'paper') {
+      setFocusedMockWeek(null);
+      setViewMode('exam');
+    } else if (target === 'map') {
+      setViewMode('map');
+    } else if (target === 'deck') {
+      setIsDeckOpen(true);
+    } else if (target === 'stopwatch') {
+      setViewMode('replay');
+    }
+  }, []);
+
   let activeModalOverlay: React.ReactNode = null;
-  if (isStarMapOpen) {
+  if (isArtModalOpen) {
+    activeModalOverlay = <ArtAssetsModal onClose={() => setIsArtModalOpen(false)} />;
+  } else if (isStarMapOpen) {
     activeModalOverlay = renderStarMapView ? (
       renderStarMapView(slotContext)
     ) : (
@@ -388,6 +433,22 @@ export const App: React.FC<StudioAppProps> = ({
         catalogs={catalogs}
         initialNodeId={focusedStarMapNodeId}
         onClose={() => setIsStarMapOpen(false)}
+      />
+    );
+  } else if (viewMode === 'map') {
+    activeModalOverlay = (
+      <LinearProgressMapView
+        ctx={slotContext}
+        onInspectMock={(wk) => {
+          setIsPlaying(false);
+          setFocusedMockWeek(wk);
+          setViewMode('exam');
+        }}
+        onInspectFinal={() => {
+          setIsPlaying(false);
+          setFocusedMockWeek(null);
+          setViewMode('exam');
+        }}
       />
     );
   } else if (viewMode === 'replay') {
@@ -492,6 +553,7 @@ export const App: React.FC<StudioAppProps> = ({
       viewMode={viewMode}
       onChangeViewMode={(mode) => {
         setIsPlaying(false);
+        setIsArtModalOpen(false);
         setViewMode(mode);
       }}
       isDeckOpen={isDeckOpen}
@@ -508,6 +570,9 @@ export const App: React.FC<StudioAppProps> = ({
       onChangeLightingMode={setLightingMode}
       exposure={exposure}
       onChangeExposure={setExposure}
+      renderMode={renderMode}
+      onToggleRenderMode={() => setRenderMode((m) => (m === '3d' ? 'photo' : '3d'))}
+      onOpenArtModal={() => setIsArtModalOpen((o) => !o)}
       manifestRuns={manifestRuns}
       activeRunId={run.run_id}
       onSelectRunId={handleSelectRunId}
@@ -515,10 +580,29 @@ export const App: React.FC<StudioAppProps> = ({
     />
   );
 
+  const pause3D =
+    isArtModalOpen ||
+    isStarMapOpen ||
+    viewMode === 'map' ||
+    viewMode === 'arena' ||
+    viewMode === 'copilot' ||
+    viewMode === 'report';
+
   return (
     <DeskStage
       lightingMode={lightingMode}
       exposure={exposure}
+      renderMode={renderMode}
+      pause3D={pause3D}
+      cameraPreset={cameraPreset}
+      onChangeCameraPreset={setCameraPreset}
+      run={run}
+      currentStep={currentStep}
+      viewMode={viewMode}
+      examPayload={examSlotResult?.examPayload ?? null}
+      activeExamQuestion={examSlotResult?.activeQuestion ?? null}
+      onSelectDeskObject={handleSelectDeskObject}
+      desk3dOverlay={viewMode === 'exam' ? examSlotResult?.desk3dOverlay : null}
       cardSlot={cardSlot}
       scratchSlot={scratchSlot}
       lcdSlot={lcdSlot}

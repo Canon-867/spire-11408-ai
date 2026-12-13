@@ -96,7 +96,7 @@ export const WeekDecisionModal: React.FC<WeekDecisionModalProps> = ({
 
   if (collapsed) {
     return (
-      <div className="pointer-events-none absolute inset-x-0 top-16 z-20 flex justify-center px-4">
+      <div className="pointer-events-none absolute right-3 top-[88px] z-20 flex justify-end">
         <button
           type="button"
           onClick={onToggleCollapsed}
@@ -114,18 +114,26 @@ export const WeekDecisionModal: React.FC<WeekDecisionModalProps> = ({
   if (isFinal) {
     const fe = run.final_exam;
     return (
-      <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 py-20">
+      <div className="pointer-events-none absolute inset-0 z-20 flex items-start justify-end pr-3 pt-[88px] pb-[88px]">
         <div
           role="region"
           aria-label="Final 11408 初试终局结算卡"
-          className="pointer-events-auto spire-panel rounded-xl w-full max-w-[560px] max-h-full overflow-y-auto thin-scroll text-[#f3ede2] p-4"
+          className="pointer-events-auto spire-panel rounded-xl w-[min(94vw,420px)] max-h-full overflow-y-auto thin-scroll text-[#f3ede2] p-3.5"
         >
+          <div className="mb-2.5 rounded-lg overflow-hidden border border-[#d4aa5c]/30 h-20 relative">
+            <img
+              src="/assets/art/event_art_midnight_desk.webp"
+              alt="11408 终局木屋考桌"
+              className="w-full h-full object-cover opacity-90"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0d0a08] via-transparent to-transparent" />
+          </div>
           <div className="flex items-start justify-between gap-3 border-b border-[#d4aa5c]/30 pb-2.5">
             <div>
               <div className="text-[11px] font-mono uppercase tracking-wider text-[#d4aa5c]">
                 FINAL BOSS · 11408 初试结算
               </div>
-              <h2 className="mt-0.5 text-base font-bold text-[#f3ede2] exam-serif">
+              <h2 className="mt-0.5 text-sm sm:text-base font-bold text-[#f3ede2] exam-serif">
                 {run.target_school_name}
               </h2>
             </div>
@@ -237,11 +245,11 @@ export const WeekDecisionModal: React.FC<WeekDecisionModalProps> = ({
   const eventObj = weekRec.event ?? weekRec.events?.[0] ?? null;
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 py-20">
+    <div className="pointer-events-none absolute inset-0 z-20 flex items-start justify-end pr-3 pt-[88px] pb-[88px]">
       <div
         role="region"
         aria-label={`第 ${weekRec.week} 周策略抉择卡`}
-        className="pointer-events-auto spire-panel rounded-xl w-full max-w-[560px] max-h-full overflow-y-auto thin-scroll text-[#f3ede2] p-4"
+        className="pointer-events-auto spire-panel rounded-xl w-[min(92vw,356px)] max-h-full overflow-y-auto thin-scroll text-[#f3ede2] p-3.5"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#d4aa5c]/30 pb-2.5">
@@ -266,7 +274,7 @@ export const WeekDecisionModal: React.FC<WeekDecisionModalProps> = ({
             <button
               type="button"
               onClick={onToggleCollapsed}
-              title="收起弹窗看桌面"
+              title="收起弹窗查看桌面"
               className="p-1 rounded bg-[#1d1711] hover:bg-[#2a2119] border border-[#d4aa5c]/25 text-[#f3ede2]/75"
             >
               <EyeOff className="w-3.5 h-3.5" />
@@ -293,7 +301,15 @@ export const WeekDecisionModal: React.FC<WeekDecisionModalProps> = ({
 
         {/* ? Random Event Choice & Effects */}
         {eventObj && (
-          <div className="mt-3 rounded-lg border border-[#d4aa5c]/50 bg-[#f3ede2] text-[#181715] px-3.5 py-2.5 exam-serif">
+          <div className="mt-3 rounded-lg border border-[#d4aa5c]/50 bg-[#f3ede2] text-[#181715] overflow-hidden exam-serif">
+            <div className="h-16 bg-[#0d0a08] overflow-hidden border-b border-[#3a3630]/35">
+              <img
+                src="/assets/art/event_art_midnight_desk.webp"
+                alt="木屋书桌事件插画"
+                className="w-full h-full object-cover opacity-90"
+              />
+            </div>
+            <div className="px-3.5 py-2.5">
             <div className="flex items-center justify-between gap-2 border-b border-[#3a3630]/25 pb-1">
               <span className="text-xs font-bold flex items-center gap-1.5 text-[#181715]">
                 <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#181715] text-[#d4aa5c] font-mono text-[10px] font-bold">
@@ -373,6 +389,7 @@ export const WeekDecisionModal: React.FC<WeekDecisionModalProps> = ({
                     {k}: {String(v)}
                   </span>
                 ))}
+              </div>
             </div>
           </div>
         )}

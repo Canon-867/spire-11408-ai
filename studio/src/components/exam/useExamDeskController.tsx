@@ -4,6 +4,8 @@ import {
   CheckCircle2,
   ClipboardList,
   Edit3,
+  Eye,
+  EyeOff,
   Pause,
   Play,
   RotateCcw,
@@ -57,8 +59,8 @@ function deterministicChoiceLetter(qNum: number, status: string): 'A' | 'B' | 'C
 }
 
 /**
- * Unconditional React hook powering the 75° photorealistic Exam Desk view (#11).
- * Must be called at the top level of App so hook order never changes across viewMode transitions.
+ * Unconditional React hook powering the Exam Desk view (#11).
+ * Supports both the real-time 3D desk interactive overlay and 2D projected paper fallback.
  */
 export function useExamDeskController(
   ctx: StudioSlotContext,
@@ -68,6 +70,7 @@ export function useExamDeskController(
   const [selectedMockWeek, setSelectedMockWeek] = useState<number | null>(ctx.focusedMockWeek);
   const [selectedQNum, setSelectedQNum] = useState<number>(17);
   const [isAuditOpen, setIsAuditOpen] = useState<boolean>(false);
+  const [showInteractiveSheet, setShowInteractiveSheet] = useState<boolean>(true);
 
   // AI Pass-Event playback state
   const [eventIdx, setEventIdx] = useState<number>(-1); // -1 means full exam summary view
@@ -879,6 +882,165 @@ export function useExamDeskController(
       </div>
     );
 
+  // --- 3D Desk Interactive Overlay (keeps 3D modeled curved paper visible in center-left) ---
+  const desk3dOverlay = !showInteractiveSheet ? null : subMode === 'ai_replay' ? (
+    <div
+      role="region"
+      aria-label="考桌真卷与交互手操"
+      className="pointer-events-auto absolute right-3 top-[88px] bottom-[84px] w-[min(92vw,376px)] z-20 rounded-xl spire-panel flex flex-col overflow-hidden text-xs text-[#f3ede2]"
+    >
+      <div className="px-3.5 py-2.5 border-b border-[#d4aa5c]/30 bg-[#0d0a08]/90 flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="font-bold text-[#d4aa5c] truncate">{examPayload.title}</div>
+          <div className="text-[11px] font-mono text-[#f3ede2]/70">
+            实得 {examPayload.totalAwarded.toFixed(1)} / {examPayload.totalMax} ·{' '}
+            {examPayload.strategyName}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setIsAuditOpen(true)}
+          className="shrink-0 px-2 py-1 rounded bg-[#991b1b] hover:bg-[#7f1d1d] text-[#f3ede2] text-[11px] font-bold"
+        >
+          展开 IRT 采分审计
+        </button>
+      </div>
+
+      <div className="flex-1 overflow-y-auto thin-scroll p-3 space-y-3">
+        {activeQuestion && (
+          <div className="rounded-lg bg-[#f3ebd8] text-[#181715] border border-[#d4aa5c]/45 p-2.5 exam-serif space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] font-bold border-b border-black/15 pb-1">
+              <span>
+                第 {activeQuestion.num} 题（{activeQuestion.maxScore}分）
+              </span>
+              <span className="text-[#991b1b] font-mono">
+                {activeQuestion.awardedScore.toFixed(1)} / {activeQuestion.maxScore}
+              </span>
+            </div>
+            <div className="text-xs leading-relaxed">{activeQuestion.stem}</div>
+          </div>
+        )}
+
+        {mcqs.length > 0 && (
+          <div>
+            <div className="text-[11px] font-semibold text-[#d4aa5c] mb-1">
+              一、选择题（点击同步 3D 考卷与审计）
+            </div>
+            <div className="grid grid-cols-5 gap-1">
+              {mcqs.map((q) => {
+                const isSel = q.num === selectedQNum;
+                const full = q.awardedScore >= q.maxScore;
+                return (
+                  <button
+                    key={q.num}
+                    type="button"
+                    onClick={() => {
+                      setSelectedQNum(q.num);
+                      setIsAuditOpen(true);
+                    }}
+                    className={`py-1 rounded border text-[11px] font-mono font-bold transition-colors ${
+                      isSel
+                        ? 'bg-[#d4aa5c] text-[#0d0a08] border-[#d4aa5c]'
+                        : full
+                          ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-200 hover:border-[#d4aa5c]'
+                          : 'bg-red-950/60 border-red-500/40 text-red-200 hover:border-[#d4aa5c]'
+                    }`}
+                  >
+                    Q{q.num}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {fills.length > 0 && (
+          <div>
+            <div className="text-[11px] font-semibold text-[#d4aa5c] mb-1">二、填空题</div>
+            <div className="grid grid-cols-3 gap-1">
+              {fills.map((q) => {
+                const isSel = q.num === selectedQNum;
+                const full = q.awardedScore >= q.maxScore;
+                return (
+                  <button
+                    key={q.num}
+                    type="button"
+                    onClick={() => {
+                      setSelectedQNum(q.num);
+                      setIsAuditOpen(true);
+                    }}
+                    className={`px-2 py-1 rounded border text-[11px] font-mono flex items-center justify-between transition-colors ${
+                      isSel
+                        ? 'bg-[#d4aa5c] text-[#0d0a08] border-[#d4aa5c] font-bold'
+                        : 'bg-[#18130e] border-[#d4aa5c]/25 text-[#f3ede2] hover:border-[#d4aa5c]'
+                    }`}
+                  >
+                    <span>Q{q.num}</span>
+                    <span className={isSel ? '' : full ? 'text-emerald-300' : 'text-red-300'}>
+                      {full ? '+5' : '0'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {bigs.length > 0 && (
+          <div>
+            <div className="text-[11px] font-semibold text-[#d4aa5c] mb-1">
+              三、解答大题（Q17–Q22 分步采分）
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {bigs.map((q) => {
+                const isSel = q.num === selectedQNum;
+                return (
+                  <button
+                    key={q.num}
+                    type="button"
+                    onClick={() => {
+                      setSelectedQNum(q.num);
+                      setIsAuditOpen(true);
+                    }}
+                    className={`px-2.5 py-1.5 rounded border text-left transition-colors ${
+                      isSel
+                        ? 'bg-[#d4aa5c]/20 border-[#d4aa5c] text-[#f3ede2]'
+                        : 'bg-[#18130e] border-[#d4aa5c]/25 text-[#f3ede2]/85 hover:border-[#d4aa5c]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between font-mono font-bold">
+                      <span>Q{q.num}</span>
+                      <span className="text-[#d4aa5c]">
+                        {q.awardedScore.toFixed(0)}/{q.maxScore}
+                      </span>
+                    </div>
+                    <div className="text-[10px] text-[#f3ede2]/60 truncate">{q.nodeId}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="px-3.5 py-2 border-t border-[#d4aa5c]/20 bg-[#0d0a08]/90 text-[10.5px] font-mono text-[#f3ede2]/75 flex justify-between">
+        <span>回马枪 +{examPayload.comebackRecovered.toFixed(1)}</span>
+        <span>复查 +{examPayload.reviewRecovered.toFixed(1)}</span>
+        <span>白卷 {examPayload.timeoutBlanks}</span>
+      </div>
+    </div>
+  ) : (
+    <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 pt-[88px] pb-[84px]">
+      <div
+        role="region"
+        aria-label="考桌真卷与交互手操"
+        className="pointer-events-auto w-full max-w-[980px] h-full max-h-[580px] rounded-xl border-2 border-[#4e3823] bg-[#f4ecda] shadow-2xl overflow-hidden"
+      >
+        {paperSlot}
+      </div>
+    </div>
+  );
+
   // --- Modal Overlay: Exam Audit Drawer ---
   const modalOverlay =
     isAuditOpen && subMode === 'ai_replay' ? (
@@ -900,7 +1062,10 @@ export function useExamDeskController(
           <div className="flex rounded-md bg-[#120e0a]/90 border border-[#d4aa5c]/30 p-0.5">
             <button
               type="button"
-              onClick={() => setSubMode('ai_replay')}
+              onClick={() => {
+                setSubMode('ai_replay');
+                setShowInteractiveSheet(true);
+              }}
               className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
                 subMode === 'ai_replay'
                   ? 'bg-[#d4aa5c] text-[#0d0a08]'
@@ -915,6 +1080,7 @@ export function useExamDeskController(
                 setIsPassPlaying(false);
                 setIsAuditOpen(false);
                 setSubMode('handplay');
+                setShowInteractiveSheet(true);
               }}
               className={`px-2.5 py-1 rounded text-[11px] font-semibold flex items-center gap-1 transition-colors ${
                 subMode === 'handplay'
@@ -997,7 +1163,7 @@ export function useExamDeskController(
               <SkipForward className="w-3.5 h-3.5" />
             </button>
 
-            <div className="hidden md:flex items-center gap-1 ml-1">
+            <div className="hidden xl:flex items-center gap-1 ml-1">
               {[1, 2, 3].map((p) => (
                 <button
                   key={p}
@@ -1012,8 +1178,18 @@ export function useExamDeskController(
           </div>
         )}
 
-        {/* Right: Audit Drawer Toggle + Back to Replay */}
+        {/* Right: Interactive Toggle + Audit Drawer Toggle + Back to Replay */}
         <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setShowInteractiveSheet((s) => !s)}
+            className="hidden sm:inline-flex px-2 py-1 rounded bg-[#18130e] border border-[#d4aa5c]/30 text-[#f3ede2]/80 hover:border-[#d4aa5c] text-[11px] items-center gap-1"
+            title="收起或展开悬浮交互答题面板（随时纯享 3D 考桌光影）"
+          >
+            {showInteractiveSheet ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+            <span>{showInteractiveSheet ? '纯 3D 观赏' : '展开交互面板'}</span>
+          </button>
+
           {subMode === 'ai_replay' && (
             <button
               type="button"
@@ -1029,7 +1205,7 @@ export function useExamDeskController(
             </button>
           )}
           {subMode === 'handplay' && (
-            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded bg-[#18130e] border border-[#d4aa5c]/30 text-[11px] text-[#d4aa5c]">
+            <span className="hidden lg:inline-flex items-center gap-1 px-2 py-1 rounded bg-[#18130e] border border-[#d4aa5c]/30 text-[11px] text-[#d4aa5c]">
               <Sparkles className="w-3 h-3" />
               交互手操模式
             </span>
@@ -1054,5 +1230,8 @@ export function useExamDeskController(
     paperSlot,
     modalOverlay,
     bottomDock,
+    examPayload,
+    activeQuestion,
+    desk3dOverlay,
   };
 }

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { ChevronDown, ChevronUp, Upload } from 'lucide-react';
+import { Box, ChevronDown, ChevronUp, Palette, Upload } from 'lucide-react';
 import {
   ACT_SHORT_LABELS,
   ARCHETYPE_LABELS,
@@ -17,6 +17,7 @@ import { DESK_LIGHTING_MODES, type DeskLightingMode } from '../desk/DeskStage';
 import { WinRateChartPopover } from './WinRateChartPopover';
 
 const VIEW_TABS: Array<{ id: StudioViewMode; label: string }> = [
+  { id: 'map', label: '进度地图' },
   { id: 'replay', label: '40周演播' },
   { id: 'exam', label: '考桌真卷与手操' },
   { id: 'arena', label: '多流派同台' },
@@ -24,7 +25,7 @@ const VIEW_TABS: Array<{ id: StudioViewMode; label: string }> = [
   { id: 'report', label: '战报导出' },
 ];
 
-const LIGHTING_ORDER: DeskLightingMode[] = ['daylight', 'lamp', 'winter'];
+const LIGHTING_ORDER: DeskLightingMode[] = ['lamp', 'daylight', 'winter'];
 
 export interface SpireTopHudProps {
   run: CompactRunLog;
@@ -42,6 +43,9 @@ export interface SpireTopHudProps {
   onChangeLightingMode: (mode: DeskLightingMode) => void;
   exposure: number;
   onChangeExposure: (val: number) => void;
+  renderMode?: '3d' | 'photo';
+  onToggleRenderMode?: () => void;
+  onOpenArtModal?: () => void;
   manifestRuns: RunManifestEntry[];
   activeRunId: string;
   onSelectRunId: (runId: string) => void;
@@ -64,6 +68,9 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
   onChangeLightingMode,
   exposure,
   onChangeExposure,
+  renderMode,
+  onToggleRenderMode,
+  onOpenArtModal,
   manifestRuns,
   activeRunId,
   onSelectRunId,
@@ -262,7 +269,7 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
               aria-label="切换实况局日志"
               value={activeRunId}
               onChange={(e) => onSelectRunId(e.target.value)}
-              className="bg-[#15110d]/90 border border-[#d4aa5c]/30 rounded px-1.5 py-1 text-[#f3ede2] outline-none max-w-[165px] truncate"
+              className="bg-[#15110d]/90 border border-[#d4aa5c]/30 rounded px-1.5 py-1 text-[#f3ede2] outline-none max-w-[132px] xl:max-w-[165px] truncate"
             >
               {manifestRuns.map((entry) => (
                 <option key={entry.run_id} value={entry.run_id}>
@@ -317,10 +324,10 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
           </div>
         </div>
 
-        {/* Tier 2: Compact Studio View-Mode Tabs */}
+        {/* Tier 2: Compact Studio View-Mode Tabs + Art & 3D Toggle */}
         <nav
           aria-label="演播室视图模式"
-          className="mt-1 flex items-center justify-center"
+          className="mt-1 flex items-center justify-center gap-2 flex-wrap"
         >
           <div className="inline-flex items-center gap-0.5 rounded-md bg-[#15110d]/85 border border-[#d4aa5c]/25 p-0.5 text-[11px]">
             {VIEW_TABS.map((tab) => {
@@ -341,6 +348,32 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
                 </button>
               );
             })}
+          </div>
+
+          <div className="inline-flex items-center gap-1 text-[11px]">
+            {onOpenArtModal && (
+              <button
+                type="button"
+                onClick={onOpenArtModal}
+                className="px-2 py-0.5 rounded-md bg-[#15110d]/85 hover:bg-[#221b15] border border-[#d4aa5c]/35 text-[#d4aa5c] flex items-center gap-1 transition-colors"
+                title="查看《邪恶冥刻》风格美术初版资产与后续排期"
+              >
+                <Palette className="w-3 h-3" />
+                <span>美术初版</span>
+              </button>
+            )}
+
+            {onToggleRenderMode && renderMode && (
+              <button
+                type="button"
+                onClick={onToggleRenderMode}
+                className="px-2 py-0.5 rounded-md bg-[#15110d]/85 hover:bg-[#221b15] border border-[#d4aa5c]/30 text-[#f3ede2]/85 flex items-center gap-1 transition-colors"
+                title="在 Three.js 3D 建模桌面与 2D 实拍底图间切换"
+              >
+                <Box className="w-3 h-3 text-[#d4aa5c]" />
+                <span>{renderMode === '3d' ? '3D 建模桌' : '2D 底图'}</span>
+              </button>
+            )}
           </div>
         </nav>
       </header>

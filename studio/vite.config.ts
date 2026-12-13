@@ -132,12 +132,19 @@ function repoDataFallbackPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), repoDataFallbackPlugin()],
+  optimizeDeps: {
+    include: ['three', 'lucide-react'],
+  },
   server: {
     port: 5173,
     allowedHosts: true,
     fs: {
       allow: [path.resolve(__dirname, '..')],
     },
+  },
+  preview: {
+    port: 5173,
+    allowedHosts: true,
   },
   test: {
     environment: 'jsdom',
