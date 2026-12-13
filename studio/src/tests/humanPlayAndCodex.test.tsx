@@ -89,8 +89,8 @@ describe('v0.5.0 Human Playable Mode, Kaoyan Routes/Resources Catalog, and Event
     state = applyHumanRouteSelection(state, blueRed, eventsRaw.events);
     expect(state.chosenRoute?.route_id).toBe('blue_base_red_reinforce');
 
-    // Advance W4 -> W8 (must reach W8 auto-simulated mock exam with zero manual solving)
-    while (state.week < 8) {
+    // Advance W4 -> W10 (first auto-simulated mock exam in 48-week default with zero manual solving)
+    while (state.week < 10) {
       if (state.phase === 'weekly_decision') {
         state = applyHumanStudyCard(state, state.activeStudyCards[0], eventsRaw.events);
       } else if (state.phase === 'random_event' && state.activeEvent) {
@@ -100,13 +100,13 @@ describe('v0.5.0 Human Playable Mode, Kaoyan Routes/Resources Catalog, and Event
       }
     }
 
-    expect(state.week).toBe(8);
+    expect(state.week).toBe(10);
     expect(state.phase).toBe('mock_exam');
     expect(state.activeExam).not.toBeNull();
     expect(state.activeExam!.totalScore).toBeGreaterThan(100);
 
     state = acknowledgeHumanMockExam(state, eventsRaw.events);
-    expect(state.week).toBe(9);
+    expect(state.week).toBe(11);
   });
 
   it('increases negative/low-yield event weight and rebound SAN recovery when SAN and Health are low', () => {

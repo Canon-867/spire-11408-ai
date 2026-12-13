@@ -177,7 +177,10 @@ export const App: React.FC<StudioAppProps> = ({
   const currentStep = isHumanMode && humanGame ? humanGame.week : aiCurrentStep;
 
   const finalStep = run.weeks.length + 1;
-  const isFinal = isHumanMode && humanGame ? humanGame.week > 40 : currentStep > run.weeks.length;
+  const isFinal =
+    isHumanMode && humanGame
+      ? humanGame.week > (humanGame.totalWeeks ?? 48)
+      : currentStep > run.weeks.length;
   const currentWeek =
     run.weeks[Math.min(run.weeks.length - 1, Math.max(0, currentStep - 1))];
 
@@ -942,6 +945,7 @@ export const App: React.FC<StudioAppProps> = ({
         schoolCutoff={schoolCutoff}
         viewMode={viewMode}
         isHumanMode={isHumanMode}
+        totalWeeks={isHumanMode && humanGame ? humanGame.totalWeeks : run.weeks.length}
         onChangeViewMode={(mode) => {
           setIsPlaying(false);
           setIsArtModalOpen(false);

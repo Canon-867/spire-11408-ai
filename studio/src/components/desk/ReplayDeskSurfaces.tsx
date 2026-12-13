@@ -103,7 +103,7 @@ export const StopwatchLcdSurface: React.FC<ReplayDeskSurfacesProps> = ({ run, cu
   return (
     <div className="w-full h-full flex flex-col items-center justify-center text-[#162016] lcd-digits">
       <div className="text-[19px] font-bold leading-none tabular-nums">
-        {isFinal ? 'FINAL' : `W${String(weekRec.week).padStart(2, '0')}:40`}
+        {isFinal ? 'FINAL' : `W${String(weekRec.week).padStart(2, '0')}:${run.weeks.length}`}
       </div>
       <div className="text-[10px] font-bold leading-tight mt-0.5 opacity-85 tabular-nums">
         SAN {Math.round(san)} · {Math.round(weekRec.hours_cumulative)}h

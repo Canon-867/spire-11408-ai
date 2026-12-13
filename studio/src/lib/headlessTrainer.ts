@@ -137,9 +137,10 @@ function runSingleHeadlessEpisode(params: {
 
   const eventPicks: Array<{ key: string }> = [];
   const trajectory: HeadlessTrajectoryStep[] = [];
+  const totalWeeks = state.totalWeeks ?? 48;
   let safety = 0;
 
-  while (state.phase !== 'final_exam' && safety < 65) {
+  while (state.phase !== 'final_exam' && safety < totalWeeks + 30) {
     safety += 1;
     const estBefore = recordTrajectory
       ? estimateScoresAndWinRate(
@@ -148,9 +149,10 @@ function runSingleHeadlessEpisode(params: {
           state.health,
           state.school,
           state.yearDifficulty,
-          Math.min(40, state.week),
+          Math.min(totalWeeks, state.week),
           state.chosenRoute,
-          state.politicsStrategy
+          state.politicsStrategy,
+          totalWeeks
         )
       : null;
 
@@ -203,9 +205,10 @@ function runSingleHeadlessEpisode(params: {
         state.health,
         state.school,
         state.yearDifficulty,
-        Math.min(40, state.week),
+        Math.min(totalWeeks, state.week),
         state.chosenRoute,
-        state.politicsStrategy
+        state.politicsStrategy,
+        totalWeeks
       );
       const deltaP50 = estAfter.p50 - estBefore.p50;
       const deltaWin = (estAfter.winRate - estBefore.winRate) * 40;

@@ -51,7 +51,7 @@ export interface PriorTrustStatus {
 }
 
 const PRIORS_STORAGE_KEY = 'spire_11408_training_priors_v1';
-const ENGINE_RULES_EPOCH = 'v0.6.1';
+const ENGINE_RULES_EPOCH = 'v0.6.2';
 
 /**
  * Deterministic FNV-1a 32-bit hash over active routes, events, and school cutoffs/regional biases.

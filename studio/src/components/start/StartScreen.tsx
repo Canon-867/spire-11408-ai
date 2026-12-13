@@ -15,10 +15,13 @@ import {
 } from 'lucide-react';
 import { AI_PERSONA_META, type AiAgentConfig } from '../../lib/aiAutoPlayer';
 import {
+  DEFAULT_TOTAL_WEEKS,
   ENGLISH_STRATEGIES,
+  getOfficialRegistrationWeek,
   getPredictedSchoolCutoff,
   getSchoolRegionalBias,
   HUMAN_BACKGROUNDS,
+  MAX_EXTRA_WEEKS,
   POLITICS_STRATEGIES,
   type ArchivedRunEntry,
   type EnglishStrategyId,
@@ -40,6 +43,7 @@ export interface StartScreenProps {
     backgroundId: HumanBackgroundId;
     englishStrategy: EnglishStrategyId;
     politicsStrategy: PoliticsStrategyId;
+    extraWeeks?: number;
     startWithAiAutoPlay?: boolean;
   }) => void;
   onContinueHumanGame: () => void;
@@ -50,6 +54,13 @@ export interface StartScreenProps {
   onOpenTrainingLab?: () => void;
   onOpenSettings: () => void;
 }
+
+const EXTRA_WEEKS_PRESETS = [
+  { extra: 0, label: '+0周 (48周)', desc: '4×12标准1年' },
+  { extra: 4, label: '+4周 (52周)', desc: '提前1个月' },
+  { extra: 8, label: '+8周 (56周)', desc: '提前2个月' },
+  { extra: 12, label: '+12周 (60周)', desc: '提前3个月' },
+];
 
 const DIFFICULTY_OPTIONS: Array<{
   id: ExamYearDifficulty;
@@ -84,6 +95,10 @@ export const StartScreen: React.FC<StartScreenProps> = ({
   const [backgroundId, setBackgroundId] = useState<HumanBackgroundId>('cs_steady');
   const [englishStrategy, setEnglishStrategy] = useState<EnglishStrategyId>('app_vocab_first');
   const [politicsStrategy, setPoliticsStrategy] = useState<PoliticsStrategyId>('sept_sprint');
+  const [extraWeeks, setExtraWeeks] = useState<number>(0);
+
+  const totalWeeks = DEFAULT_TOTAL_WEEKS + extraWeeks;
+  const regWeek = getOfficialRegistrationWeek(totalWeeks);
 
   useEffect(() => {
     if (schools.length > 0 && !schools.some((s) => s.school_id === selectedSchoolId)) {
@@ -128,13 +143,13 @@ export const StartScreen: React.FC<StartScreenProps> = ({
         <div className="text-center space-y-1">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1a140e]/90 border border-[#d4aa5c]/40 text-[#d4aa5c] text-xs font-mono tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>SPIRE-11408 · 40周计算机考研冲刺模拟</span>
+            <span>SPIRE-11408 · 4×12 = 48周计算机考研冲刺模拟</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#f3ede2] drop-shadow">
             考研 11408 · 尖塔书桌
           </h1>
           <p className="text-xs sm:text-sm text-[#f3ede2]/75 max-w-2xl mx-auto">
-            真实还原 11408 节奏：前期APP背词与主科攻坚、9–10月起冲刺政治、10月正式报名按旱区/水区压分与实力最终定校，支持 AI 真实代打与全流程回放。
+            真实还原 11408 全年 4×12=48 周节奏（选角可追加额外回合）：前期APP背词与主科攻坚、9–10月起冲刺政治、10月正式报名按旱区/水区压分与实力最终定校。
           </p>
         </div>
 
@@ -149,7 +164,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                   <span>人类玩家模式（支持随时切换 AI 代打）</span>
                 </h2>
                 <p className="text-[11px] text-[#f3ede2]/70 mt-0.5">
-                  3月设梦想校 · W3定流派 · W29十月正式报名定校 · 模考与初试全自动阅卷
+                  开局设梦想校 · W3定流派 · W{regWeek}十月正式报名定校 · 共 {totalWeeks} 周 · 模考与初试全自动阅卷
                 </p>
               </div>
               {savedHumanGame && (
@@ -160,7 +175,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>
-                    继续存档 (W{Math.min(40, savedHumanGame.week)})
+                    继续存档 (W{Math.min(savedHumanGame.totalWeeks ?? 48, savedHumanGame.week)}/{savedHumanGame.totalWeeks ?? 48})
                   </span>
                 </button>
               )}
@@ -173,7 +188,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                   htmlFor="start-school-select"
                   className="text-xs font-semibold text-[#d4aa5c]/90"
                 >
-                  初始梦想院校（10月 W29 正式报名时可改报最终志愿）
+                  初始梦想院校（10月 W{regWeek} 正式报名时可改报最终志愿）
                 </label>
                 {selectedBias && (
                   <span
@@ -314,6 +329,73 @@ export const StartScreen: React.FC<StartScreenProps> = ({
               </div>
             </div>
 
+            {/* Extra Turns / Prep Cycle Selector (4×12 = 48 base + optional extra weeks) */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="text-xs font-semibold text-[#d4aa5c]/90">
+                  备考回合数（基础 4×12 = 48 周，可追加额外回合）
+                </span>
+                <span className="text-[11px] font-mono text-emerald-300">
+                  本局总计 {totalWeeks} 周{extraWeeks > 0 ? `（含额外 +${extraWeeks} 周）` : '（标准1年）'}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {EXTRA_WEEKS_PRESETS.map((opt) => {
+                  const active = extraWeeks === opt.extra;
+                  return (
+                    <button
+                      key={opt.extra}
+                      type="button"
+                      onClick={() => setExtraWeeks(opt.extra)}
+                      className={`px-2 py-1 rounded-lg border text-left transition-colors ${
+                        active
+                          ? 'bg-[#d4aa5c]/20 border-[#d4aa5c] text-[#f3ede2]'
+                          : 'bg-[#15110d]/80 border-[#d4aa5c]/20 text-[#f3ede2]/75 hover:border-[#d4aa5c]/45'
+                      }`}
+                    >
+                      <div className="text-[11px] font-bold leading-tight">{opt.label}</div>
+                      <div className="text-[9px] text-[#f3ede2]/60 leading-tight">{opt.desc}</div>
+                    </button>
+                  );
+                })}
+
+                <div className="ml-auto inline-flex items-center gap-1 rounded-lg bg-[#15110d] border border-[#d4aa5c]/30 px-2 py-1 text-[11px]">
+                  <span className="text-[#f3ede2]/70">自定义+</span>
+                  <button
+                    type="button"
+                    aria-label="减少额外回合"
+                    onClick={() => setExtraWeeks((w) => Math.max(0, w - 1))}
+                    className="w-5 h-5 rounded bg-[#221a13] hover:bg-[#30241a] text-[#d4aa5c] font-bold"
+                  >
+                    -
+                  </button>
+                  <input
+                    aria-label="额外回合数"
+                    type="number"
+                    min={0}
+                    max={MAX_EXTRA_WEEKS}
+                    value={extraWeeks}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      if (!Number.isNaN(val)) {
+                        setExtraWeeks(Math.max(0, Math.min(MAX_EXTRA_WEEKS, Math.round(val))));
+                      }
+                    }}
+                    className="w-10 text-center bg-transparent font-mono font-bold text-[#d4aa5c] outline-none"
+                  />
+                  <button
+                    type="button"
+                    aria-label="增加额外回合"
+                    onClick={() => setExtraWeeks((w) => Math.min(MAX_EXTRA_WEEKS, w + 1))}
+                    className="w-5 h-5 rounded bg-[#221a13] hover:bg-[#30241a] text-[#d4aa5c] font-bold"
+                  >
+                    +
+                  </button>
+                  <span className="text-[#f3ede2]/60">周</span>
+                </div>
+              </div>
+            </div>
+
             {/* Launch Buttons: Human vs Real AI Auto-Play */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
               <button
@@ -326,6 +408,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                       backgroundId,
                       englishStrategy,
                       politicsStrategy,
+                      extraWeeks,
                       startWithAiAutoPlay: false,
                     });
                   }
@@ -333,7 +416,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                 className="py-2.5 px-3 rounded-lg bg-[#d4aa5c] hover:bg-[#e3bc70] text-[#0d0a08] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-lg"
               >
                 <Play className="w-4 h-4 fill-[#0d0a08]" />
-                <span>开始 40 周个人考研之旅</span>
+                <span>开始 {totalWeeks} 周个人考研之旅</span>
               </button>
 
               <button
@@ -346,6 +429,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                       backgroundId,
                       englishStrategy,
                       politicsStrategy,
+                      extraWeeks,
                       startWithAiAutoPlay: true,
                     });
                   }
@@ -353,7 +437,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                 className="py-2.5 px-3 rounded-lg bg-sky-600/25 hover:bg-sky-600/35 border border-sky-400/60 text-sky-100 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-lg"
               >
                 <Bot className="w-4 h-4 text-sky-300" />
-                <span>AI 真实代打一局</span>
+                <span>AI 真实代打一局（{totalWeeks}周）</span>
               </button>
             </div>
 

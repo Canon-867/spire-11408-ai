@@ -29,7 +29,9 @@ import {
 import {
   classifyEventPolarity,
   computeSanHealthRisk,
+  DEFAULT_TOTAL_WEEKS,
   evaluateSchoolsForCandidate,
+  getEffectivePoliticsWeeks,
   getEnglishStrategySpec,
   getPoliticsStrategySpec,
   getSchoolRegionalBias,
@@ -103,11 +105,13 @@ export const HumanPlayOverlay: React.FC<HumanPlayOverlayProps> = ({
   onViewBattleReport,
 }) => {
   const [regFilter, setRegFilter] = useState<'all' | 'viable' | 'lenient'>('all');
+  const totalWeeks = game.totalWeeks ?? DEFAULT_TOTAL_WEEKS;
   const risk = computeSanHealthRisk(game.san, game.health);
   const canAiAct = game.phase !== 'final_exam';
   const schoolBias = getSchoolRegionalBias(game.school);
   const engSpec = getEnglishStrategySpec(game.englishStrategy);
   const polSpec = getPoliticsStrategySpec(game.politicsStrategy);
+  const polWeeks = getEffectivePoliticsWeeks(polSpec, totalWeeks);
 
   const registrationEvals = useMemo(() => {
     if (game.phase !== 'school_registration') return [];
@@ -145,7 +149,9 @@ export const HumanPlayOverlay: React.FC<HumanPlayOverlayProps> = ({
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-1.5 flex-wrap">
           <span className="px-2 py-0.5 rounded bg-[#d4aa5c]/20 border border-[#d4aa5c]/45 text-[#d4aa5c] font-mono font-bold">
-            {game.week > 40 ? '初试成绩单' : `第 ${game.week} 周 / 40`}
+            {game.week > totalWeeks
+              ? '初试成绩单'
+              : `第 ${game.week} 周 / ${totalWeeks}${game.extraWeeks > 0 ? ` (+${game.extraWeeks})` : ''}`}
           </span>
           <span className="px-2 py-0.5 rounded bg-[#15110d] border border-[#d4aa5c]/25 text-[#f3ede2]/85">
             {game.chosenRoute ? `${game.chosenRoute.short_label}` : 'W3定流派'} · {engSpec.shortLabel} · {polSpec.shortLabel}
@@ -190,8 +196,8 @@ export const HumanPlayOverlay: React.FC<HumanPlayOverlayProps> = ({
               key={s}
               className="px-2 py-0.5 rounded bg-[#15110d] border border-[#d4aa5c]/20 text-[#f3ede2]/85"
               title={
-                s === 'politics' && game.week < polSpec.startWeek
-                  ? `按「${polSpec.shortLabel}」策略，政治将于第 ${polSpec.startWeek} 周起正式启动`
+                s === 'politics' && game.week < polWeeks.startWeek
+                  ? `按「${polSpec.shortLabel}」策略，政治将于第 ${polWeeks.startWeek} 周起正式启动`
                   : undefined
               }
             >
@@ -199,8 +205,8 @@ export const HumanPlayOverlay: React.FC<HumanPlayOverlayProps> = ({
                 {SUBJECT_META[s].label}
               </span>
               <span>
-                {s === 'politics' && game.week < polSpec.startWeek
-                  ? `W${polSpec.startWeek}启`
+                {s === 'politics' && game.week < polWeeks.startWeek
+                  ? `W${polWeeks.startWeek}启`
                   : `${Math.round(game.subjectMastery[s])}%`}
               </span>
             </span>

@@ -144,17 +144,53 @@ export const POLITICS_STRATEGIES: PoliticsStrategySpec[] = [
   },
 ];
 
-export const OFFICIAL_REGISTRATION_WEEK = 29;
-export const MOCK_EXAM_WEEKS = new Set([8, 16, 22, 28, 34, 38]);
+export const DEFAULT_TOTAL_WEEKS = 48; // 4 × 12 周（完整一年 12 个月备考周期）
+export const MAX_EXTRA_WEEKS = 24; // 选角界面最多可追加 +24 周（总计最高 72 周）
 
-export const MOCK_EXAM_TITLES: Record<number, string> = {
-  8: 'W08 阶段一 · 基础摸底联考',
-  16: 'W16 Act I 结课 · 暑期前全科阶段考',
-  22: 'W22 暑期强化 · 半程高强度模考',
-  28: 'W28 Act II 结课 · 十月报名定校前全真摸底',
-  34: 'W34 冲刺一模 · 李林/张宇/肖八全真模拟',
-  38: 'W38 考前终极全真模拟（考场节奏彩排）',
-};
+export function getOfficialRegistrationWeek(totalWeeks: number = DEFAULT_TOTAL_WEEKS): number {
+  return Math.max(6, totalWeeks - 11);
+}
+
+export function getMockExamSchedule(totalWeeks: number = DEFAULT_TOTAL_WEEKS): Record<number, string> {
+  const regWeek = getOfficialRegistrationWeek(totalWeeks);
+  const w1 = Math.max(4, Math.round(totalWeeks * 0.2));
+  const w2 = Math.max(w1 + 4, Math.round(totalWeeks * 0.375));
+  const w3 = Math.max(w2 + 4, Math.round(totalWeeks * 0.56));
+  const w4 = Math.max(w3 + 2, regWeek - 1);
+  const w5 = Math.max(regWeek + 2, totalWeeks - 6);
+  const w6 = Math.max(w5 + 2, totalWeeks - 2);
+  return {
+    [w1]: `W${String(w1).padStart(2, '0')} 阶段一 · 基础摸底联考`,
+    [w2]: `W${String(w2).padStart(2, '0')} Act I 结课 · 暑期前全科阶段考`,
+    [w3]: `W${String(w3).padStart(2, '0')} 暑期强化 · 半程高强度模考`,
+    [w4]: `W${String(w4).padStart(2, '0')} Act II 结课 · 十月报名定校前全真摸底`,
+    [w5]: `W${String(w5).padStart(2, '0')} 冲刺一模 · 李林/张宇/肖八全真模拟`,
+    [w6]: `W${String(w6).padStart(2, '0')} 考前终极全真模拟（考场节奏彩排）`,
+  };
+}
+
+export function getEffectivePoliticsWeeks(
+  polSpec: PoliticsStrategySpec,
+  totalWeeks: number = DEFAULT_TOTAL_WEEKS
+): { startWeek: number; sprintStartWeek: number } {
+  const offset = totalWeeks - 40;
+  return {
+    startWeek: Math.max(4, polSpec.startWeek + offset),
+    sprintStartWeek: Math.max(8, polSpec.sprintStartWeek + offset),
+  };
+}
+
+export function getEffectiveEnglishReadingWeek(
+  engSpec: EnglishStrategySpec,
+  totalWeeks: number = DEFAULT_TOTAL_WEEKS
+): number {
+  if (engSpec.id === 'intensive_reading') return engSpec.readingStartWeek;
+  return Math.max(6, engSpec.readingStartWeek + (totalWeeks - 40));
+}
+
+export const OFFICIAL_REGISTRATION_WEEK = getOfficialRegistrationWeek(DEFAULT_TOTAL_WEEKS);
+export const MOCK_EXAM_TITLES: Record<number, string> = getMockExamSchedule(DEFAULT_TOTAL_WEEKS);
+export const MOCK_EXAM_WEEKS = new Set(Object.keys(MOCK_EXAM_TITLES).map(Number));
 
 export type EventPolarity = 'negative' | 'low_yield' | 'neutral' | 'positive';
 
@@ -394,7 +430,9 @@ export interface HumanGameState {
   englishStrategy: EnglishStrategyId;
   politicsStrategy: PoliticsStrategyId;
   playedBy?: 'human' | 'ai' | 'hybrid';
-  week: number; // 1..40, 41 = final
+  totalWeeks: number; // 默认 48 周（4×12周），选角界面可追加额外回合
+  extraWeeks: number; // 选角界面追加的额外周数（0..24）
+  week: number; // 1..totalWeeks, totalWeeks + 1 = final
   phase: HumanTurnPhase;
   chosenRoute: KaoyanRouteDef | null;
   san: number;
@@ -436,10 +474,22 @@ export function loadSavedHumanGame(): HumanGameState | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<HumanGameState>;
     if (!parsed || typeof parsed.week !== 'number' || !parsed.school) return null;
+    const totalWeeks =
+      typeof parsed.totalWeeks === 'number' && parsed.totalWeeks >= 12
+        ? parsed.totalWeeks
+        : 40;
+    const extraWeeks =
+      typeof parsed.extraWeeks === 'number'
+        ? parsed.extraWeeks
+        : Math.max(0, totalWeeks - DEFAULT_TOTAL_WEEKS);
     return {
       ...parsed,
+      totalWeeks,
+      extraWeeks,
       dreamSchool: parsed.dreamSchool ?? parsed.school,
-      registeredSchoolLocked: parsed.registeredSchoolLocked ?? parsed.week > OFFICIAL_REGISTRATION_WEEK,
+      registeredSchoolLocked:
+        parsed.registeredSchoolLocked ??
+        parsed.week > getOfficialRegistrationWeek(totalWeeks),
       englishStrategy: parsed.englishStrategy ?? 'app_vocab_first',
       politicsStrategy: parsed.politicsStrategy ?? 'sept_sprint',
     } as HumanGameState;
@@ -456,10 +506,15 @@ export function clearSavedHumanGame(): void {
   }
 }
 
-export function actForWeek(week: number): Act {
-  if (week <= 16) return 'act1_foundation';
-  if (week <= 30) return 'act2_reinforcement';
-  if (week <= 40) return 'act3_sprint';
+export function actForWeek(
+  week: number,
+  totalWeeks: number = DEFAULT_TOTAL_WEEKS
+): Act {
+  const act1End = Math.round(totalWeeks * 0.4);
+  const act2End = Math.round(totalWeeks * 0.75);
+  if (week <= act1End) return 'act1_foundation';
+  if (week <= act2End) return 'act2_reinforcement';
+  if (week <= totalWeeks) return 'act3_sprint';
   return 'final_exam';
 }
 
@@ -544,7 +599,8 @@ export function estimateScoresAndWinRate(
   yearDifficulty: ExamYearDifficulty,
   week: number,
   chosenRoute: KaoyanRouteDef | null,
-  politicsStrategyId: PoliticsStrategyId = 'sept_sprint'
+  politicsStrategyId: PoliticsStrategyId = 'sept_sprint',
+  totalWeeks: number = DEFAULT_TOTAL_WEEKS
 ): {
   subjectMeans: Record<Subject, number>;
   p10: number;
@@ -563,19 +619,21 @@ export function estimateScoresAndWinRate(
   const route408Bonus = chosenRoute ? (chosenRoute.gameplay_modifiers.cs408_mult - 1) * 24 : 0;
 
   const polSpec = getPoliticsStrategySpec(politicsStrategyId);
+  const polWeeks = getEffectivePoliticsWeeks(polSpec, totalWeeks);
   const regional = getSchoolRegionalBias(school);
 
   // Project expected final exam score if continuing from current week's mastery
-  const progressRatio = clamp(week / 40, 0.05, 1);
+  const progressRatio = clamp(week / Math.max(12, totalWeeks), 0.05, 1);
   const projectionBoost = (1 - progressRatio) * 18;
 
   // Politics starts late in real Kaoyan: before startWeek, project the expected Nov-Dec sprint ramp
   const polRemainingRamp =
-    week < polSpec.startWeek
+    week < polWeeks.startWeek
       ? polSpec.lateProjectionBoost
-      : week < polSpec.sprintStartWeek
-        ? polSpec.lateProjectionBoost * ((40 - week) / Math.max(8, 40 - polSpec.startWeek))
-        : (40 - week) * 1.1;
+      : week < polWeeks.sprintStartWeek
+        ? polSpec.lateProjectionBoost *
+          ((totalWeeks - week) / Math.max(8, totalWeeks - polWeeks.startWeek))
+        : Math.max(0, totalWeeks - week) * 1.1;
 
   const mathMean = clamp(
     (mastery.math1 + projectionBoost * 0.95) * 1.46 * stateFactor + routeMathBonus + diffShift * 0.55,
@@ -652,9 +710,10 @@ export function evaluateSchoolsForCandidate(
   state: Pick<
     HumanGameState,
     'subjectMastery' | 'san' | 'health' | 'yearDifficulty' | 'week' | 'chosenRoute' | 'politicsStrategy'
-  >,
+  > & { totalWeeks?: number },
   schools: SchoolCutoff[]
 ): SchoolAdmissionEvaluation[] {
+  const totalWeeks = state.totalWeeks ?? DEFAULT_TOTAL_WEEKS;
   return schools.map((sc) => {
     const est = estimateScoresAndWinRate(
       state.subjectMastery,
@@ -662,9 +721,10 @@ export function evaluateSchoolsForCandidate(
       state.health,
       sc,
       state.yearDifficulty,
-      Math.min(40, state.week),
+      Math.min(totalWeeks, state.week),
       state.chosenRoute,
-      state.politicsStrategy
+      state.politicsStrategy,
+      totalWeeks
     );
     const margin = Number((est.p50 - est.predictedCutoff).toFixed(1));
     const recommendationTag: SchoolAdmissionEvaluation['recommendationTag'] =
@@ -695,6 +755,8 @@ export function createNewHumanGame(params: {
   backgroundId: HumanBackgroundId;
   englishStrategy?: EnglishStrategyId;
   politicsStrategy?: PoliticsStrategyId;
+  extraWeeks?: number;
+  totalWeeks?: number;
   seed?: number;
   playedBy?: 'human' | 'ai' | 'hybrid';
 }): HumanGameState {
@@ -702,12 +764,18 @@ export function createNewHumanGame(params: {
     HUMAN_BACKGROUNDS.find((b) => b.id === params.backgroundId) ?? HUMAN_BACKGROUNDS[0];
   const engStrat = getEnglishStrategySpec(params.englishStrategy ?? 'app_vocab_first');
   const polStrat = getPoliticsStrategySpec(params.politicsStrategy ?? 'sept_sprint');
+  const extraWeeks = clamp(Math.round(params.extraWeeks ?? 0), 0, MAX_EXTRA_WEEKS);
+  const totalWeeks = clamp(
+    Math.round(params.totalWeeks ?? DEFAULT_TOTAL_WEEKS + extraWeeks),
+    24,
+    DEFAULT_TOTAL_WEEKS + MAX_EXTRA_WEEKS
+  );
   const seed = params.seed ?? Math.floor(Date.now() % 100000);
   const modePrefix = params.playedBy === 'ai' ? 'ai_live' : 'human';
   const startingMastery: Record<Subject, number> = {
     ...bg.startingMastery,
     eng1: clamp(bg.startingMastery.eng1 + engStrat.startingBonus, 10, 92),
-    // Politics starts dormant in March until its launch window
+    // Politics starts dormant until its launch window
     politics: Math.min(bg.startingMastery.politics, 16),
   };
 
@@ -722,6 +790,8 @@ export function createNewHumanGame(params: {
     englishStrategy: engStrat.id,
     politicsStrategy: polStrat.id,
     playedBy: params.playedBy ?? 'human',
+    totalWeeks,
+    extraWeeks: Math.max(0, totalWeeks - DEFAULT_TOTAL_WEEKS),
     week: 1,
     phase: 'onboarding_event',
     chosenRoute: null,
@@ -746,10 +816,15 @@ export function createNewHumanGame(params: {
 }
 
 function generateStudyCardsForWeek(state: HumanGameState): HumanStudyCard[] {
-  const act = actForWeek(state.week);
+  const totalWeeks = state.totalWeeks ?? DEFAULT_TOTAL_WEEKS;
+  const act = actForWeek(state.week, totalWeeks);
   const route = state.chosenRoute;
   const engSpec = getEnglishStrategySpec(state.englishStrategy);
   const polSpec = getPoliticsStrategySpec(state.politicsStrategy);
+  const polWeeks = getEffectivePoliticsWeeks(polSpec, totalWeeks);
+  const engReadingStart = getEffectiveEnglishReadingWeek(engSpec, totalWeeks);
+  // Gentle pacing scale for 48+ weeks: keeps 48w balanced while extra weeks still yield real net upside
+  const paceScale = Math.pow(40 / Math.max(24, totalWeeks), 0.72);
 
   const mathMult = route
     ? (route.gameplay_modifiers.math_depth_mult + route.gameplay_modifiers.math_prof_mult) / 2
@@ -759,13 +834,13 @@ function generateStudyCardsForWeek(state: HumanGameState): HumanStudyCard[] {
   const sanDrainMult = route ? route.gameplay_modifiers.san_drain_mult : 1;
   const healthDrainMult = route ? route.gameplay_modifiers.health_drain_mult : 1;
 
-  const politicsActive = state.week >= polSpec.startWeek;
-  const politicsSprint = state.week >= polSpec.sprintStartWeek;
-  const englishActiveBlock = state.week >= engSpec.readingStartWeek;
-  const passiveVocabGain = engSpec.passiveWeeklyVocabGain;
+  const politicsActive = state.week >= polWeeks.startWeek;
+  const politicsSprint = state.week >= polWeeks.sprintStartWeek;
+  const englishActiveBlock = state.week >= engReadingStart;
+  const passiveVocabGain = Number((engSpec.passiveWeeklyVocabGain * paceScale).toFixed(2));
 
   // Build active primary subjects according to realistic Kaoyan pacing:
-  // Politics is NOT scheduled before polSpec.startWeek; English is passive APP-vocab before engSpec.readingStartWeek.
+  // Politics is NOT scheduled before polWeeks.startWeek; English is passive APP-vocab before engReadingStart.
   const coreSubjects: Subject[] = ['math1', 'cs408'];
   if (englishActiveBlock) coreSubjects.push('eng1');
   if (politicsActive) coreSubjects.push('politics');
@@ -785,7 +860,7 @@ function generateStudyCardsForWeek(state: HumanGameState): HumanStudyCard[] {
     else if (subj === 'cs408') mult = csMult;
     else if (subj === 'eng1') mult = epMult * engSpec.cardGainMult;
     else if (subj === 'politics') mult = epMult * (politicsSprint ? polSpec.sprintGainMult : 1.15);
-    return Number((base * mult * (state.san < 50 ? 0.85 : 1)).toFixed(1));
+    return Number((base * mult * paceScale * (state.san < 50 ? 0.85 : 1)).toFixed(1));
   };
 
   const card1Gain = gainForSubject(
@@ -944,11 +1019,17 @@ function drawDynamicEventForWeek(
   state: HumanGameState,
   eventsCatalog: RandomEventDef[]
 ): RandomEventDef | null {
+  const totalWeeks = state.totalWeeks ?? DEFAULT_TOTAL_WEEKS;
+  const canonicalWeek = clamp(
+    Math.round(((state.week - 1) / Math.max(1, totalWeeks - 1)) * 39) + 1,
+    1,
+    40
+  );
   const eligible = eventsCatalog.filter(
     (ev) =>
       !state.triggeredEventIds.includes(ev.event_id) &&
-      (ev.min_week ?? 1) <= state.week &&
-      (ev.max_week ?? 40) >= state.week
+      (ev.min_week ?? 1) <= canonicalWeek &&
+      (ev.max_week ?? 40) >= canonicalWeek
   );
   if (eligible.length === 0) return null;
 
@@ -973,15 +1054,19 @@ function drawDynamicEventForWeek(
 }
 
 function runAutoSimulatedExam(state: HumanGameState, isFinal: boolean): HumanExamSnapshot {
+  const totalWeeks = state.totalWeeks ?? DEFAULT_TOTAL_WEEKS;
+  const regWeek = getOfficialRegistrationWeek(totalWeeks);
+  const mockTitles = getMockExamSchedule(totalWeeks);
   const est = estimateScoresAndWinRate(
     state.subjectMastery,
     state.san,
     state.health,
     state.school,
     state.yearDifficulty,
-    isFinal ? 40 : state.week,
+    isFinal ? totalWeeks : state.week,
     state.chosenRoute,
-    state.politicsStrategy
+    state.politicsStrategy,
+    totalWeeks
   );
 
   // Add realistic exam-day variance (higher variance when SAN or Health is low)
@@ -989,7 +1074,9 @@ function runAutoSimulatedExam(state: HumanGameState, isFinal: boolean): HumanExa
   const jitter = (salt: number, maxAmp: number) =>
     (seededRand(state.seed + state.week * 313 + salt) * 2 - 1) * maxAmp * noiseScale;
 
-  const stageCap = isFinal ? 1.0 : clamp(0.55 + (state.week / 40) * 0.45, 0.55, 0.96);
+  const stageCap = isFinal
+    ? 1.0
+    : clamp(0.55 + (state.week / Math.max(12, totalWeeks)) * 0.45, 0.55, 0.96);
 
   const mathScore = clamp(
     Number((est.subjectMeans.math1 * stageCap + jitter(11, 7)).toFixed(1)),
@@ -1049,11 +1136,13 @@ function runAutoSimulatedExam(state: HumanGameState, isFinal: boolean): HumanExa
       : !passedSingleCutoffs
         ? `总分 ${totalScore.toFixed(1)}，但单科存在短板（最弱科：${SUBJECT_NAMES[weakestSubject]}），未能通过单科线（已计入${biasSummary}）。`
         : `总分 ${totalScore.toFixed(1)} 距离 ${state.school.school_name} 预测线（${targetCutoff.toFixed(0)}）尚差 ${(targetCutoff - totalScore).toFixed(1)} 分（已计入${biasSummary}）。`
-    : `自动阅卷完成：本阶段最薄弱科目为「${SUBJECT_NAMES[weakestSubject]}」${state.week === 28 ? '，下周进入 10 月研招网正式报名定校！' : '，建议下阶段优先补齐该科核心考点。'}`;
+    : `自动阅卷完成：本阶段最薄弱科目为「${SUBJECT_NAMES[weakestSubject]}」${state.week === regWeek - 1 ? '，下周进入 10 月研招网正式报名定校！' : '，建议下阶段优先补齐该科核心考点。'}`;
 
   return {
-    week: isFinal ? 41 : state.week,
-    title: isFinal ? '11408 全国硕士研究生招生初试（自动阅卷）' : MOCK_EXAM_TITLES[state.week] ?? `W${state.week} 阶段全真模考`,
+    week: isFinal ? totalWeeks + 1 : state.week,
+    title: isFinal
+      ? '11408 全国硕士研究生招生初试（自动阅卷）'
+      : mockTitles[state.week] ?? `W${state.week} 阶段全真模考`,
     isFinal,
     subjectScores: {
       math1: mathScore,
@@ -1082,6 +1171,7 @@ function recordWeekHistory(
   actionType: string,
   actionNote: string
 ): WeekRunRecord {
+  const totalWeeks = state.totalWeeks ?? DEFAULT_TOTAL_WEEKS;
   const est = estimateScoresAndWinRate(
     state.subjectMastery,
     state.san,
@@ -1090,11 +1180,12 @@ function recordWeekHistory(
     state.yearDifficulty,
     state.week,
     state.chosenRoute,
-    state.politicsStrategy
+    state.politicsStrategy,
+    totalWeeks
   );
   return {
     week: state.week,
-    act: actForWeek(state.week),
+    act: actForWeek(state.week, totalWeeks),
     active_math1_route: state.chosenRoute?.math1_base_route ?? 'red',
     hours_allocated: hoursAllocated,
     hours_cumulative: Number(state.hoursCumulative.toFixed(1)),
@@ -1147,12 +1238,15 @@ function advanceToNextWeek(
   next: HumanGameState,
   eventsCatalog: RandomEventDef[]
 ): HumanGameState {
+  const totalWeeks = next.totalWeeks ?? DEFAULT_TOTAL_WEEKS;
+  const regWeek = getOfficialRegistrationWeek(totalWeeks);
+  const mockSchedule = getMockExamSchedule(totalWeeks);
   const nextWeek = next.week + 1;
-  if (nextWeek > 40) {
-    const finalExam = runAutoSimulatedExam({ ...next, week: 41 }, true);
+  if (nextWeek > totalWeeks) {
+    const finalExam = runAutoSimulatedExam({ ...next, week: totalWeeks + 1 }, true);
     const done: HumanGameState = {
       ...next,
-      week: 41,
+      week: totalWeeks + 1,
       phase: 'final_exam',
       activeEvent: null,
       activeStudyCards: [],
@@ -1187,15 +1281,15 @@ function advanceToNextWeek(
     return updated;
   }
 
-  // Fixed W29 Official October School Registration (10月研招网正式报名定校)
-  if (nextWeek === OFFICIAL_REGISTRATION_WEEK && !updated.registeredSchoolLocked) {
+  // Fixed October School Registration (10月研招网正式报名定校)
+  if (nextWeek === regWeek && !updated.registeredSchoolLocked) {
     updated.phase = 'school_registration';
     saveHumanGame(updated);
     return updated;
   }
 
   // Auto-simulated Mock Exam weeks (no manual paper solving)
-  if (MOCK_EXAM_WEEKS.has(nextWeek)) {
+  if (Object.prototype.hasOwnProperty.call(mockSchedule, nextWeek)) {
     const exam = runAutoSimulatedExam(updated, false);
     updated.phase = 'mock_exam';
     updated.activeExam = exam;
@@ -1600,20 +1694,22 @@ export function acknowledgeHumanMockExam(
  * WinRateChartPopover, WeekDecisionModal, and BattleReportView work natively for full replay.
  */
 export function buildHumanRunLog(state: HumanGameState): CompactRunLog {
+  const totalWeeks = state.totalWeeks ?? DEFAULT_TOTAL_WEEKS;
   const est = estimateScoresAndWinRate(
     state.subjectMastery,
     state.san,
     state.health,
     state.school,
     state.yearDifficulty,
-    Math.min(40, state.week),
+    Math.min(totalWeeks, state.week),
     state.chosenRoute,
-    state.politicsStrategy
+    state.politicsStrategy,
+    totalWeeks
   );
 
   const currentLiveWeek: WeekRunRecord = {
-    week: Math.min(40, state.week),
-    act: actForWeek(Math.min(40, state.week)),
+    week: Math.min(totalWeeks, state.week),
+    act: actForWeek(Math.min(totalWeeks, state.week), totalWeeks),
     active_math1_route: state.chosenRoute?.math1_base_route ?? 'red',
     hours_allocated: 46,
     hours_cumulative: Number(state.hoursCumulative.toFixed(1)),
@@ -1649,7 +1745,7 @@ export function buildHumanRunLog(state: HumanGameState): CompactRunLog {
 
   const weeks =
     state.weeksHistory.length > 0
-      ? state.week <= 40
+      ? state.week <= totalWeeks
         ? [...state.weeksHistory, currentLiveWeek]
         : state.weeksHistory
       : [currentLiveWeek];
@@ -1690,7 +1786,7 @@ export function buildHumanRunLog(state: HumanGameState): CompactRunLog {
     target_school_name: state.school.school_name,
     seed: state.seed,
     exam_year_difficulty: state.yearDifficulty,
-    budget_hours_total: 1850,
+    budget_hours_total: Math.round(totalWeeks * 46),
     weeks,
     final_exam: {
       subject_scores: finalSnap?.subjectScores ?? est.subjectMeans,
@@ -1725,7 +1821,7 @@ export function buildHumanRunLog(state: HumanGameState): CompactRunLog {
 }
 
 // ---------------------------------------------------------------------------
-// Local Run Replay Archive (Every Human / AI Run Saved for Full 40-Week Replay)
+// Local Run Replay Archive (Every Human / AI Run Saved for Full Replay)
 // ---------------------------------------------------------------------------
 
 export interface ArchivedRunEntry {
@@ -1735,6 +1831,7 @@ export interface ArchivedRunEntry {
   schoolName: string;
   routeName: string;
   weeksCompleted: number;
+  totalWeeks?: number;
   isFinished: boolean;
   totalScore: number;
   admitted: boolean;
@@ -1756,6 +1853,7 @@ export function loadArchivedRuns(): ArchivedRunEntry[] {
 }
 
 export function archiveHumanRun(state: HumanGameState): ArchivedRunEntry {
+  const totalWeeks = state.totalWeeks ?? DEFAULT_TOTAL_WEEKS;
   const runLog = buildHumanRunLog(state);
   const entry: ArchivedRunEntry = {
     runId: state.runId,
@@ -1763,8 +1861,9 @@ export function archiveHumanRun(state: HumanGameState): ArchivedRunEntry {
     playedBy: state.playedBy ?? 'human',
     schoolName: state.school.school_name,
     routeName: state.chosenRoute?.name ?? '尚未定轨',
-    weeksCompleted: Math.min(40, state.weeksHistory.length),
-    isFinished: state.week > 40,
+    weeksCompleted: Math.min(totalWeeks, state.weeksHistory.length),
+    totalWeeks,
+    isFinished: state.week > totalWeeks,
     totalScore: runLog.final_exam.total_score,
     admitted: runLog.final_exam.admitted,
     runLog,

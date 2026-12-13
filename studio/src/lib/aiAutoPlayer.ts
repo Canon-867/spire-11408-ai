@@ -325,15 +325,17 @@ export function decideWithBuiltinAi(
           note: '',
         };
 
+  const totalWeeks = game.totalWeeks ?? 48;
   const baseEst = estimateScoresAndWinRate(
     game.subjectMastery,
     game.san,
     game.health,
     game.school,
     game.yearDifficulty,
-    Math.min(40, game.week),
+    Math.min(totalWeeks, game.week),
     game.chosenRoute,
-    game.politicsStrategy
+    game.politicsStrategy,
+    totalWeeks
   );
   const baseRisk = computeSanHealthRisk(game.san, game.health);
   const modeSuffix =
@@ -694,15 +696,17 @@ function buildLlmPromptPayload(
   persona: AiPersonaStyle,
   schools: SchoolCutoff[] = []
 ): { system: string; user: string; optionTitles: string[]; schoolIndexMap?: number[] } {
+  const totalWeeks = game.totalWeeks ?? 48;
   const est = estimateScoresAndWinRate(
     game.subjectMastery,
     game.san,
     game.health,
     game.school,
     game.yearDifficulty,
-    Math.min(40, game.week),
+    Math.min(totalWeeks, game.week),
     game.chosenRoute,
-    game.politicsStrategy
+    game.politicsStrategy,
+    totalWeeks
   );
   const risk = computeSanHealthRisk(game.san, game.health);
   const engSpec = getEnglishStrategySpec(game.englishStrategy);
@@ -762,7 +766,7 @@ function buildLlmPromptPayload(
 
   const user = [
     `风格：${AI_PERSONA_META[persona].label}（${AI_PERSONA_META[persona].desc}）`,
-    `进度：第 ${game.week}/40 周 | ${game.registeredSchoolLocked ? '已锁定报考校' : '当前梦想校'}：${game.school.school_name}（预测线${est.predictedCutoff}，${est.regionalBias.zoneLabel}：英一${est.regionalBias.eng1 >= 0 ? '+' : ''}${est.regionalBias.eng1}/政治${est.regionalBias.politics >= 0 ? '+' : ''}${est.regionalBias.politics}）| 难度：${game.yearDifficulty}`,
+    `进度：第 ${game.week}/${totalWeeks} 周 | ${game.registeredSchoolLocked ? '已锁定报考校' : '当前梦想校'}：${game.school.school_name}（预测线${est.predictedCutoff}，${est.regionalBias.zoneLabel}：英一${est.regionalBias.eng1 >= 0 ? '+' : ''}${est.regionalBias.eng1}/政治${est.regionalBias.politics >= 0 ? '+' : ''}${est.regionalBias.politics}）| 难度：${game.yearDifficulty}`,
     `备考策略：英语=${engSpec.shortLabel}，政治=${polSpec.shortLabel}`,
     `状态：SAN=${Math.round(game.san)}/100，健康=${Math.round(game.health)}/100，负面事件概率=${risk.riskPctLabel}，预测胜率=${(est.winRate * 100).toFixed(1)}%，P50估分=${est.p50}`,
     `四科掌握度：数一 ${Math.round(game.subjectMastery.math1)}%，408 ${Math.round(game.subjectMastery.cs408)}%，英一 ${Math.round(game.subjectMastery.eng1)}%，政治 ${Math.round(game.subjectMastery.politics)}%`,

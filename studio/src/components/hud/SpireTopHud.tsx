@@ -56,6 +56,7 @@ export interface SpireTopHudProps {
   viewMode: StudioViewMode;
   onChangeViewMode: (mode: StudioViewMode) => void;
   isHumanMode?: boolean;
+  totalWeeks?: number;
   isDeckOpen: boolean;
   onToggleDeck: () => void;
   isWinRateOpen: boolean;
@@ -86,6 +87,7 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
   viewMode,
   onChangeViewMode,
   isHumanMode = false,
+  totalWeeks,
   isDeckOpen,
   onToggleDeck,
   isWinRateOpen,
@@ -193,7 +195,7 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
 
             {/* Week / Act Pill */}
             <div className="px-2.5 py-1.5 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 text-[#d4aa5c] font-mono font-semibold shrink-0 tabular-nums">
-              {isFinal ? 'Final' : `W${String(weekRec.week).padStart(2, '0')}/40`}
+              {isFinal ? 'Final' : `W${String(weekRec.week).padStart(2, '0')}/${totalWeeks ?? run.weeks.length}`}
               <span className="hidden xl:inline text-[#f3ede2]/75 font-sans font-normal ml-1.5">
                 · {ACT_SHORT_LABELS[currentAct]}
               </span>

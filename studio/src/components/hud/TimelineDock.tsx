@@ -265,7 +265,7 @@ export const TimelineDock: React.FC<TimelineDockProps> = ({
 
         {/* Accessible Range Sync Label */}
         <div className="hidden sm:block shrink-0 font-mono text-[10px] text-[#f3ede2]/65 tabular-nums pl-1">
-          {isFinal ? 'FINAL' : `W${String(activeWeek.week).padStart(2, '0')}/40`}
+          {isFinal ? 'FINAL' : `W${String(activeWeek.week).padStart(2, '0')}/${totalWeeks}`}
         </div>
       </div>
     </footer>

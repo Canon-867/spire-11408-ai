@@ -158,10 +158,10 @@ export const LinearProgressMapView: React.FC<LinearProgressMapViewProps> = ({
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-[#f3ede2]">
-                40 周线性征程进度地图（Inscryption 羊皮卷轴路线）
+                {run.weeks.length} 周线性征程进度地图（Inscryption 羊皮卷轴路线）
               </h2>
               <div className="text-[11px] text-[#f3ede2]/70 font-mono">
-                当前进度：{currentStep > 40 ? 'Final 初试终局' : `W${currentStep}/40`}（{progressPct}%） ·{' '}
+                当前进度：{currentStep > run.weeks.length ? 'Final 初试终局' : `W${currentStep}/${run.weeks.length}`}（{progressPct}%） ·{' '}
                 {run.profile_name}
               </div>
             </div>
@@ -218,18 +218,34 @@ export const LinearProgressMapView: React.FC<LinearProgressMapViewProps> = ({
               }}
             >
               {/* Act Phase Strip */}
-              <div className="min-w-[1480px] grid grid-cols-41 border-b border-[#4a3520]/30 bg-[#3a2817]/10 text-[11px] font-bold text-[#2f2012] exam-serif">
-                <div className="col-span-16 px-4 py-1.5 border-r border-dashed border-[#4a3520]/35">
-                  Act I · 基础奠基（W1–W16）
-                </div>
-                <div className="col-span-14 px-4 py-1.5 border-r border-dashed border-[#4a3520]/35">
-                  Act II · 强化突击（W17–W30）
-                </div>
-                <div className="col-span-10 px-4 py-1.5 border-r border-dashed border-[#4a3520]/35">
-                  Act III · 冲刺押题（W31–W40）
-                </div>
-                <div className="col-span-1 px-1 py-1.5 text-center text-[#991b1b]">终局</div>
-              </div>
+              {(() => {
+                const totalW = Math.max(1, run.weeks.length);
+                const act1End = Math.round(totalW * 0.4);
+                const act2End = Math.round(totalW * 0.75);
+                return (
+                  <div className="min-w-[1480px] flex border-b border-[#4a3520]/30 bg-[#3a2817]/10 text-[11px] font-bold text-[#2f2012] exam-serif">
+                    <div
+                      style={{ flex: act1End }}
+                      className="px-4 py-1.5 border-r border-dashed border-[#4a3520]/35"
+                    >
+                      Act I · 基础奠基（W1–W{act1End}）
+                    </div>
+                    <div
+                      style={{ flex: Math.max(1, act2End - act1End) }}
+                      className="px-4 py-1.5 border-r border-dashed border-[#4a3520]/35"
+                    >
+                      Act II · 强化突击（W{act1End + 1}–W{act2End}）
+                    </div>
+                    <div
+                      style={{ flex: Math.max(1, totalW - act2End) }}
+                      className="px-4 py-1.5 border-r border-dashed border-[#4a3520]/35"
+                    >
+                      Act III · 冲刺押题（W{act2End + 1}–W{totalW}）
+                    </div>
+                    <div className="w-12 px-1 py-1.5 text-center text-[#991b1b]">终局</div>
+                  </div>
+                );
+              })()}
 
               {/* Scrollable Trail Canvas */}
               <div className="relative w-[1480px] h-[228px]">

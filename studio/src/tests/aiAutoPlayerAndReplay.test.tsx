@@ -24,8 +24,8 @@ import type {
   SchoolCutoff,
 } from '../types/schema';
 
-describe('v0.6.0 Real AI Auto-Player, Late Politics, English Strategies, Regional Grading Bias, and W29 School Registration', () => {
-  it('auto-plays full 40-week run through W29 official school registration, records 1-sentence reasons, and archives for replay', () => {
+describe('v0.6.2 48-Week (4x12) + Extra Turns, Real AI Auto-Player, Late Politics, English Strategies, Regional Grading Bias, and School Registration', () => {
+  it('auto-plays full 48-week (4x12) run through W37 official school registration, records 1-sentence reasons, and archives for replay', () => {
     const eventsRaw = JSON.parse(
       readFileSync(resolve(__dirname, '../../public/data/events/events.json'), 'utf-8')
     ) as { events: RandomEventDef[] };
@@ -55,13 +55,17 @@ describe('v0.6.0 Real AI Auto-Player, Late Politics, English Strategies, Regiona
       playedBy: 'ai',
     });
 
+    expect(state.totalWeeks).toBe(48);
+    expect(state.extraWeeks).toBe(0);
+
     let sawRegistration = false;
     let earlyPoliticsScheduled = false;
     let safety = 0;
 
-    while (state.phase !== 'final_exam' && safety < 65) {
+    while (state.phase !== 'final_exam' && safety < 80) {
       safety += 1;
-      if (state.week < 23 && state.phase === 'weekly_decision') {
+      // For 48 weeks, sept_sprint starts at W31 (48 - 17)
+      if (state.week < 31 && state.phase === 'weekly_decision') {
         if (state.activeStudyCards.some((c) => c.subject === 'politics')) {
           earlyPoliticsScheduled = true;
         }
@@ -96,7 +100,7 @@ describe('v0.6.0 Real AI Auto-Player, Late Politics, English Strategies, Regiona
         );
       } else if (state.phase === 'school_registration') {
         sawRegistration = true;
-        expect(state.week).toBe(29);
+        expect(state.week).toBe(37); // 48 - 11 = W37
         state = applyHumanSchoolRegistration(
           state,
           schoolsRaw.schools[decision.choiceIndex],
@@ -119,8 +123,8 @@ describe('v0.6.0 Real AI Auto-Player, Late Politics, English Strategies, Regiona
     expect(sawRegistration).toBe(true);
     expect(state.registeredSchoolLocked).toBe(true);
     expect(state.phase).toBe('final_exam');
-    expect(state.week).toBe(41);
-    expect(state.weeksHistory).toHaveLength(40);
+    expect(state.week).toBe(49);
+    expect(state.weeksHistory).toHaveLength(48);
     expect(state.chosenRoute).not.toBeNull();
     expect(state.weeksHistory.every((w) => w.monologue.includes('【AI'))).toBe(true);
 
@@ -129,8 +133,42 @@ describe('v0.6.0 Real AI Auto-Player, Late Politics, English Strategies, Regiona
 
     const archivedManually = archiveHumanRun(state);
     const replayLog = buildHumanRunLog(state);
-    expect(archivedManually.runLog.weeks).toHaveLength(40);
+    expect(archivedManually.runLog.weeks).toHaveLength(48);
     expect(replayLog.profile_name).toContain('AI代打');
+
+    // Verify extraWeeks (+8 -> 56 total weeks, registration at W45)
+    let extended = createNewHumanGame({
+      school: pku,
+      yearDifficulty: 'normal',
+      backgroundId: 'cs_steady',
+      extraWeeks: 8,
+      seed: 202656,
+      playedBy: 'ai',
+    });
+    expect(extended.totalWeeks).toBe(56);
+    expect(extended.extraWeeks).toBe(8);
+    let extRegWeek = -1;
+    let extSafety = 0;
+    while (extended.phase !== 'final_exam' && extSafety < 90) {
+      extSafety += 1;
+      const d = decideWithBuiltinAi(extended, guide.routes, 'steady', schoolsRaw.schools);
+      if ((extended.phase === 'onboarding_event' || extended.phase === 'random_event') && extended.activeEvent) {
+        extended = applyHumanEventChoice(extended, extended.activeEvent.choices[d.choiceIndex], eventsRaw.events);
+      } else if (extended.phase === 'route_selection') {
+        extended = applyHumanRouteSelection(extended, guide.routes[d.choiceIndex], eventsRaw.events);
+      } else if (extended.phase === 'school_registration') {
+        extRegWeek = extended.week;
+        extended = applyHumanSchoolRegistration(extended, schoolsRaw.schools[d.choiceIndex], eventsRaw.events);
+      } else if (extended.phase === 'weekly_decision') {
+        extended = applyHumanStudyCard(extended, extended.activeStudyCards[d.choiceIndex], eventsRaw.events);
+      } else if (extended.phase === 'mock_exam') {
+        extended = acknowledgeHumanMockExam(extended, eventsRaw.events);
+      }
+    }
+    expect(extRegWeek).toBe(45); // 56 - 11
+    expect(extended.phase).toBe('final_exam');
+    expect(extended.week).toBe(57);
+    expect(extended.weeksHistory).toHaveLength(56);
   });
 
   it('applies regional drought vs lenient grading bias on English-I and Politics scores', () => {
@@ -262,7 +300,7 @@ describe('v0.6.0 Real AI Auto-Player, Late Politics, English Strategies, Regiona
     saveHumanGame(sentinel);
 
     const fp = computeRulesFingerprint(guide.routes, eventsRaw.events, schoolsRaw.schools);
-    expect(fp).toMatch(/^v0\.6\.1-[0-9a-f]{8}$/);
+    expect(fp).toMatch(/^v0\.6\.2-[0-9a-f]{8}$/);
 
     const res = runHeadlessFastTraining({
       episodes: 36,
