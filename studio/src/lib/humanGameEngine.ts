@@ -53,14 +53,106 @@ export const HUMAN_BACKGROUNDS: HumanBackgroundPreset[] = [
   },
 ];
 
+export type EnglishStrategyId = 'app_vocab_first' | 'intensive_reading' | 'cet6_minimal';
+export type PoliticsStrategyId = 'sept_sprint' | 'oct_xiao4_rush' | 'summer_steady';
+
+export interface EnglishStrategySpec {
+  id: EnglishStrategyId;
+  name: string;
+  shortLabel: string;
+  tagline: string;
+  startingBonus: number;
+  passiveWeeklyVocabGain: number;
+  readingStartWeek: number;
+  cardGainMult: number;
+}
+
+export const ENGLISH_STRATEGIES: EnglishStrategySpec[] = [
+  {
+    id: 'app_vocab_first',
+    name: '前期APP刷单词 + 暑期真题派',
+    shortLabel: 'APP背词流',
+    tagline: '3–7月只用软件碎片背单词（不占主科工时），暑期再开真题阅读，11月背作文模板',
+    startingBonus: 0,
+    passiveWeeklyVocabGain: 0.9,
+    readingStartWeek: 21,
+    cardGainMult: 1.05,
+  },
+  {
+    id: 'intensive_reading',
+    name: '长难句精翻 + 早刷真题稳高分派',
+    shortLabel: '精读高分流',
+    tagline: '从春季起安排真题阅读精读与语法拆解，稳冲75+，有效对冲大旱区英语压分',
+    startingBonus: 2,
+    passiveWeeklyVocabGain: 0.35,
+    readingStartWeek: 6,
+    cardGainMult: 1.22,
+  },
+  {
+    id: 'cet6_minimal',
+    name: '六级吃老本 + 考前保线派',
+    shortLabel: '吃老本保线',
+    tagline: '凭借较好英语底子把前期工时全给数一和408，仅在秋末做近十年真题与模板保线',
+    startingBonus: 8,
+    passiveWeeklyVocabGain: 0.25,
+    readingStartWeek: 28,
+    cardGainMult: 0.95,
+  },
+];
+
+export interface PoliticsStrategySpec {
+  id: PoliticsStrategyId;
+  name: string;
+  shortLabel: string;
+  tagline: string;
+  startWeek: number;
+  sprintStartWeek: number;
+  sprintGainMult: number;
+  lateProjectionBoost: number;
+}
+
+export const POLITICS_STRATEGIES: PoliticsStrategySpec[] = [
+  {
+    id: 'sept_sprint',
+    name: '9月开政治 + 肖八肖四冲刺（主流）',
+    shortLabel: '9月开政治',
+    tagline: '3–8月不碰政治，9月起刷选择题，11–12月背肖四与腿姐技巧高效提分',
+    startWeek: 23,
+    sprintStartWeek: 32,
+    sprintGainMult: 1.65,
+    lateProjectionBoost: 24,
+  },
+  {
+    id: 'oct_xiao4_rush',
+    name: '10月后极限突击肖四派',
+    shortLabel: '10月极限背肖四',
+    tagline: '前28周零投入把时间全留给数一和408，10月下旬起集中刷肖八背肖四冲刺',
+    startWeek: 29,
+    sprintStartWeek: 33,
+    sprintGainMult: 1.9,
+    lateProjectionBoost: 21,
+  },
+  {
+    id: 'summer_steady',
+    name: '暑期强化稳步跟课派',
+    shortLabel: '暑期稳步政治',
+    tagline: '7月起跟强化课+1000题打牢马原史纲选择题，面对大旱区主观题压分更稳',
+    startWeek: 18,
+    sprintStartWeek: 31,
+    sprintGainMult: 1.4,
+    lateProjectionBoost: 27,
+  },
+];
+
+export const OFFICIAL_REGISTRATION_WEEK = 29;
 export const MOCK_EXAM_WEEKS = new Set([8, 16, 22, 28, 34, 38]);
 
 export const MOCK_EXAM_TITLES: Record<number, string> = {
   8: 'W08 阶段一 · 基础摸底联考',
   16: 'W16 Act I 结课 · 暑期前全科阶段考',
   22: 'W22 暑期强化 · 半程高强度模考',
-  28: 'W28 Act II 结课 · 十月真题仿真模考',
-  34: 'W34 冲刺一模 · 李林/张宇押题全真模拟',
+  28: 'W28 Act II 结课 · 十月报名定校前全真摸底',
+  34: 'W34 冲刺一模 · 李林/张宇/肖八全真模拟',
   38: 'W38 考前终极全真模拟（考场节奏彩排）',
 };
 
@@ -276,17 +368,32 @@ export interface HumanExamSnapshot {
 export type HumanTurnPhase =
   | 'onboarding_event'
   | 'route_selection'
+  | 'school_registration'
   | 'weekly_decision'
   | 'random_event'
   | 'mock_exam'
   | 'final_exam';
 
+export interface AiDecisionRecord {
+  week: number;
+  choiceTitle: string;
+  reason: string;
+  source: 'llm' | 'builtin';
+  modelLabel: string;
+  fallbackNote?: string;
+}
+
 export interface HumanGameState {
   runId: string;
   seed: number;
+  dreamSchool: SchoolCutoff;
   school: SchoolCutoff;
+  registeredSchoolLocked: boolean;
   yearDifficulty: ExamYearDifficulty;
   backgroundId: HumanBackgroundId;
+  englishStrategy: EnglishStrategyId;
+  politicsStrategy: PoliticsStrategyId;
+  playedBy?: 'human' | 'ai' | 'hybrid';
   week: number; // 1..40, 41 = final
   phase: HumanTurnPhase;
   chosenRoute: KaoyanRouteDef | null;
@@ -302,6 +409,7 @@ export interface HumanGameState {
   activeStudyCards: HumanStudyCard[];
   activeExam: HumanExamSnapshot | null;
   lastFeedback: string | null;
+  lastAiDecision?: AiDecisionRecord | null;
   weeksHistory: WeekRunRecord[];
   finalExam: HumanExamSnapshot | null;
 }
@@ -320,9 +428,15 @@ export function loadSavedHumanGame(): HumanGameState | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as HumanGameState;
+    const parsed = JSON.parse(raw) as Partial<HumanGameState>;
     if (!parsed || typeof parsed.week !== 'number' || !parsed.school) return null;
-    return parsed;
+    return {
+      ...parsed,
+      dreamSchool: parsed.dreamSchool ?? parsed.school,
+      registeredSchoolLocked: parsed.registeredSchoolLocked ?? parsed.week > OFFICIAL_REGISTRATION_WEEK,
+      englishStrategy: parsed.englishStrategy ?? 'app_vocab_first',
+      politicsStrategy: parsed.politicsStrategy ?? 'sept_sprint',
+    } as HumanGameState;
   } catch {
     return null;
   }
@@ -366,6 +480,56 @@ const SUBJECT_NAMES: Record<Subject, string> = {
   politics: '政治',
 };
 
+export function getEnglishStrategySpec(id?: EnglishStrategyId): EnglishStrategySpec {
+  return ENGLISH_STRATEGIES.find((s) => s.id === id) ?? ENGLISH_STRATEGIES[0];
+}
+
+export function getPoliticsStrategySpec(id?: PoliticsStrategyId): PoliticsStrategySpec {
+  return POLITICS_STRATEGIES.find((s) => s.id === id) ?? POLITICS_STRATEGIES[0];
+}
+
+export function getSchoolRegionalBias(school: SchoolCutoff): {
+  zone: 'drought' | 'moderate' | 'lenient';
+  zoneLabel: string;
+  eng1Bias: number;
+  politicsBias: number;
+} {
+  const zone = school.grading_zone ?? 'moderate';
+  const eng1Bias =
+    typeof school.eng1_grading_bias === 'number'
+      ? school.eng1_grading_bias
+      : zone === 'drought'
+        ? -4.0
+        : zone === 'lenient'
+          ? 2.2
+          : -0.5;
+  const politicsBias =
+    typeof school.politics_grading_bias === 'number'
+      ? school.politics_grading_bias
+      : zone === 'drought'
+        ? -4.5
+        : zone === 'lenient'
+          ? 2.8
+          : -0.5;
+  const zoneLabel =
+    school.grading_zone_label ??
+    (zone === 'drought' ? '旱区·压分严' : zone === 'lenient' ? '水区·给分松' : '适中区');
+  return { zone, zoneLabel, eng1Bias, politicsBias };
+}
+
+export function getPredictedSchoolCutoff(
+  school: SchoolCutoff,
+  yearDifficulty: ExamYearDifficulty
+): number {
+  if (school.predicted_cutoffs && typeof school.predicted_cutoffs[yearDifficulty] === 'number') {
+    return school.predicted_cutoffs[yearDifficulty];
+  }
+  const base = school.cutoff_model.total_mean;
+  if (yearDifficulty === 'hard') return Math.round(base - 10);
+  if (yearDifficulty === 'easy') return Math.round(base + 8);
+  return Math.round(base);
+}
+
 export function estimateScoresAndWinRate(
   mastery: Record<Subject, number>,
   san: number,
@@ -373,7 +537,8 @@ export function estimateScoresAndWinRate(
   school: SchoolCutoff,
   yearDifficulty: ExamYearDifficulty,
   week: number,
-  chosenRoute: KaoyanRouteDef | null
+  chosenRoute: KaoyanRouteDef | null,
+  politicsStrategyId: PoliticsStrategyId = 'sept_sprint'
 ): {
   subjectMeans: Record<Subject, number>;
   p10: number;
@@ -381,6 +546,8 @@ export function estimateScoresAndWinRate(
   p90: number;
   winRate: number;
   singlePassRates: Record<Subject, number>;
+  predictedCutoff: number;
+  regionalBias: { eng1: number; politics: number; zoneLabel: string };
 } {
   const diffShift = yearDifficulty === 'hard' ? -10 : yearDifficulty === 'easy' ? 7 : 0;
   const stateFactor = 0.88 + (clamp(san, 20, 100) / 100) * 0.08 + (clamp(health, 20, 100) / 100) * 0.05;
@@ -389,9 +556,20 @@ export function estimateScoresAndWinRate(
     : 0;
   const route408Bonus = chosenRoute ? (chosenRoute.gameplay_modifiers.cs408_mult - 1) * 24 : 0;
 
+  const polSpec = getPoliticsStrategySpec(politicsStrategyId);
+  const regional = getSchoolRegionalBias(school);
+
   // Project expected final exam score if continuing from current week's mastery
   const progressRatio = clamp(week / 40, 0.05, 1);
   const projectionBoost = (1 - progressRatio) * 18;
+
+  // Politics starts late in real Kaoyan: before startWeek, project the expected Nov-Dec sprint ramp
+  const polRemainingRamp =
+    week < polSpec.startWeek
+      ? polSpec.lateProjectionBoost
+      : week < polSpec.sprintStartWeek
+        ? polSpec.lateProjectionBoost * ((40 - week) / Math.max(8, 40 - polSpec.startWeek))
+        : (40 - week) * 1.1;
 
   const mathMean = clamp(
     (mastery.math1 + projectionBoost * 0.95) * 1.46 * stateFactor + routeMathBonus + diffShift * 0.55,
@@ -404,14 +582,14 @@ export function estimateScoresAndWinRate(
     142
   );
   const engMean = clamp(
-    (mastery.eng1 + projectionBoost * 0.55) * 0.94 * stateFactor + diffShift * 0.1,
-    35,
-    88
+    (mastery.eng1 + projectionBoost * 0.52) * 0.94 * stateFactor + diffShift * 0.1 + regional.eng1Bias,
+    30,
+    90
   );
   const polMean = clamp(
-    (mastery.politics + projectionBoost * 0.85) * 0.92 * stateFactor,
-    38,
-    84
+    (mastery.politics + polRemainingRamp) * 0.9 * stateFactor + regional.politicsBias,
+    32,
+    86
   );
 
   const p50 = mathMean + cs408Mean + engMean + polMean;
@@ -419,7 +597,7 @@ export function estimateScoresAndWinRate(
   const p10 = clamp(p50 - spread * 1.28, 180, 480);
   const p90 = clamp(p50 + spread * 1.28, 220, 490);
 
-  const cutoff = school.cutoff_model.total_mean;
+  const cutoff = getPredictedSchoolCutoff(school, yearDifficulty);
   const sigma = Math.max(12, school.cutoff_model.total_std + spread * 0.55);
   const z = (p50 - cutoff) / sigma;
   const winRate = clamp(1 / (1 + Math.exp(-1.7 * z)), 0.02, 0.98);
@@ -443,24 +621,101 @@ export function estimateScoresAndWinRate(
     p90: Number(p90.toFixed(1)),
     winRate: Number(winRate.toFixed(3)),
     singlePassRates,
+    predictedCutoff: cutoff,
+    regionalBias: {
+      eng1: regional.eng1Bias,
+      politics: regional.politicsBias,
+      zoneLabel: regional.zoneLabel,
+    },
   };
+}
+
+export interface SchoolAdmissionEvaluation {
+  school: SchoolCutoff;
+  predictedCutoff: number;
+  projectedP50: number;
+  margin: number;
+  winRate: number;
+  eng1Bias: number;
+  politicsBias: number;
+  zoneLabel: string;
+  recommendationTag: '冲刺梦想' | '稳妥匹配' | '保底稳录' | '风险偏高';
+}
+
+export function evaluateSchoolsForCandidate(
+  state: Pick<
+    HumanGameState,
+    'subjectMastery' | 'san' | 'health' | 'yearDifficulty' | 'week' | 'chosenRoute' | 'politicsStrategy'
+  >,
+  schools: SchoolCutoff[]
+): SchoolAdmissionEvaluation[] {
+  return schools.map((sc) => {
+    const est = estimateScoresAndWinRate(
+      state.subjectMastery,
+      state.san,
+      state.health,
+      sc,
+      state.yearDifficulty,
+      Math.min(40, state.week),
+      state.chosenRoute,
+      state.politicsStrategy
+    );
+    const margin = Number((est.p50 - est.predictedCutoff).toFixed(1));
+    const recommendationTag: SchoolAdmissionEvaluation['recommendationTag'] =
+      est.winRate >= 0.72
+        ? '保底稳录'
+        : est.winRate >= 0.48
+          ? '稳妥匹配'
+          : est.winRate >= 0.28
+            ? '冲刺梦想'
+            : '风险偏高';
+    return {
+      school: sc,
+      predictedCutoff: est.predictedCutoff,
+      projectedP50: est.p50,
+      margin,
+      winRate: est.winRate,
+      eng1Bias: est.regionalBias.eng1,
+      politicsBias: est.regionalBias.politics,
+      zoneLabel: est.regionalBias.zoneLabel,
+      recommendationTag,
+    };
+  });
 }
 
 export function createNewHumanGame(params: {
   school: SchoolCutoff;
   yearDifficulty: ExamYearDifficulty;
   backgroundId: HumanBackgroundId;
+  englishStrategy?: EnglishStrategyId;
+  politicsStrategy?: PoliticsStrategyId;
   seed?: number;
+  playedBy?: 'human' | 'ai' | 'hybrid';
 }): HumanGameState {
   const bg =
     HUMAN_BACKGROUNDS.find((b) => b.id === params.backgroundId) ?? HUMAN_BACKGROUNDS[0];
+  const engStrat = getEnglishStrategySpec(params.englishStrategy ?? 'app_vocab_first');
+  const polStrat = getPoliticsStrategySpec(params.politicsStrategy ?? 'sept_sprint');
   const seed = params.seed ?? Math.floor(Date.now() % 100000);
+  const modePrefix = params.playedBy === 'ai' ? 'ai_live' : 'human';
+  const startingMastery: Record<Subject, number> = {
+    ...bg.startingMastery,
+    eng1: clamp(bg.startingMastery.eng1 + engStrat.startingBonus, 10, 92),
+    // Politics starts dormant in March until its launch window
+    politics: Math.min(bg.startingMastery.politics, 16),
+  };
+
   const state: HumanGameState = {
-    runId: `human_${params.school.school_id}_${seed}`,
+    runId: `${modePrefix}_${params.school.school_id}_${seed}`,
     seed,
+    dreamSchool: params.school,
     school: params.school,
+    registeredSchoolLocked: false,
     yearDifficulty: params.yearDifficulty,
     backgroundId: bg.id,
+    englishStrategy: engStrat.id,
+    politicsStrategy: polStrat.id,
+    playedBy: params.playedBy ?? 'human',
     week: 1,
     phase: 'onboarding_event',
     chosenRoute: null,
@@ -469,13 +724,14 @@ export function createNewHumanGame(params: {
     fatigue: 10,
     hoursCumulative: 0,
     unlockedCards: 4,
-    subjectMastery: { ...bg.startingMastery },
+    subjectMastery: startingMastery,
     triggeredEventIds: [],
     lastEventWeek: 0,
     activeEvent: FIXED_ONBOARDING_EVENTS[1],
     activeStudyCards: [],
     activeExam: null,
     lastFeedback: null,
+    lastAiDecision: null,
     weeksHistory: [],
     finalExam: null,
   };
@@ -486,6 +742,9 @@ export function createNewHumanGame(params: {
 function generateStudyCardsForWeek(state: HumanGameState): HumanStudyCard[] {
   const act = actForWeek(state.week);
   const route = state.chosenRoute;
+  const engSpec = getEnglishStrategySpec(state.englishStrategy);
+  const polSpec = getPoliticsStrategySpec(state.politicsStrategy);
+
   const mathMult = route
     ? (route.gameplay_modifiers.math_depth_mult + route.gameplay_modifiers.math_prof_mult) / 2
     : 1;
@@ -494,75 +753,144 @@ function generateStudyCardsForWeek(state: HumanGameState): HumanStudyCard[] {
   const sanDrainMult = route ? route.gameplay_modifiers.san_drain_mult : 1;
   const healthDrainMult = route ? route.gameplay_modifiers.health_drain_mult : 1;
 
-  // Identify weakest core subject
-  const coreSubjects: Subject[] =
-    state.week >= 25
-      ? ['math1', 'cs408', 'eng1', 'politics']
-      : ['math1', 'cs408', 'eng1'];
+  const politicsActive = state.week >= polSpec.startWeek;
+  const politicsSprint = state.week >= polSpec.sprintStartWeek;
+  const englishActiveBlock = state.week >= engSpec.readingStartWeek;
+  const passiveVocabGain = engSpec.passiveWeeklyVocabGain;
+
+  // Build active primary subjects according to realistic Kaoyan pacing:
+  // Politics is NOT scheduled before polSpec.startWeek; English is passive APP-vocab before engSpec.readingStartWeek.
+  const coreSubjects: Subject[] = ['math1', 'cs408'];
+  if (englishActiveBlock) coreSubjects.push('eng1');
+  if (politicsActive) coreSubjects.push('politics');
+
   const sortedByWeakest = [...coreSubjects].sort(
     (a, b) => state.subjectMastery[a] - state.subjectMastery[b]
   );
   const weakest = sortedByWeakest[0];
-  const second = sortedByWeakest[1] ?? 'cs408';
+  const second = sortedByWeakest[1] ?? (weakest === 'math1' ? 'cs408' : 'math1');
 
   const stageLabel =
     act === 'act1_foundation' ? '基础夯实' : act === 'act2_reinforcement' ? '强化攻坚' : '冲刺提分';
 
-  const card1Gain = Number(
-    (
-      (weakest === 'math1' ? 4.2 * mathMult : weakest === 'cs408' ? 4.4 * csMult : 3.8 * epMult) *
-      (state.san < 50 ? 0.85 : 1)
-    ).toFixed(1)
+  const gainForSubject = (subj: Subject, base: number) => {
+    let mult = 1;
+    if (subj === 'math1') mult = mathMult;
+    else if (subj === 'cs408') mult = csMult;
+    else if (subj === 'eng1') mult = epMult * engSpec.cardGainMult;
+    else if (subj === 'politics') mult = epMult * (politicsSprint ? polSpec.sprintGainMult : 1.15);
+    return Number((base * mult * (state.san < 50 ? 0.85 : 1)).toFixed(1));
+  };
+
+  const card1Gain = gainForSubject(
+    weakest,
+    weakest === 'math1' ? 4.3 : weakest === 'cs408' ? 4.5 : weakest === 'politics' ? 4.4 : 3.7
   );
   const card1San = Math.round(-5 * sanDrainMult);
   const card1Health = Math.round(-4 * healthDrainMult);
 
-  const card2GainMain = Number(
-    (
-      (second === 'math1' ? 3.5 * mathMult : second === 'cs408' ? 3.6 * csMult : 3.2 * epMult) *
-      (state.san < 50 ? 0.88 : 1)
-    ).toFixed(1)
+  // Side subject for Card 2:
+  // - In late sprint (politicsSprint): pair with 肖八/肖四政治冲刺
+  // - If politics just launched (politicsActive): pair with 政治强化选择题
+  // - Otherwise before summer: if APP-vocab mode, pair with Math/408 + passive APP背词; if intensive_reading, pair with 英语真题精读
+  let sideSubj: Subject;
+  let card2Title: string;
+  let card2Headline: string;
+  let card2GainSide: number;
+
+  if (politicsSprint) {
+    sideSubj = 'politics';
+    card2GainSide = gainForSubject('politics', 4.0);
+    card2Title = `${SUBJECT_NAMES[second]} + 肖八肖四政治冲刺`;
+    card2Headline = `稳住${SUBJECT_NAMES[second]}套卷节奏，晚间集中背诵肖四主观题与腿姐技巧`;
+  } else if (politicsActive) {
+    sideSubj = 'politics';
+    card2GainSide = gainForSubject('politics', 3.0);
+    card2Title = `${SUBJECT_NAMES[second]} + 政治强化选择题`;
+    card2Headline = `白天推进${SUBJECT_NAMES[second]}，晚间开启政治选择题刷题（${polSpec.shortLabel}）`;
+  } else if (!englishActiveBlock && state.englishStrategy === 'app_vocab_first') {
+    sideSubj = 'eng1';
+    card2GainSide = Number((passiveVocabGain + 0.8).toFixed(1));
+    card2Title = `${SUBJECT_NAMES[second]}推进 + 碎片APP背单词`;
+    card2Headline = `把整块时间全留给${SUBJECT_NAMES[second]}，通勤睡前用单词软件保持词汇手感`;
+  } else {
+    sideSubj = 'eng1';
+    card2GainSide = gainForSubject('eng1', 2.4);
+    card2Title = `${SUBJECT_NAMES[second]} + 英语一真题精读`;
+    card2Headline = `双线推进${SUBJECT_NAMES[second]}与英语阅读长难句，兼顾大旱区英语得分底盘`;
+  }
+
+  const card2GainMain = gainForSubject(
+    second,
+    second === 'math1' ? 3.6 : second === 'cs408' ? 3.7 : 3.2
   );
-  const card2GainSide = Number(
-    ((act === 'act3_sprint' ? 3.6 : 2.1) * epMult).toFixed(1)
-  );
-  const sideSubj: Subject = act === 'act3_sprint' ? 'politics' : 'eng1';
 
   const needRecovery = state.san < 65 || state.health < 70;
   const restSanGain = needRecovery ? 14 : 9;
   const restHealthGain = needRecovery ? 12 : 8;
 
+  // Card 1 also preserves passive APP vocab gain if eng1 isn't the primary subject
+  const card1Delta: Partial<Record<Subject, number>> = {
+    [weakest]: card1Gain,
+    [second]: 0.8,
+  };
+  if (weakest !== 'eng1' && second !== 'eng1' && passiveVocabGain > 0) {
+    card1Delta.eng1 = passiveVocabGain;
+  }
+
+  const card1Badges: HumanStudyCard['effectBadges'] = [
+    { text: `${SUBJECT_NAMES[weakest]} +${card1Gain}`, tone: 'pos' },
+  ];
+  if (card1Delta.eng1 && weakest !== 'eng1') {
+    card1Badges.push({ text: `APP背词 +${card1Delta.eng1}`, tone: 'neutral' });
+  }
+  card1Badges.push(
+    { text: `SAN ${card1San}`, tone: 'neg' },
+    { text: `健康 ${card1Health}`, tone: 'neg' }
+  );
+
+  const restDelta: Partial<Record<Subject, number>> = {
+    math1: 1.1,
+    cs408: 1.1,
+    eng1: Number((0.6 + passiveVocabGain * 0.5).toFixed(1)),
+  };
+  if (politicsActive) {
+    restDelta.politics = politicsSprint ? 1.8 : 1.0;
+  }
+
   const cards: HumanStudyCard[] = [
     {
       id: `w${state.week}_deep_${weakest}`,
       slotIndex: 0,
-      title: `${SUBJECT_NAMES[weakest]} · ${stageLabel}重仓`,
-      shortTag: '主科攻坚',
+      title:
+        weakest === 'politics' && politicsSprint
+          ? '政治冲刺 · 肖四主观题背诵与时政押题'
+          : `${SUBJECT_NAMES[weakest]} · ${stageLabel}重仓`,
+      shortTag: weakest === 'politics' && politicsSprint ? '考前政治冲刺' : '主科攻坚',
       subject: weakest,
-      headline: `本周重兵投入${SUBJECT_NAMES[weakest]}核心考点与闭卷刷题`,
-      summary: `当前${SUBJECT_NAMES[weakest]}掌握度 ${Math.round(state.subjectMastery[weakest])}%，趁势啃下高频压轴块。`,
+      headline:
+        weakest === 'politics' && politicsSprint
+          ? '进入考前政治黄金窗口，集中背诵肖四大题并复盘肖八错题'
+          : `本周重兵投入${SUBJECT_NAMES[weakest]}核心考点与闭卷刷题`,
+      summary: `当前${SUBJECT_NAMES[weakest]}掌握度 ${Math.round(state.subjectMastery[weakest])}%${!politicsActive ? '（政治尚未启动，工时集中主科）' : ''}。`,
       effects: {
-        subjectDelta: { [weakest]: card1Gain, [second]: 0.8 },
+        subjectDelta: card1Delta,
         sanDelta: card1San,
         healthDelta: card1Health,
         fatigueDelta: 6,
         hours: 52,
         unlockDelta: 2,
       },
-      effectBadges: [
-        { text: `${SUBJECT_NAMES[weakest]} +${card1Gain}`, tone: 'pos' },
-        { text: `SAN ${card1San}`, tone: 'neg' },
-        { text: `健康 ${card1Health}`, tone: 'neg' },
-      ],
+      effectBadges: card1Badges,
     },
     {
       id: `w${state.week}_balanced_${second}`,
       slotIndex: 1,
-      title: `${SUBJECT_NAMES[second]} + ${SUBJECT_NAMES[sideSubj]}双线推进`,
-      shortTag: '均衡推进',
+      title: card2Title,
+      shortTag: politicsSprint ? '冲刺双线' : '均衡推进',
       subject: second,
-      headline: `稳步推进${SUBJECT_NAMES[second]}题集，同步保住${SUBJECT_NAMES[sideSubj]}日常手感`,
-      summary: `控制疲劳不过载，兼顾公共课与专业课的边际收益。`,
+      headline: card2Headline,
+      summary: `控制疲劳不过载，贴合「${engSpec.shortLabel} / ${polSpec.shortLabel}」真实节奏。`,
       effects: {
         subjectDelta: { [second]: card2GainMain, [sideSubj]: card2GainSide },
         sanDelta: Math.round(-2 * sanDrainMult),
@@ -585,10 +913,10 @@ function generateStudyCardsForWeek(state: HumanGameState): HumanStudyCard[] {
       subject: 'rest',
       headline: needRecovery
         ? '立刻减负休息并跑步调整，显著回复心态(SAN)与健康，压低负面事件风险'
-        : '抽出一整天休整锻炼，其余时间专做错题本复盘巩固记忆',
+        : '抽出一整天休整锻炼，其余时间专做错题本复盘并保持背单词不断签',
       summary: `学时略减，但能回复 SAN +${restSanGain}、健康 +${restHealthGain}，防止后续刷出崩盘事件。`,
       effects: {
-        subjectDelta: { math1: 1.1, cs408: 1.1, eng1: 0.9, politics: 0.8 },
+        subjectDelta: restDelta,
         sanDelta: restSanGain,
         healthDelta: restHealthGain,
         fatigueDelta: -12,
@@ -598,7 +926,7 @@ function generateStudyCardsForWeek(state: HumanGameState): HumanStudyCard[] {
       effectBadges: [
         { text: `SAN +${restSanGain}`, tone: 'pos' },
         { text: `健康 +${restHealthGain}`, tone: 'pos' },
-        { text: '全科复盘 +1', tone: 'neutral' },
+        { text: politicsActive ? '四科复盘' : '主科复盘+背词', tone: 'neutral' },
       ],
     },
   ];
@@ -646,7 +974,8 @@ function runAutoSimulatedExam(state: HumanGameState, isFinal: boolean): HumanExa
     state.school,
     state.yearDifficulty,
     isFinal ? 40 : state.week,
-    state.chosenRoute
+    state.chosenRoute,
+    state.politicsStrategy
   );
 
   // Add realistic exam-day variance (higher variance when SAN or Health is low)
@@ -668,18 +997,18 @@ function runAutoSimulatedExam(state: HumanGameState, isFinal: boolean): HumanExa
   );
   const engScore = clamp(
     Number((est.subjectMeans.eng1 * stageCap + jitter(37, 4)).toFixed(1)),
-    28,
+    24,
     SUBJECT_MAX_SCORES.eng1
   );
   const polScore = clamp(
     Number((est.subjectMeans.politics * stageCap + jitter(53, 4.5)).toFixed(1)),
-    30,
+    26,
     SUBJECT_MAX_SCORES.politics
   );
 
   const totalScore = Number((mathScore + cs408Score + engScore + polScore).toFixed(1));
   const singleCutoffs = state.school.cutoff_model.single_cutoffs;
-  const targetCutoff = state.school.cutoff_model.total_mean;
+  const targetCutoff = est.predictedCutoff;
 
   const passedSingleCutoffs =
     mathScore >= singleCutoffs.math1 &&
@@ -706,13 +1035,15 @@ function runAutoSimulatedExam(state: HumanGameState, isFinal: boolean): HumanExa
         : -6;
   const healthDelta = isFinal ? 0 : -3;
 
+  const biasSummary = `${est.regionalBias.zoneLabel}（英一 ${est.regionalBias.eng1 >= 0 ? '+' : ''}${est.regionalBias.eng1.toFixed(1)} / 政治 ${est.regionalBias.politics >= 0 ? '+' : ''}${est.regionalBias.politics.toFixed(1)}）`;
+
   const diagnosis = isFinal
     ? admitted
-      ? `总分 ${totalScore.toFixed(1)} 稳过 ${state.school.school_name} 复试线（${targetCutoff.toFixed(0)}），四科单科线全过！`
+      ? `总分 ${totalScore.toFixed(1)} 稳过 ${state.school.school_name} 当年预测复试线（${targetCutoff.toFixed(0)}），四科单科线全过！已计入${biasSummary}。`
       : !passedSingleCutoffs
-        ? `总分 ${totalScore.toFixed(1)}，但单科存在短板（最弱科：${SUBJECT_NAMES[weakestSubject]}），未能通过单科线。`
-        : `总分 ${totalScore.toFixed(1)} 距离 ${state.school.school_name} 均线（${targetCutoff.toFixed(0)}）尚差 ${(targetCutoff - totalScore).toFixed(1)} 分。`
-    : `自动阅卷完成：本阶段最薄弱科目为「${SUBJECT_NAMES[weakestSubject]}」，建议下阶段优先补齐该科核心考点。`;
+        ? `总分 ${totalScore.toFixed(1)}，但单科存在短板（最弱科：${SUBJECT_NAMES[weakestSubject]}），未能通过单科线（已计入${biasSummary}）。`
+        : `总分 ${totalScore.toFixed(1)} 距离 ${state.school.school_name} 预测线（${targetCutoff.toFixed(0)}）尚差 ${(targetCutoff - totalScore).toFixed(1)} 分（已计入${biasSummary}）。`
+    : `自动阅卷完成：本阶段最薄弱科目为「${SUBJECT_NAMES[weakestSubject]}」${state.week === 28 ? '，下周进入 10 月研招网正式报名定校！' : '，建议下阶段优先补齐该科核心考点。'}`;
 
   return {
     week: isFinal ? 41 : state.week,
@@ -752,7 +1083,8 @@ function recordWeekHistory(
     state.school,
     state.yearDifficulty,
     state.week,
-    state.chosenRoute
+    state.chosenRoute,
+    state.politicsStrategy
   );
   return {
     week: state.week,
@@ -795,6 +1127,16 @@ function recordWeekHistory(
   };
 }
 
+function resolvePlayedBy(
+  prev: HumanGameState['playedBy'],
+  usedAi: boolean
+): 'human' | 'ai' | 'hybrid' {
+  if (usedAi) {
+    return prev === 'human' ? 'hybrid' : (prev ?? 'ai');
+  }
+  return prev === 'ai' ? 'hybrid' : (prev ?? 'human');
+}
+
 function advanceToNextWeek(
   next: HumanGameState,
   eventsCatalog: RandomEventDef[]
@@ -812,6 +1154,7 @@ function advanceToNextWeek(
       finalExam,
     };
     saveHumanGame(done);
+    archiveHumanRun(done);
     return done;
   }
 
@@ -834,6 +1177,13 @@ function advanceToNextWeek(
   // Fixed W3 route selection
   if (nextWeek === 3) {
     updated.phase = 'route_selection';
+    saveHumanGame(updated);
+    return updated;
+  }
+
+  // Fixed W29 Official October School Registration (10月研招网正式报名定校)
+  if (nextWeek === OFFICIAL_REGISTRATION_WEEK && !updated.registeredSchoolLocked) {
+    updated.phase = 'school_registration';
     saveHumanGame(updated);
     return updated;
   }
@@ -874,10 +1224,82 @@ function advanceToNextWeek(
   return updated;
 }
 
+export function applyHumanSchoolRegistration(
+  state: HumanGameState,
+  selectedSchool: SchoolCutoff,
+  eventsCatalog: RandomEventDef[],
+  aiDecision?: Omit<AiDecisionRecord, 'week' | 'choiceTitle'>
+): HumanGameState {
+  const keptDream = selectedSchool.school_id === state.dreamSchool.school_id;
+  const bias = getSchoolRegionalBias(selectedSchool);
+  const cutoff = getPredictedSchoolCutoff(selectedSchool, state.yearDifficulty);
+  const sanDelta = keptDream ? 3 : 5;
+  const san = clamp(state.san + sanDelta, 15, 100);
+
+  const feedback = keptDream
+    ? `10月研招网正式锁定梦想院校「${selectedSchool.school_name}」（预测线 ${cutoff} · ${bias.zoneLabel}）`
+    : `10月正式报名务实改报「${selectedSchool.school_name}」（原梦想：${state.dreamSchool.school_name} · 预测线 ${cutoff} · ${bias.zoneLabel}）`;
+
+  const eventRec: WeekEventRecord = {
+    event_id: 'evt_w29_official_school_registration',
+    title: '10月研招网正式报名 · 最终报考院校锁定',
+    act: 'act2_reinforcement',
+    period_id: 'p5_oct_reg_past_papers',
+    period_label: '10月中旬 · 正式报名定校（固定）',
+    calendar_month: '10月中旬',
+    event_tier: 'milestone',
+    description: `结合十月摸底成绩、区域压分尺度（${bias.zoneLabel}）与院校分数线预测，最终确定初试志愿。`,
+    choice_id: selectedSchool.school_id,
+    choice_label: `正式报考：${selectedSchool.school_name}`,
+    choice_description: feedback,
+    san_delta: sanDelta,
+    effect_summary: feedback,
+  };
+
+  const aiRecord: AiDecisionRecord | null = aiDecision
+    ? {
+        week: state.week,
+        choiceTitle: `正式报考 ${selectedSchool.school_name}`,
+        reason: aiDecision.reason,
+        source: aiDecision.source,
+        modelLabel: aiDecision.modelLabel,
+        fallbackNote: aiDecision.fallbackNote,
+      }
+    : null;
+
+  const monologue = aiRecord ? `【AI定校理由】${aiRecord.reason}` : feedback;
+
+  const nextState: HumanGameState = {
+    ...state,
+    playedBy: resolvePlayedBy(state.playedBy, Boolean(aiRecord)),
+    school: selectedSchool,
+    registeredSchoolLocked: true,
+    san,
+    hoursCumulative: state.hoursCumulative + 42,
+    triggeredEventIds: [...state.triggeredEventIds, 'evt_w29_official_school_registration'],
+    lastEventWeek: state.week,
+    lastFeedback: feedback,
+    lastAiDecision: aiRecord,
+  };
+
+  const weekRec = recordWeekHistory(
+    nextState,
+    42,
+    monologue,
+    eventRec,
+    'random_event',
+    `正式报名:${selectedSchool.school_name}`
+  );
+  nextState.weeksHistory = [...state.weeksHistory, weekRec];
+
+  return advanceToNextWeek(nextState, eventsCatalog);
+}
+
 export function applyHumanEventChoice(
   state: HumanGameState,
   choice: EventChoiceDef,
-  eventsCatalog: RandomEventDef[]
+  eventsCatalog: RandomEventDef[],
+  aiDecision?: Omit<AiDecisionRecord, 'week' | 'choiceTitle'>
 ): HumanGameState {
   const ev = state.activeEvent;
   if (!ev) return state;
@@ -938,8 +1360,24 @@ export function applyHumanEventChoice(
     effect_summary: feedbackParts.join(' · '),
   };
 
+  const aiRecord: AiDecisionRecord | null = aiDecision
+    ? {
+        week: state.week,
+        choiceTitle: choice.label,
+        reason: aiDecision.reason,
+        source: aiDecision.source,
+        modelLabel: aiDecision.modelLabel,
+        fallbackNote: aiDecision.fallbackNote,
+      }
+    : null;
+
+  const monologue = aiRecord
+    ? `【AI决策理由】${aiRecord.reason}（${feedbackParts.join(' · ')}）`
+    : `W${state.week} 事件抉择：${feedbackParts.join(' · ')}`;
+
   const nextState: HumanGameState = {
     ...state,
+    playedBy: resolvePlayedBy(state.playedBy, Boolean(aiRecord)),
     san,
     health,
     fatigue,
@@ -949,12 +1387,13 @@ export function applyHumanEventChoice(
     triggeredEventIds: [...state.triggeredEventIds, ev.event_id],
     lastEventWeek: state.week,
     lastFeedback: feedbackParts.join(' · '),
+    lastAiDecision: aiRecord,
   };
 
   const weekRec = recordWeekHistory(
     nextState,
     hours,
-    `W${state.week} 事件抉择：${feedbackParts.join(' · ')}`,
+    monologue,
     eventRec,
     'random_event',
     `${ev.title}:${choice.label}`
@@ -967,7 +1406,8 @@ export function applyHumanEventChoice(
 export function applyHumanRouteSelection(
   state: HumanGameState,
   route: KaoyanRouteDef,
-  eventsCatalog: RandomEventDef[]
+  eventsCatalog: RandomEventDef[],
+  aiDecision?: Omit<AiDecisionRecord, 'week' | 'choiceTitle'>
 ): HumanGameState {
   const san = clamp(state.san + 5, 15, 100);
   const health = clamp(state.health + 2, 20, 100);
@@ -992,8 +1432,24 @@ export function applyHumanRouteSelection(
     effect_summary: feedback,
   };
 
+  const aiRecord: AiDecisionRecord | null = aiDecision
+    ? {
+        week: state.week,
+        choiceTitle: route.name,
+        reason: aiDecision.reason,
+        source: aiDecision.source,
+        modelLabel: aiDecision.modelLabel,
+        fallbackNote: aiDecision.fallbackNote,
+      }
+    : null;
+
+  const monologue = aiRecord
+    ? `【AI定轨理由】${aiRecord.reason}`
+    : feedback;
+
   const nextState: HumanGameState = {
     ...state,
+    playedBy: resolvePlayedBy(state.playedBy, Boolean(aiRecord)),
     chosenRoute: route,
     san,
     health,
@@ -1003,12 +1459,13 @@ export function applyHumanRouteSelection(
     triggeredEventIds: [...state.triggeredEventIds, 'evt_onboard_w3_route_choice'],
     lastEventWeek: state.week,
     lastFeedback: feedback,
+    lastAiDecision: aiRecord,
   };
 
   const weekRec = recordWeekHistory(
     nextState,
     46,
-    feedback,
+    monologue,
     eventRec,
     'route_switch',
     `定轨:${route.name}`
@@ -1021,7 +1478,8 @@ export function applyHumanRouteSelection(
 export function applyHumanStudyCard(
   state: HumanGameState,
   card: HumanStudyCard,
-  eventsCatalog: RandomEventDef[]
+  eventsCatalog: RandomEventDef[],
+  aiDecision?: Omit<AiDecisionRecord, 'week' | 'choiceTitle'>
 ): HumanGameState {
   const nextMastery = { ...state.subjectMastery };
   (['math1', 'cs408', 'eng1', 'politics'] as Subject[]).forEach((s) => {
@@ -1036,8 +1494,24 @@ export function applyHumanStudyCard(
   const fatigue = clamp(state.fatigue + card.effects.fatigueDelta, 0, 100);
   const feedback = `W${state.week} 执行「${card.title}」· ${card.effectBadges.map((b) => b.text).join(' · ')}`;
 
+  const aiRecord: AiDecisionRecord | null = aiDecision
+    ? {
+        week: state.week,
+        choiceTitle: card.title,
+        reason: aiDecision.reason,
+        source: aiDecision.source,
+        modelLabel: aiDecision.modelLabel,
+        fallbackNote: aiDecision.fallbackNote,
+      }
+    : null;
+
+  const monologue = aiRecord
+    ? `【AI决策理由】${aiRecord.reason}（${card.title}）`
+    : feedback;
+
   const nextState: HumanGameState = {
     ...state,
+    playedBy: resolvePlayedBy(state.playedBy, Boolean(aiRecord)),
     san,
     health,
     fatigue,
@@ -1045,12 +1519,13 @@ export function applyHumanStudyCard(
     unlockedCards: Math.min(78, state.unlockedCards + card.effects.unlockDelta),
     subjectMastery: nextMastery,
     lastFeedback: feedback,
+    lastAiDecision: aiRecord,
   };
 
   const weekRec = recordWeekHistory(
     nextState,
     card.effects.hours,
-    feedback,
+    monologue,
     null,
     card.subject === 'rest' ? 'rest_recover' : 'learn_new',
     card.title
@@ -1062,7 +1537,8 @@ export function applyHumanStudyCard(
 
 export function acknowledgeHumanMockExam(
   state: HumanGameState,
-  eventsCatalog: RandomEventDef[]
+  eventsCatalog: RandomEventDef[],
+  aiDecision?: Omit<AiDecisionRecord, 'week' | 'choiceTitle'>
 ): HumanGameState {
   const exam = state.activeExam;
   if (!exam || exam.isFinal) return state;
@@ -1074,9 +1550,22 @@ export function acknowledgeHumanMockExam(
   nextMastery[exam.weakestSubject] = clamp(nextMastery[exam.weakestSubject] + 2.2, 5, 99);
 
   const feedback = `${exam.title} 自动阅卷 ${exam.totalScore.toFixed(1)} 分 · 最弱科 ${SUBJECT_NAMES[exam.weakestSubject]} 复盘 +2.2`;
+  const aiRecord: AiDecisionRecord | null = aiDecision
+    ? {
+        week: state.week,
+        choiceTitle: exam.title,
+        reason: aiDecision.reason,
+        source: aiDecision.source,
+        modelLabel: aiDecision.modelLabel,
+        fallbackNote: aiDecision.fallbackNote,
+      }
+    : null;
+
+  const monologue = aiRecord ? `【AI复盘】${aiRecord.reason}` : feedback;
 
   const nextState: HumanGameState = {
     ...state,
+    playedBy: resolvePlayedBy(state.playedBy, Boolean(aiRecord)),
     san,
     health,
     fatigue: clamp(state.fatigue + 4, 0, 100),
@@ -1084,12 +1573,13 @@ export function acknowledgeHumanMockExam(
     unlockedCards: Math.min(78, state.unlockedCards + 1),
     subjectMastery: nextMastery,
     lastFeedback: feedback,
+    lastAiDecision: aiRecord,
   };
 
   const weekRec = recordWeekHistory(
     nextState,
     44,
-    feedback,
+    monologue,
     null,
     'mini_mock',
     `${exam.title} (${exam.totalScore.toFixed(1)}分)`
@@ -1101,7 +1591,7 @@ export function acknowledgeHumanMockExam(
 
 /**
  * Project a HumanGameState into a CompactRunLog so SpireTopHud, LinearProgressMapView,
- * WinRateChartPopover, and BattleReportView work natively with the human player's run.
+ * WinRateChartPopover, WeekDecisionModal, and BattleReportView work natively for full replay.
  */
 export function buildHumanRunLog(state: HumanGameState): CompactRunLog {
   const est = estimateScoresAndWinRate(
@@ -1111,7 +1601,8 @@ export function buildHumanRunLog(state: HumanGameState): CompactRunLog {
     state.school,
     state.yearDifficulty,
     Math.min(40, state.week),
-    state.chosenRoute
+    state.chosenRoute,
+    state.politicsStrategy
   );
 
   const currentLiveWeek: WeekRunRecord = {
@@ -1134,7 +1625,9 @@ export function buildHumanRunLog(state: HumanGameState): CompactRunLog {
     actions: [],
     route_switch: null,
     event: null,
-    monologue: state.lastFeedback ?? '正在推进本周备考决策...',
+    monologue: state.lastAiDecision
+      ? `【AI决策理由】${state.lastAiDecision.reason}`
+      : (state.lastFeedback ?? '正在推进本周备考决策...'),
     node_states: {},
     mock_exam: null,
     monte_carlo: {
@@ -1159,7 +1652,7 @@ export function buildHumanRunLog(state: HumanGameState): CompactRunLog {
   const emptyTrace = (subject: Subject) => ({
     exam_id: `human_final_${subject}`,
     subject,
-    archetype: 'human',
+    archetype: state.playedBy === 'ai' ? 'ai_live' : 'human',
     seed: state.seed,
     duration_minutes: 180,
     total_max_score: SUBJECT_MAX_SCORES[subject],
@@ -1171,13 +1664,20 @@ export function buildHumanRunLog(state: HumanGameState): CompactRunLog {
     attempts: [],
   });
 
+  const actorTag =
+    state.playedBy === 'ai'
+      ? 'AI代打'
+      : state.playedBy === 'hybrid'
+        ? '人机协作'
+        : '人类玩家';
+
   return {
     schema_version: '0.5.0',
     run_id: state.runId,
     profile_id: state.chosenRoute?.route_id ?? 'human_player',
     profile_name: state.chosenRoute
-      ? `玩家 · ${state.chosenRoute.short_label}`
-      : '人类玩家 · 待定轨',
+      ? `${actorTag} · ${state.chosenRoute.short_label}`
+      : `${actorTag} · 待定轨`,
     archetype: 'steady',
     initial_math1_route: state.chosenRoute?.math1_base_route ?? 'red',
     target_school_id: state.school.school_id,
@@ -1190,7 +1690,7 @@ export function buildHumanRunLog(state: HumanGameState): CompactRunLog {
       subject_scores: finalSnap?.subjectScores ?? est.subjectMeans,
       total_score: finalSnap?.totalScore ?? est.p50,
       single_cutoffs: state.school.cutoff_model.single_cutoffs,
-      target_total_cutoff: state.school.cutoff_model.total_mean,
+      target_total_cutoff: est.predictedCutoff,
       passed_single_cutoffs: finalSnap?.passedSingleCutoffs ?? false,
       admitted: finalSnap?.admitted ?? false,
       math1_trace: emptyTrace('math1'),
@@ -1210,7 +1710,87 @@ export function buildHumanRunLog(state: HumanGameState): CompactRunLog {
       final_cs408_score: finalSnap?.subjectScores.cs408 ?? est.subjectMeans.cs408,
       pre_exam_win_rate: est.winRate,
       admitted: finalSnap?.admitted ?? false,
-      highlights: state.lastFeedback ? [state.lastFeedback] : [],
+      highlights: state.weeksHistory
+        .filter((w) => w.event || w.monologue.includes('【AI'))
+        .slice(-6)
+        .map((w) => `W${w.week}: ${w.monologue}`),
     },
   };
+}
+
+// ---------------------------------------------------------------------------
+// Local Run Replay Archive (Every Human / AI Run Saved for Full 40-Week Replay)
+// ---------------------------------------------------------------------------
+
+export interface ArchivedRunEntry {
+  runId: string;
+  savedAt: string;
+  playedBy: 'human' | 'ai' | 'hybrid';
+  schoolName: string;
+  routeName: string;
+  weeksCompleted: number;
+  isFinished: boolean;
+  totalScore: number;
+  admitted: boolean;
+  runLog: CompactRunLog;
+}
+
+const ARCHIVE_STORAGE_KEY = 'spire_11408_run_archive_v1';
+const MAX_ARCHIVED_RUNS = 15;
+
+export function loadArchivedRuns(): ArchivedRunEntry[] {
+  try {
+    const raw = window.localStorage.getItem(ARCHIVE_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as ArchivedRunEntry[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function archiveHumanRun(state: HumanGameState): ArchivedRunEntry {
+  const runLog = buildHumanRunLog(state);
+  const entry: ArchivedRunEntry = {
+    runId: state.runId,
+    savedAt: new Date().toISOString(),
+    playedBy: state.playedBy ?? 'human',
+    schoolName: state.school.school_name,
+    routeName: state.chosenRoute?.name ?? '尚未定轨',
+    weeksCompleted: Math.min(40, state.weeksHistory.length),
+    isFinished: state.week > 40,
+    totalScore: runLog.final_exam.total_score,
+    admitted: runLog.final_exam.admitted,
+    runLog,
+  };
+  try {
+    const existing = loadArchivedRuns().filter((item) => item.runId !== entry.runId);
+    const updated = [entry, ...existing].slice(0, MAX_ARCHIVED_RUNS);
+    window.localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(updated));
+  } catch {
+    // Ignore storage quota errors
+  }
+  return entry;
+}
+
+export function deleteArchivedRun(runId: string): ArchivedRunEntry[] {
+  const updated = loadArchivedRuns().filter((item) => item.runId !== runId);
+  try {
+    window.localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(updated));
+  } catch {
+    // ignore
+  }
+  return updated;
+}
+
+export function downloadRunLogJson(runLog: CompactRunLog): void {
+  const blob = new Blob([JSON.stringify(runLog, null, 2)], {
+    type: 'application/json;charset=utf-8',
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${runLog.run_id}.run_log.json`;
+  a.click();
+  URL.revokeObjectURL(url);
 }

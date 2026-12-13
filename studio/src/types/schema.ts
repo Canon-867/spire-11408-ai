@@ -468,10 +468,24 @@ export interface SchoolCutoffModel {
   single_cutoffs: Record<Subject, number>;
 }
 
+export type GradingZone = 'drought' | 'moderate' | 'lenient';
+
 export interface SchoolCutoff {
   school_id: string;
   school_name: string;
   tier: string;
+  cs_rank?: number;
+  discipline_grade?: string;
+  province?: string;
+  region_area?: 'A区' | 'B区' | string;
+  grading_zone?: GradingZone;
+  grading_zone_label?: string;
+  eng1_grading_bias?: number;
+  politics_grading_bias?: number;
+  competition_note?: string;
+  trend_tag?: string;
+  reexam_ratio?: string;
+  predicted_cutoffs?: Record<ExamYearDifficulty, number>;
   history: SchoolHistoryEntry[];
   cutoff_model: SchoolCutoffModel;
 }

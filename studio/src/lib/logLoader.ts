@@ -787,6 +787,14 @@ export async function loadFullKnowledgeCards(
 }
 
 export async function loadSchools985(): Promise<SchoolCutoff[]> {
+  const ranked = await fetchJsonSafe<SchoolCutoff[] | { schools: SchoolCutoff[] }>(
+    '/data/schools/schools_11408_ranking.json'
+  );
+  if (Array.isArray(ranked) && ranked.length > 0) return ranked;
+  if (ranked && !Array.isArray(ranked) && Array.isArray(ranked.schools) && ranked.schools.length > 0) {
+    return ranked.schools;
+  }
+
   const raw = await fetchJsonSafe<SchoolCutoff[] | { schools: SchoolCutoff[] }>(
     '/data/schools/schools_985.json'
   );

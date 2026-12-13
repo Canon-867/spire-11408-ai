@@ -1,0 +1,1518 @@
+{
+  "schema_version": "0.6.0",
+  "updated_note": "基于近三年计算机 11408 复试实录趋势与区域主客观题阅卷尺度整理的 24 所院校排名与分数线预测",
+  "schools": [
+    {
+      "school_id": "pku_cs_11408",
+      "school_name": "北京大学（计算机学院 / 11408）",
+      "tier": "C9",
+      "cs_rank": 1,
+      "discipline_grade": "A+",
+      "province": "北京",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "北京·大旱区",
+      "eng1_grading_bias": -4.5,
+      "politics_grading_bias": -5.0,
+      "competition_note": "顶尖高分云集，统考名额紧凑，数一与408容错极低，复试机试与科研深度权重高",
+      "trend_tag": "顶尖高位稳盘",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 396,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 90,
+            "cs408": 90
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 390,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 90,
+            "cs408": 90
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 394,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 90,
+            "cs408": 90
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 393,
+        "total_std": 8.5,
+        "single_cutoffs": {
+          "politics": 55,
+          "eng1": 55,
+          "math1": 90,
+          "cs408": 90
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 393,
+        "hard": 381,
+        "easy": 403
+      }
+    },
+    {
+      "school_id": "zju_cs_11408",
+      "school_name": "浙江大学（计算机科学与技术 / 11408）",
+      "tier": "C9",
+      "cs_rank": 2,
+      "discipline_grade": "A+",
+      "province": "浙江",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "浙江·传统旱区",
+      "eng1_grading_bias": -4.0,
+      "politics_grading_bias": -4.2,
+      "competition_note": "408老牌大户，统招体量在顶校中相对友好，复试PAT机试区分度强且看重初试硬实力",
+      "trend_tag": "大招生稳高位",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 374,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 370,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 372,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 372,
+        "total_std": 8.5,
+        "single_cutoffs": {
+          "politics": 55,
+          "eng1": 55,
+          "math1": 85,
+          "cs408": 85
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 372,
+        "hard": 360,
+        "easy": 382
+      }
+    },
+    {
+      "school_id": "sjtu_cs_11408",
+      "school_name": "上海交通大学（计算机科学与技术 / 11408）",
+      "tier": "C9",
+      "cs_rank": 3,
+      "discipline_grade": "A",
+      "province": "上海",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "上海·大旱区",
+      "eng1_grading_bias": -4.5,
+      "politics_grading_bias": -5.2,
+      "competition_note": "沪上工科顶流，数一与408单科90分门槛严苛，上海主观题给分偏紧但初试高分含金量足",
+      "trend_tag": "沪上头部高门槛",
+      "reexam_ratio": "1:1.25",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 378,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 90,
+            "cs408": 90
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 375,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 90,
+            "cs408": 90
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 372,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 90,
+            "cs408": 90
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 375,
+        "total_std": 8.5,
+        "single_cutoffs": {
+          "politics": 55,
+          "eng1": 55,
+          "math1": 90,
+          "cs408": 90
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 375,
+        "hard": 363,
+        "easy": 385
+      }
+    },
+    {
+      "school_id": "nju_cs_11408",
+      "school_name": "南京大学（计算机科学与技术 / 11408）",
+      "tier": "C9",
+      "cs_rank": 4,
+      "discipline_grade": "A",
+      "province": "江苏",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "江苏·偏旱区",
+      "eng1_grading_bias": -3.5,
+      "politics_grading_bias": -3.8,
+      "competition_note": "人工智能与系统软件底蕴深厚，近年全面拥抱408后竞争透明，复试机试与算法能力要求突出",
+      "trend_tag": "AI强校稳中有降",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 368,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 365,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 362,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 365,
+        "total_std": 8.5,
+        "single_cutoffs": {
+          "politics": 55,
+          "eng1": 55,
+          "math1": 85,
+          "cs408": 85
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 365,
+        "hard": 353,
+        "easy": 375
+      }
+    },
+    {
+      "school_id": "buaa_cs_11408",
+      "school_name": "北京航空航天大学（计算机科学与技术 / 11408）",
+      "tier": "强985",
+      "cs_rank": 5,
+      "discipline_grade": "A",
+      "province": "北京",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "北京·大旱区",
+      "eng1_grading_bias": -4.5,
+      "politics_grading_bias": -5.0,
+      "competition_note": "京区计算机传统强校，软件与系统方向就业极佳，复试上机偏重C/C++工程实现与边界细节",
+      "trend_tag": "京区硬核稳盘",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 358,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 85
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 356,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 85
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 354,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 85
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 356,
+        "total_std": 8.0,
+        "single_cutoffs": {
+          "politics": 50,
+          "eng1": 50,
+          "math1": 80,
+          "cs408": 85
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 356,
+        "hard": 345,
+        "easy": 366
+      }
+    },
+    {
+      "school_id": "hit_cs_11408",
+      "school_name": "哈尔滨工业大学（计算学部 / 11408）",
+      "tier": "C9",
+      "cs_rank": 6,
+      "discipline_grade": "A",
+      "province": "黑龙江",
+      "region_area": "A区",
+      "grading_zone": "moderate",
+      "grading_zone_label": "黑龙江·适中偏松",
+      "eng1_grading_bias": 0.5,
+      "politics_grading_bias": 0.5,
+      "competition_note": "国防七子与C9双重光环，计算学部实力雄厚，校本部统考分数线相对深圳校区更具性价比",
+      "trend_tag": "工科王牌口碑稳",
+      "reexam_ratio": "1:1.25",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 356,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 352,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 350,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 353,
+        "total_std": 8.0,
+        "single_cutoffs": {
+          "politics": 50,
+          "eng1": 50,
+          "math1": 80,
+          "cs408": 80
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 353,
+        "hard": 342,
+        "easy": 363
+      }
+    },
+    {
+      "school_id": "hust_cs_11408",
+      "school_name": "华中科技大学（计算机科学与技术 / 11408）",
+      "tier": "强985",
+      "cs_rank": 7,
+      "discipline_grade": "A",
+      "province": "湖北",
+      "region_area": "A区",
+      "grading_zone": "moderate",
+      "grading_zone_label": "湖北·适中偏严",
+      "eng1_grading_bias": -1.2,
+      "politics_grading_bias": -1.0,
+      "competition_note": "华中计算机龙头，系统结构与存储方向享誉业界，复试保护一志愿且初试区分度清晰",
+      "trend_tag": "统考大户稳盘",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 350,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 348,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 346,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 348,
+        "total_std": 8.0,
+        "single_cutoffs": {
+          "politics": 50,
+          "eng1": 50,
+          "math1": 80,
+          "cs408": 80
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 348,
+        "hard": 337,
+        "easy": 358
+      }
+    },
+    {
+      "school_id": "uestc_cs_11408",
+      "school_name": "电子科技大学（计算机科学与工程学院 / 11408）",
+      "tier": "强985",
+      "cs_rank": 8,
+      "discipline_grade": "A",
+      "province": "四川",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "四川·西南旱区",
+      "eng1_grading_bias": -3.8,
+      "politics_grading_bias": -4.0,
+      "competition_note": "两电一邮985标杆，改考408后生源质量持续走高，互联网与硬科技大厂校招认可度极强",
+      "trend_tag": "行业认可度飙升",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 352,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 349,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 346,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 349,
+        "total_std": 8.0,
+        "single_cutoffs": {
+          "politics": 50,
+          "eng1": 50,
+          "math1": 80,
+          "cs408": 80
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 349,
+        "hard": 338,
+        "easy": 359
+      }
+    },
+    {
+      "school_id": "fdu_cs_11408",
+      "school_name": "复旦大学（计算机科学与技术 / 11408）",
+      "tier": "C9",
+      "cs_rank": 9,
+      "discipline_grade": "B+",
+      "province": "上海",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "上海·大旱区",
+      "eng1_grading_bias": -4.5,
+      "politics_grading_bias": -5.2,
+      "competition_note": "华五名校光环叠加上海区位优势，NLP与大模型研究强劲，复试机试偏重算法题与现场编码",
+      "trend_tag": "沪上名校机试硬",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 370,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 368,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 366,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 368,
+        "total_std": 8.5,
+        "single_cutoffs": {
+          "politics": 55,
+          "eng1": 55,
+          "math1": 85,
+          "cs408": 85
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 368,
+        "hard": 356,
+        "easy": 378
+      }
+    },
+    {
+      "school_id": "ustc_cs_11408",
+      "school_name": "中国科学技术大学（计算机科学与技术 / 11408）",
+      "tier": "C9",
+      "cs_rank": 10,
+      "discipline_grade": "A-",
+      "province": "安徽",
+      "region_area": "A区",
+      "grading_zone": "moderate",
+      "grading_zone_label": "安徽·适中区",
+      "eng1_grading_bias": -0.6,
+      "politics_grading_bias": -0.8,
+      "competition_note": "华五科研强校，复试极度公平且不歧视本科出身，对数一基础和计算机底层功底要求高",
+      "trend_tag": "科研强校稳高位",
+      "reexam_ratio": "1:1.25",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 365,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 362,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 359,
+          "single_cutoffs": {
+            "politics": 55,
+            "eng1": 55,
+            "math1": 85,
+            "cs408": 85
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 362,
+        "total_std": 8.0,
+        "single_cutoffs": {
+          "politics": 55,
+          "eng1": 55,
+          "math1": 85,
+          "cs408": 85
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 362,
+        "hard": 351,
+        "easy": 372
+      }
+    },
+    {
+      "school_id": "xjtu_cs_11408",
+      "school_name": "西安交通大学（计算机科学与技术学院 / 11408）",
+      "tier": "C9",
+      "cs_rank": 11,
+      "discipline_grade": "A-",
+      "province": "陕西",
+      "region_area": "A区",
+      "grading_zone": "moderate",
+      "grading_zone_label": "陕西·适中区",
+      "eng1_grading_bias": -0.8,
+      "politics_grading_bias": -0.6,
+      "competition_note": "西北C9工科强校，创新港算力与科研资源充沛，近两年报考热度回升但整体门槛较华五温和",
+      "trend_tag": "C9门槛亲民稳盘",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 354,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 350,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 348,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 351,
+        "total_std": 8.0,
+        "single_cutoffs": {
+          "politics": 50,
+          "eng1": 50,
+          "math1": 80,
+          "cs408": 80
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 351,
+        "hard": 340,
+        "easy": 360
+      }
+    },
+    {
+      "school_id": "whu_cs_11408",
+      "school_name": "武汉大学（计算机科学与技术 / 11408）",
+      "tier": "中上985",
+      "cs_rank": 12,
+      "discipline_grade": "A-",
+      "province": "湖北",
+      "region_area": "A区",
+      "grading_zone": "moderate",
+      "grading_zone_label": "湖北·适中偏严",
+      "eng1_grading_bias": -1.2,
+      "politics_grading_bias": -1.0,
+      "competition_note": "综合名校牌子响亮，408统招规模可观，复试注重新算法与专业英语口语综合表现",
+      "trend_tag": "名气大复试均衡",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 346,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 344,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 342,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 344,
+        "total_std": 7.5,
+        "single_cutoffs": {
+          "politics": 50,
+          "eng1": 50,
+          "math1": 80,
+          "cs408": 80
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 344,
+        "hard": 334,
+        "easy": 353
+      }
+    },
+    {
+      "school_id": "tongji_cs_11408",
+      "school_name": "同济大学（电子与信息工程学院 / 11408）",
+      "tier": "中上985",
+      "cs_rank": 13,
+      "discipline_grade": "A-",
+      "province": "上海",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "上海·大旱区",
+      "eng1_grading_bias": -4.5,
+      "politics_grading_bias": -5.2,
+      "competition_note": "上海985高热度选择，智能网联与人工智能方向就业面广，公共课压分下需靠数一和408拉分",
+      "trend_tag": "区位热门压分明显",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 358,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 354,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 350,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 354,
+        "total_std": 8.0,
+        "single_cutoffs": {
+          "politics": 50,
+          "eng1": 50,
+          "math1": 80,
+          "cs408": 80
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 354,
+        "hard": 343,
+        "easy": 364
+      }
+    },
+    {
+      "school_id": "bit_cs_11408",
+      "school_name": "北京理工大学（计算机学院 / 11408）",
+      "tier": "强985",
+      "cs_rank": 14,
+      "discipline_grade": "A-",
+      "province": "北京",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "北京·大旱区",
+      "eng1_grading_bias": -4.5,
+      "politics_grading_bias": -5.0,
+      "competition_note": "京区国防七子强校，视觉计算与智能系统特色突出，近年分数线稳中略降但复试上机考察严格",
+      "trend_tag": "京区工科热度高",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 356,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 352,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 348,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 352,
+        "total_std": 8.0,
+        "single_cutoffs": {
+          "politics": 50,
+          "eng1": 50,
+          "math1": 80,
+          "cs408": 80
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 352,
+        "hard": 341,
+        "easy": 362
+      }
+    },
+    {
+      "school_id": "seu_cs_11408",
+      "school_name": "东南大学（计算机科学与工程学院 / 11408）",
+      "tier": "强985",
+      "cs_rank": 15,
+      "discipline_grade": "B+",
+      "province": "江苏",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "江苏·偏旱区",
+      "eng1_grading_bias": -3.5,
+      "politics_grading_bias": -3.8,
+      "competition_note": "长三角ICT与芯片/系统研发就业王牌，专业课统考408透明公平，复试重视工程项目经历",
+      "trend_tag": "长三角就业王牌",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 350,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 347,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 344,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 347,
+        "total_std": 8.0,
+        "single_cutoffs": {
+          "politics": 50,
+          "eng1": 50,
+          "math1": 80,
+          "cs408": 80
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 347,
+        "hard": 336,
+        "easy": 356
+      }
+    },
+    {
+      "school_id": "sysu_cs_11408",
+      "school_name": "中山大学（计算机学院 / 11408）",
+      "tier": "强985",
+      "cs_rank": 16,
+      "discipline_grade": "B+",
+      "province": "广东",
+      "region_area": "A区",
+      "grading_zone": "moderate",
+      "grading_zone_label": "广东·适中区",
+      "eng1_grading_bias": -0.5,
+      "politics_grading_bias": -0.5,
+      "competition_note": "华南综合第一校，依托国家超算广州中心科研条件优越，复试差额略高需兼顾笔面试",
+      "trend_tag": "华南顶流超算强",
+      "reexam_ratio": "1:1.4",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 352,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 348,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 345,
+          "single_cutoffs": {
+            "politics": 50,
+            "eng1": 50,
+            "math1": 80,
+            "cs408": 80
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 348,
+        "total_std": 8.0,
+        "single_cutoffs": {
+          "politics": 50,
+          "eng1": 50,
+          "math1": 80,
+          "cs408": 80
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 348,
+        "hard": 337,
+        "easy": 357
+      }
+    },
+    {
+      "school_id": "csu_cs_11408",
+      "school_name": "中南大学（计算机科学与技术 / 11408）",
+      "tier": "中档985",
+      "cs_rank": 17,
+      "discipline_grade": "A-",
+      "province": "湖南",
+      "region_area": "A区",
+      "grading_zone": "moderate",
+      "grading_zone_label": "湖南·适中区",
+      "eng1_grading_bias": -1.0,
+      "politics_grading_bias": -0.8,
+      "competition_note": "A-学科底子扎实且复试线友好，一志愿保护力度好，是稳中求进冲击985的常青选项",
+      "trend_tag": "学科扎实性价比高",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 338,
+          "single_cutoffs": {
+            "politics": 48,
+            "eng1": 48,
+            "math1": 75,
+            "cs408": 75
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 336,
+          "single_cutoffs": {
+            "politics": 48,
+            "eng1": 48,
+            "math1": 75,
+            "cs408": 75
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 334,
+          "single_cutoffs": {
+            "politics": 48,
+            "eng1": 48,
+            "math1": 75,
+            "cs408": 75
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 336,
+        "total_std": 7.5,
+        "single_cutoffs": {
+          "politics": 48,
+          "eng1": 48,
+          "math1": 75,
+          "cs408": 75
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 336,
+        "hard": 326,
+        "easy": 345
+      }
+    },
+    {
+      "school_id": "jlu_cs_11408",
+      "school_name": "吉林大学（计算机科学与技术学院 / 11408）",
+      "tier": "高性价比985",
+      "cs_rank": 18,
+      "discipline_grade": "A-",
+      "province": "吉林",
+      "region_area": "A区",
+      "grading_zone": "lenient",
+      "grading_zone_label": "吉林·东北水区",
+      "eng1_grading_bias": 2.0,
+      "politics_grading_bias": 2.5,
+      "competition_note": "老牌A-计算机强校，统招名额充足叠加东北公共课给分友好，双非逆袭985代表校",
+      "trend_tag": "老牌A-高性价比",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 334,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 70,
+            "cs408": 75
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 330,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 70,
+            "cs408": 75
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 328,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 70,
+            "cs408": 75
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 331,
+        "total_std": 7.5,
+        "single_cutoffs": {
+          "politics": 45,
+          "eng1": 45,
+          "math1": 70,
+          "cs408": 75
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 331,
+        "hard": 322,
+        "easy": 340
+      }
+    },
+    {
+      "school_id": "xidian_cs_11408",
+      "school_name": "西安电子科技大学（计算机科学与技术学院 / 11408）",
+      "tier": "顶尖211",
+      "cs_rank": 19,
+      "discipline_grade": "A-",
+      "province": "陕西",
+      "region_area": "A区",
+      "grading_zone": "moderate",
+      "grading_zone_label": "陕西·适中区",
+      "eng1_grading_bias": -0.8,
+      "politics_grading_bias": -0.6,
+      "competition_note": "两电一邮核心成员，计算机与网安行业认可度比肩中上985，复试机试与编码能力导向鲜明",
+      "trend_tag": "两电一邮就业顶配",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 338,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 70,
+            "cs408": 75
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 335,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 70,
+            "cs408": 75
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 332,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 70,
+            "cs408": 75
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 335,
+        "total_std": 7.5,
+        "single_cutoffs": {
+          "politics": 45,
+          "eng1": 45,
+          "math1": 70,
+          "cs408": 75
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 335,
+        "hard": 325,
+        "easy": 344
+      }
+    },
+    {
+      "school_id": "scu_cs_11408",
+      "school_name": "四川大学（计算机科学与技术 / 11408）",
+      "tier": "稳妥985",
+      "cs_rank": 20,
+      "discipline_grade": "B+",
+      "province": "四川",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "四川·西南旱区",
+      "eng1_grading_bias": -3.8,
+      "politics_grading_bias": -4.0,
+      "competition_note": "西南综合名校，医学影像与图形视觉交叉特色突出，统考分数线在中档985中较为平稳",
+      "trend_tag": "西南稳妥985",
+      "reexam_ratio": "1:1.35",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 330,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 70,
+            "cs408": 75
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 328,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 70,
+            "cs408": 75
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 326,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 70,
+            "cs408": 75
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 328,
+        "total_std": 7.5,
+        "single_cutoffs": {
+          "politics": 45,
+          "eng1": 45,
+          "math1": 70,
+          "cs408": 75
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 328,
+        "hard": 319,
+        "easy": 337
+      }
+    },
+    {
+      "school_id": "xmu_cs_11408",
+      "school_name": "厦门大学（信息学院 / 11408）",
+      "tier": "中档985",
+      "cs_rank": 21,
+      "discipline_grade": "B+",
+      "province": "福建",
+      "region_area": "A区",
+      "grading_zone": "moderate",
+      "grading_zone_label": "福建·适中区",
+      "eng1_grading_bias": -0.4,
+      "politics_grading_bias": -0.5,
+      "competition_note": "东南沿海高口碑985，多媒体与计算机视觉方向实力不俗，报考热度常年稳定且不压分",
+      "trend_tag": "海滨名校热度稳",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 336,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 75,
+            "cs408": 75
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 332,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 75,
+            "cs408": 75
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 330,
+          "single_cutoffs": {
+            "politics": 45,
+            "eng1": 45,
+            "math1": 75,
+            "cs408": 75
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 333,
+        "total_std": 7.5,
+        "single_cutoffs": {
+          "politics": 45,
+          "eng1": 45,
+          "math1": 75,
+          "cs408": 75
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 333,
+        "hard": 323,
+        "easy": 342
+      }
+    },
+    {
+      "school_id": "lzu_cs_11408",
+      "school_name": "兰州大学（信息科学与工程学院 / 11408）",
+      "tier": "高性价比985",
+      "cs_rank": 22,
+      "discipline_grade": "B",
+      "province": "甘肃",
+      "region_area": "B区",
+      "grading_zone": "lenient",
+      "grading_zone_label": "甘肃·西北水区",
+      "eng1_grading_bias": 2.8,
+      "politics_grading_bias": 3.2,
+      "competition_note": "全国唯一B区985自划线名校，公共课主观题给分宽松，低分段求稳拿985学位的典型高性价比之选",
+      "trend_tag": "B区水区985低洼",
+      "reexam_ratio": "1:1.25",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 312,
+          "single_cutoffs": {
+            "politics": 42,
+            "eng1": 42,
+            "math1": 65,
+            "cs408": 70
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 310,
+          "single_cutoffs": {
+            "politics": 42,
+            "eng1": 42,
+            "math1": 65,
+            "cs408": 70
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 308,
+          "single_cutoffs": {
+            "politics": 42,
+            "eng1": 42,
+            "math1": 65,
+            "cs408": 70
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 310,
+        "total_std": 7.0,
+        "single_cutoffs": {
+          "politics": 42,
+          "eng1": 42,
+          "math1": 65,
+          "cs408": 70
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 310,
+        "hard": 301,
+        "easy": 318
+      }
+    },
+    {
+      "school_id": "hdu_cs_11408",
+      "school_name": "杭州电子科技大学（计算机学院 / 11408）",
+      "tier": "双非强校",
+      "cs_rank": 23,
+      "discipline_grade": "B+",
+      "province": "浙江",
+      "region_area": "A区",
+      "grading_zone": "drought",
+      "grading_zone_label": "浙江·传统旱区",
+      "eng1_grading_bias": -4.0,
+      "politics_grading_bias": -4.2,
+      "competition_note": "杭州互联网大厂校招名校，B+学科实力超越不少211，虽处浙江旱区但初试过线性价比突出",
+      "trend_tag": "互联网校招王牌",
+      "reexam_ratio": "1:1.3",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 324,
+          "single_cutoffs": {
+            "politics": 40,
+            "eng1": 40,
+            "math1": 60,
+            "cs408": 65
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 320,
+          "single_cutoffs": {
+            "politics": 40,
+            "eng1": 40,
+            "math1": 60,
+            "cs408": 65
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 318,
+          "single_cutoffs": {
+            "politics": 40,
+            "eng1": 40,
+            "math1": 60,
+            "cs408": 65
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 321,
+        "total_std": 7.5,
+        "single_cutoffs": {
+          "politics": 40,
+          "eng1": 40,
+          "math1": 60,
+          "cs408": 65
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 321,
+        "hard": 312,
+        "easy": 330
+      }
+    },
+    {
+      "school_id": "szu_cs_11408",
+      "school_name": "深圳大学（计算机与软件学院 / 11408）",
+      "tier": "热门双非",
+      "cs_rank": 24,
+      "discipline_grade": "B",
+      "province": "广东",
+      "region_area": "A区",
+      "grading_zone": "moderate",
+      "grading_zone_label": "广东·适中区",
+      "eng1_grading_bias": -0.5,
+      "politics_grading_bias": -0.5,
+      "competition_note": "地处粤海街道核心科技圈，实习与大厂内推机会极多，经费充足但近年跨考扎堆需防内卷",
+      "trend_tag": "大湾区热门高薪区",
+      "reexam_ratio": "1:1.35",
+      "history": [
+        {
+          "year": 2023,
+          "total_cutoff": 326,
+          "single_cutoffs": {
+            "politics": 40,
+            "eng1": 40,
+            "math1": 60,
+            "cs408": 65
+          }
+        },
+        {
+          "year": 2024,
+          "total_cutoff": 322,
+          "single_cutoffs": {
+            "politics": 40,
+            "eng1": 40,
+            "math1": 60,
+            "cs408": 65
+          }
+        },
+        {
+          "year": 2025,
+          "total_cutoff": 320,
+          "single_cutoffs": {
+            "politics": 40,
+            "eng1": 40,
+            "math1": 60,
+            "cs408": 65
+          }
+        }
+      ],
+      "cutoff_model": {
+        "total_mean": 323,
+        "total_std": 7.5,
+        "single_cutoffs": {
+          "politics": 40,
+          "eng1": 40,
+          "math1": 60,
+          "cs408": 65
+        }
+      },
+      "predicted_cutoffs": {
+        "normal": 323,
+        "hard": 314,
+        "easy": 332
+      }
+    }
+  ]
+}

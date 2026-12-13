@@ -1,31 +1,51 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BookOpen,
+  Bot,
+  Building2,
   Compass,
+  History,
   Play,
   RotateCcw,
   Settings,
+  SlidersHorizontal,
   Sparkles,
   Tv,
 } from 'lucide-react';
+import { AI_PERSONA_META, type AiAgentConfig } from '../../lib/aiAutoPlayer';
 import {
+  ENGLISH_STRATEGIES,
+  getPredictedSchoolCutoff,
+  getSchoolRegionalBias,
   HUMAN_BACKGROUNDS,
+  POLITICS_STRATEGIES,
+  type ArchivedRunEntry,
+  type EnglishStrategyId,
   type HumanBackgroundId,
   type HumanGameState,
+  type PoliticsStrategyId,
 } from '../../lib/humanGameEngine';
 import type { ExamYearDifficulty, SchoolCutoff } from '../../types/schema';
+import type { CodexTabId } from '../codex/CodexModal';
 
 export interface StartScreenProps {
   schools: SchoolCutoff[];
   savedHumanGame: HumanGameState | null;
+  archivedRuns?: ArchivedRunEntry[];
+  aiConfig?: AiAgentConfig;
   onStartNewHumanGame: (params: {
     school: SchoolCutoff;
     yearDifficulty: ExamYearDifficulty;
     backgroundId: HumanBackgroundId;
+    englishStrategy: EnglishStrategyId;
+    politicsStrategy: PoliticsStrategyId;
+    startWithAiAutoPlay?: boolean;
   }) => void;
   onContinueHumanGame: () => void;
+  onReplayArchivedRun?: (entry: ArchivedRunEntry) => void;
   onEnterAiStudio: () => void;
-  onOpenCodex: (tab: 'events' | 'routes' | 'resources') => void;
+  onOpenCodex: (tab: CodexTabId) => void;
+  onOpenAiConfig?: () => void;
   onOpenSettings: () => void;
 }
 
@@ -35,31 +55,55 @@ const DIFFICULTY_OPTIONS: Array<{
   desc: string;
 }> = [
   { id: 'normal', label: '奇数年 · 常规', desc: '难度均衡，贴近多数年份命题' },
-  { id: 'hard', label: '偶数年 · 硬核', desc: '数一/408偏难，压轴与计算坑多' },
-  { id: 'easy', label: '偏易年 · 友好', desc: '基础题占比高，高分线水涨船高' },
+  { id: 'hard', label: '偶数年 · 硬核', desc: '数一/408偏难，线略降但压轴狠' },
+  { id: 'easy', label: '偏易年 · 友好', desc: '基础题占比高，复试线水涨船高' },
 ];
 
 export const StartScreen: React.FC<StartScreenProps> = ({
   schools,
   savedHumanGame,
+  archivedRuns = [],
+  aiConfig,
   onStartNewHumanGame,
   onContinueHumanGame,
+  onReplayArchivedRun,
   onEnterAiStudio,
   onOpenCodex,
+  onOpenAiConfig,
   onOpenSettings,
 }) => {
   const [selectedSchoolId, setSelectedSchoolId] = useState<string>(
-    schools[0]?.school_id ?? 'zju_cs'
+    schools.find((s) => s.school_id === 'zju_cs_11408')?.school_id ??
+      schools[0]?.school_id ??
+      'zju_cs_11408'
   );
   const [yearDifficulty, setYearDifficulty] = useState<ExamYearDifficulty>('normal');
   const [backgroundId, setBackgroundId] = useState<HumanBackgroundId>('cs_steady');
+  const [englishStrategy, setEnglishStrategy] = useState<EnglishStrategyId>('app_vocab_first');
+  const [politicsStrategy, setPoliticsStrategy] = useState<PoliticsStrategyId>('sept_sprint');
+
+  useEffect(() => {
+    if (schools.length > 0 && !schools.some((s) => s.school_id === selectedSchoolId)) {
+      const preferred =
+        schools.find((s) => s.school_id === 'zju_cs_11408') ?? schools[0];
+      setSelectedSchoolId(preferred.school_id);
+    }
+  }, [schools, selectedSchoolId]);
 
   const selectedSchool =
     schools.find((s) => s.school_id === selectedSchoolId) ?? schools[0];
 
+  const selectedBias = selectedSchool ? getSchoolRegionalBias(selectedSchool) : null;
+
+  const aiBadgeLabel = aiConfig
+    ? aiConfig.provider === 'openai_compatible'
+      ? `大模型 · ${aiConfig.model || 'API'}`
+      : `内置AI · ${AI_PERSONA_META[aiConfig.persona].label}`
+    : '内置策略 AI';
+
   return (
     <div
-      className="absolute inset-0 z-40 flex items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-[#0d0a08]/88 via-[#0d0a08]/78 to-[#0d0a08]/92 backdrop-blur-[3px] overflow-y-auto"
+      className="absolute inset-0 z-40 flex items-center justify-center p-3 sm:p-5 bg-gradient-to-b from-[#0d0a08]/88 via-[#0d0a08]/78 to-[#0d0a08]/92 backdrop-blur-[3px] overflow-y-auto"
       role="region"
       aria-label="SPIRE-11408 开始界面"
     >
@@ -74,9 +118,9 @@ export const StartScreen: React.FC<StartScreenProps> = ({
         <Settings className="w-5 h-5" />
       </button>
 
-      <div className="w-full max-w-[960px] space-y-5 my-auto">
+      <div className="w-full max-w-[1000px] space-y-3.5 my-auto">
         {/* Title Banner */}
-        <div className="text-center space-y-2">
+        <div className="text-center space-y-1">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1a140e]/90 border border-[#d4aa5c]/40 text-[#d4aa5c] text-xs font-mono tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>SPIRE-11408 · 40周计算机考研冲刺模拟</span>
@@ -85,22 +129,22 @@ export const StartScreen: React.FC<StartScreenProps> = ({
             考研 11408 · 尖塔书桌
           </h1>
           <p className="text-xs sm:text-sm text-[#f3ede2]/75 max-w-2xl mx-auto">
-            从三月考研信息搜集与学长学姐流派定轨出发，历经 40 周三选一决策、真实时期随机事件与全自动阶段模考，直面十二月 11408 初试。
+            真实还原 11408 节奏：前期APP背词与主科攻坚、9–10月起冲刺政治、10月正式报名按旱区/水区压分与实力最终定校，支持 AI 真实代打与全流程回放。
           </p>
         </div>
 
         {/* Two Main Mode Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-          {/* Primary: Human Playable Mode (3 cols) */}
-          <div className="lg:col-span-3 spire-panel rounded-xl p-5 border-[#d4aa5c]/55 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between gap-2 border-b border-[#d4aa5c]/20 pb-3">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-3.5">
+          {/* Primary: Playable Mode (Human or Real AI Auto-Play) (3 cols) */}
+          <div className="lg:col-span-3 spire-panel rounded-xl p-4 sm:p-5 border-[#d4aa5c]/55 space-y-3 shadow-2xl">
+            <div className="flex items-center justify-between gap-2 border-b border-[#d4aa5c]/20 pb-2 flex-wrap">
               <div>
-                <h2 className="text-lg font-bold text-[#d4aa5c] flex items-center gap-2">
+                <h2 className="text-base sm:text-lg font-bold text-[#d4aa5c] flex items-center gap-2">
                   <Play className="w-4 h-4 fill-[#d4aa5c]" />
-                  <span>人类玩家模式（亲自决策）</span>
+                  <span>人类玩家模式（支持随时切换 AI 代打）</span>
                 </h2>
-                <p className="text-xs text-[#f3ede2]/70 mt-0.5">
-                  每周三选一推进备考 · 开局固定搜集情报并选定流派 · 模考与初试全自动阅卷
+                <p className="text-[11px] text-[#f3ede2]/70 mt-0.5">
+                  3月设梦想校 · W3定流派 · W29十月正式报名定校 · 模考与初试全自动阅卷
                 </p>
               </div>
               {savedHumanGame && (
@@ -117,32 +161,51 @@ export const StartScreen: React.FC<StartScreenProps> = ({
               )}
             </div>
 
-            {/* Target School Selector */}
-            <div className="space-y-1.5">
-              <label
-                htmlFor="start-school-select"
-                className="block text-xs font-semibold text-[#d4aa5c]/90"
-              >
-                目标 985 院校（影响复试总分线与四科单科线）
-              </label>
+            {/* Initial Dream School Selector */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="start-school-select"
+                  className="text-xs font-semibold text-[#d4aa5c]/90"
+                >
+                  初始梦想院校（10月 W29 正式报名时可改报最终志愿）
+                </label>
+                {selectedBias && (
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded border font-mono ${
+                      selectedBias.zone === 'drought'
+                        ? 'bg-red-950/65 text-red-200 border-red-500/40'
+                        : selectedBias.zone === 'lenient'
+                          ? 'bg-emerald-950/65 text-emerald-200 border-emerald-500/40'
+                          : 'bg-stone-900 text-[#f3ede2]/80 border-[#d4aa5c]/25'
+                    }`}
+                  >
+                    {selectedBias.zoneLabel} · 英{selectedBias.eng1Bias >= 0 ? '+' : ''}
+                    {selectedBias.eng1Bias} / 政{selectedBias.politicsBias >= 0 ? '+' : ''}
+                    {selectedBias.politicsBias}
+                  </span>
+                )}
+              </div>
               <select
                 id="start-school-select"
                 value={selectedSchool?.school_id ?? ''}
                 onChange={(e) => setSelectedSchoolId(e.target.value)}
-                className="w-full bg-[#15110d] border border-[#d4aa5c]/35 rounded-lg px-3 py-2 text-xs text-[#f3ede2] outline-none focus:border-[#d4aa5c]"
+                className="w-full bg-[#15110d] border border-[#d4aa5c]/35 rounded-lg px-3 py-1.5 text-xs text-[#f3ede2] outline-none focus:border-[#d4aa5c]"
               >
-                {schools.map((s) => (
-                  <option key={s.school_id} value={s.school_id}>
-                    {s.school_name} · 均线 {s.cutoff_model.total_mean} 分（数一{' '}
-                    {s.cutoff_model.single_cutoffs.math1} / 408{' '}
-                    {s.cutoff_model.single_cutoffs.cs408}）
-                  </option>
-                ))}
+                {schools.map((s) => {
+                  const bias = getSchoolRegionalBias(s);
+                  const pred = getPredictedSchoolCutoff(s, yearDifficulty);
+                  return (
+                    <option key={s.school_id} value={s.school_id}>
+                      #{s.cs_rank ?? '-'} {s.school_name} [{s.tier} · {bias.zoneLabel}] · 预测线 {pred} 分
+                    </option>
+                  );
+                })}
               </select>
             </div>
 
             {/* Candidate Background */}
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <div className="text-xs font-semibold text-[#d4aa5c]/90">考生开局底盘</div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {HUMAN_BACKGROUNDS.map((bg) => {
@@ -152,18 +215,15 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                       key={bg.id}
                       type="button"
                       onClick={() => setBackgroundId(bg.id)}
-                      className={`text-left p-2.5 rounded-lg border transition-all ${
+                      className={`text-left p-2 rounded-lg border transition-all ${
                         active
                           ? 'bg-[#d4aa5c]/18 border-[#d4aa5c] text-[#f3ede2]'
                           : 'bg-[#15110d]/80 border-[#d4aa5c]/20 text-[#f3ede2]/75 hover:border-[#d4aa5c]/45'
                       }`}
                     >
                       <div className="text-xs font-bold text-[#d4aa5c]">{bg.name}</div>
-                      <div className="text-[11px] text-[#f3ede2]/70 mt-1 leading-snug">
+                      <div className="text-[10px] text-[#f3ede2]/70 mt-0.5 leading-snug">
                         {bg.tagline}
-                      </div>
-                      <div className="mt-1.5 text-[10px] font-mono text-[#f3ede2]/60">
-                        SAN {bg.startingSan} · 健康 {bg.startingHealth}
                       </div>
                     </button>
                   );
@@ -171,8 +231,59 @@ export const StartScreen: React.FC<StartScreenProps> = ({
               </div>
             </div>
 
+            {/* English & Politics Realistic Pacing Strategies */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="space-y-1">
+                <label
+                  htmlFor="start-eng-strategy"
+                  className="block text-xs font-semibold text-[#d4aa5c]/90"
+                >
+                  英语一备考策略
+                </label>
+                <select
+                  id="start-eng-strategy"
+                  value={englishStrategy}
+                  onChange={(e) => setEnglishStrategy(e.target.value as EnglishStrategyId)}
+                  className="w-full bg-[#15110d] border border-[#d4aa5c]/30 rounded-lg px-2.5 py-1.5 text-xs text-[#f3ede2] outline-none focus:border-[#d4aa5c]"
+                >
+                  {ENGLISH_STRATEGIES.map((st) => (
+                    <option key={st.id} value={st.id}>
+                      {st.name}
+                    </option>
+                  ))}
+                </select>
+                <div className="text-[10px] text-[#f3ede2]/65 leading-snug">
+                  {ENGLISH_STRATEGIES.find((s) => s.id === englishStrategy)?.tagline}
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label
+                  htmlFor="start-pol-strategy"
+                  className="block text-xs font-semibold text-[#d4aa5c]/90"
+                >
+                  政治启动时机（现实多为后期冲刺）
+                </label>
+                <select
+                  id="start-pol-strategy"
+                  value={politicsStrategy}
+                  onChange={(e) => setPoliticsStrategy(e.target.value as PoliticsStrategyId)}
+                  className="w-full bg-[#15110d] border border-[#d4aa5c]/30 rounded-lg px-2.5 py-1.5 text-xs text-[#f3ede2] outline-none focus:border-[#d4aa5c]"
+                >
+                  {POLITICS_STRATEGIES.map((st) => (
+                    <option key={st.id} value={st.id}>
+                      {st.name}
+                    </option>
+                  ))}
+                </select>
+                <div className="text-[10px] text-[#f3ede2]/65 leading-snug">
+                  {POLITICS_STRATEGIES.find((s) => s.id === politicsStrategy)?.tagline}
+                </div>
+              </div>
+            </div>
+
             {/* Year Difficulty */}
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <div className="text-xs font-semibold text-[#d4aa5c]/90">年份命题难度</div>
               <div className="grid grid-cols-3 gap-2">
                 {DIFFICULTY_OPTIONS.map((opt) => {
@@ -182,14 +293,14 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                       key={opt.id}
                       type="button"
                       onClick={() => setYearDifficulty(opt.id)}
-                      className={`text-left px-2.5 py-2 rounded-lg border transition-colors ${
+                      className={`text-left px-2.5 py-1.5 rounded-lg border transition-colors ${
                         active
                           ? 'bg-[#d4aa5c]/20 border-[#d4aa5c] text-[#f3ede2]'
                           : 'bg-[#15110d]/80 border-[#d4aa5c]/20 text-[#f3ede2]/75 hover:border-[#d4aa5c]/45'
                       }`}
                     >
                       <div className="text-xs font-bold">{opt.label}</div>
-                      <div className="text-[10px] text-[#f3ede2]/65 mt-0.5 leading-snug">
+                      <div className="text-[10px] text-[#f3ede2]/65 leading-snug">
                         {opt.desc}
                       </div>
                     </button>
@@ -198,50 +309,145 @@ export const StartScreen: React.FC<StartScreenProps> = ({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                if (selectedSchool) {
-                  onStartNewHumanGame({
-                    school: selectedSchool,
-                    yearDifficulty,
-                    backgroundId,
-                  });
-                }
-              }}
-              className="w-full py-2.5 rounded-lg bg-[#d4aa5c] hover:bg-[#e3bc70] text-[#0d0a08] font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg"
-            >
-              <Play className="w-4 h-4 fill-[#0d0a08]" />
-              <span>开始 40 周个人考研之旅</span>
-            </button>
+            {/* Launch Buttons: Human vs Real AI Auto-Play */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+              <button
+                type="button"
+                onClick={() => {
+                  if (selectedSchool) {
+                    onStartNewHumanGame({
+                      school: selectedSchool,
+                      yearDifficulty,
+                      backgroundId,
+                      englishStrategy,
+                      politicsStrategy,
+                      startWithAiAutoPlay: false,
+                    });
+                  }
+                }}
+                className="py-2.5 px-3 rounded-lg bg-[#d4aa5c] hover:bg-[#e3bc70] text-[#0d0a08] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-lg"
+              >
+                <Play className="w-4 h-4 fill-[#0d0a08]" />
+                <span>开始 40 周个人考研之旅</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (selectedSchool) {
+                    onStartNewHumanGame({
+                      school: selectedSchool,
+                      yearDifficulty,
+                      backgroundId,
+                      englishStrategy,
+                      politicsStrategy,
+                      startWithAiAutoPlay: true,
+                    });
+                  }
+                }}
+                className="py-2.5 px-3 rounded-lg bg-sky-600/25 hover:bg-sky-600/35 border border-sky-400/60 text-sky-100 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-lg"
+              >
+                <Bot className="w-4 h-4 text-sky-300" />
+                <span>AI 真实代打一局</span>
+              </button>
+            </div>
+
+            {onOpenAiConfig && (
+              <div className="flex items-center justify-between text-[11px] text-[#f3ede2]/70">
+                <span>
+                  当前代打引擎：<strong className="text-sky-300">{aiBadgeLabel}</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={onOpenAiConfig}
+                  className="inline-flex items-center gap-1 text-[#d4aa5c] hover:underline font-medium"
+                >
+                  <SlidersHorizontal className="w-3 h-3" />
+                  <span>接入 DeepSeek / OpenAI / Ollama</span>
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* Secondary: AI Broadcast Studio + Quick Codex Access (2 cols) */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
-            <div className="spire-panel rounded-xl p-5 border-[#d4aa5c]/30 flex-1 flex flex-col justify-between space-y-4">
-              <div className="space-y-2">
+          {/* Secondary: AI Replay Studio + Saved Run Archive + Quick Codex Access (2 cols) */}
+          <div className="lg:col-span-2 flex flex-col gap-3">
+            <div className="spire-panel rounded-xl p-4 border-[#d4aa5c]/30 space-y-2.5">
+              <div className="space-y-1">
                 <h2 className="text-base font-bold text-[#f3ede2] flex items-center gap-2">
                   <Tv className="w-4 h-4 text-[#d4aa5c]" />
                   <span>AI 实况演播室（观战回放）</span>
                 </h2>
                 <p className="text-xs text-[#f3ede2]/70 leading-relaxed">
-                  观看稳健派、激进派、赌狗派 AI 跑完 40 周 11408 完整推演，支持多流派同台对比、FSRS 知识星图、What-If 参谋与战报导出。
+                  回放预生成的多流派 AI 对局，或复盘你与 AI 刚打完的任意 40 周对局记录，支持胜率曲线、FSRS 星图与战报导出。
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onEnterAiStudio}
-                className="w-full py-2.5 rounded-lg bg-[#1d1711] hover:bg-[#2a2118] border border-[#d4aa5c]/50 text-[#d4aa5c] font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-2 rounded-lg bg-[#1d1711] hover:bg-[#2a2118] border border-[#d4aa5c]/50 text-[#d4aa5c] font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
               >
                 <Tv className="w-4 h-4" />
                 <span>进入 AI 实况演播室</span>
               </button>
             </div>
 
+            {/* Local Replay Archive */}
+            <div className="spire-panel rounded-xl p-3.5 border-[#d4aa5c]/30 space-y-2">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#d4aa5c]">
+                <span className="flex items-center gap-1.5">
+                  <History className="w-3.5 h-3.5" />
+                  <span>历史对局复盘库 ({archivedRuns.length})</span>
+                </span>
+              </div>
+              {archivedRuns.length === 0 ? (
+                <div className="text-[11px] text-[#f3ede2]/55 leading-relaxed">
+                  完成任意一局个人游玩或 AI 代打后，将自动保存在此处，随时一键回放每一步决策与理由。
+                </div>
+              ) : (
+                <div className="space-y-1.5 max-h-[104px] overflow-y-auto pr-1">
+                  {archivedRuns.slice(0, 4).map((entry) => (
+                    <button
+                      key={entry.runId}
+                      type="button"
+                      onClick={() => onReplayArchivedRun?.(entry)}
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#15110d] hover:bg-[#221b15] border border-[#d4aa5c]/25 text-left flex items-center justify-between gap-2 text-[11px] transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-semibold text-[#f3ede2] truncate">
+                          {entry.playedBy === 'ai'
+                            ? '🤖 AI代打'
+                            : entry.playedBy === 'hybrid'
+                              ? '🤝 协作'
+                              : '🧑 人类'}{' '}
+                          · {entry.routeName}
+                        </div>
+                        <div className="text-[10px] text-[#f3ede2]/60 truncate">
+                          {entry.schoolName} · {entry.totalScore.toFixed(1)}分
+                          {entry.isFinished ? (entry.admitted ? ' · 拟录取 ✓' : ' · 未过线') : ` · W${entry.weeksCompleted}`}
+                        </div>
+                      </div>
+                      <span className="shrink-0 text-[#d4aa5c] font-semibold">复盘 →</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* Codex Quick Launchers */}
-            <div className="spire-panel rounded-xl p-4 border-[#d4aa5c]/30 space-y-2.5">
-              <div className="text-xs font-semibold text-[#d4aa5c]">考研图鉴与攻略资料库</div>
-              <div className="grid grid-cols-1 gap-2">
+            <div className="spire-panel rounded-xl p-3.5 border-[#d4aa5c]/30 space-y-2">
+              <div className="text-xs font-semibold text-[#d4aa5c]">考研图鉴与院校资料库</div>
+              <div className="grid grid-cols-1 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => onOpenCodex('schools')}
+                  className="w-full px-3 py-2 rounded-lg bg-[#15110d] hover:bg-[#221b15] border border-[#d4aa5c]/40 text-left flex items-center justify-between text-xs text-[#f3ede2] transition-colors"
+                >
+                  <span className="flex items-center gap-2 font-medium">
+                    <Building2 className="w-4 h-4 text-emerald-400" />
+                    <span>院校排名与分数线预测（{schools.length}所·含旱/水区压分）</span>
+                  </span>
+                  <span className="text-[#d4aa5c] text-[11px]">查看 →</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => onOpenCodex('events')}
@@ -249,7 +455,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
                 >
                   <span className="flex items-center gap-2 font-medium">
                     <BookOpen className="w-4 h-4 text-[#d4aa5c]" />
-                    <span>事件池图鉴（40+ 时期事件与概率机制）</span>
+                    <span>事件池图鉴（60+ 时期事件与概率机制）</span>
                   </span>
                   <span className="text-[#d4aa5c] text-[11px]">查看 →</span>
                 </button>

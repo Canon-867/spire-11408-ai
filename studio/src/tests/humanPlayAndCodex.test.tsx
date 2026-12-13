@@ -156,7 +156,7 @@ describe('v0.5.0 Human Playable Mode, Kaoyan Routes/Resources Catalog, and Event
       />
     );
     const dialog = screen.getByRole('dialog', { name: '考研图鉴与资料评级' });
-    expect(within(dialog).getByText(/事件池图鉴 \(43\)/)).toBeTruthy();
+    expect(within(dialog).getByText(/事件池图鉴 \(63\)/)).toBeTruthy();
     expect(within(dialog).getByText('本局已触发 ✓')).toBeTruthy();
 
     // Switch to Routes tab

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
+  Building2,
   Calendar,
   Compass,
   GraduationCap,
@@ -10,23 +11,31 @@ import {
 } from 'lucide-react';
 import {
   classifyEventPolarity,
+  evaluateSchoolsForCandidate,
   FIXED_ONBOARDING_EVENTS,
+  getPredictedSchoolCutoff,
+  getSchoolRegionalBias,
   type EventPolarity,
+  type HumanGameState,
 } from '../../lib/humanGameEngine';
 import type {
+  ExamYearDifficulty,
   KaoyanResourceCategory,
   KaoyanResourceTier,
   KaoyanRoutesAndResourcesCatalog,
   RandomEventDef,
+  SchoolCutoff,
   Subject,
 } from '../../types/schema';
 
-export type CodexTabId = 'events' | 'routes' | 'resources';
+export type CodexTabId = 'events' | 'routes' | 'resources' | 'schools';
 
 export interface CodexModalProps {
   initialTab?: CodexTabId;
   events: RandomEventDef[];
   kaoyanGuide?: KaoyanRoutesAndResourcesCatalog | null;
+  schools?: SchoolCutoff[];
+  liveGame?: HumanGameState | null;
   encounteredEventIds?: string[];
   onClose: () => void;
 }
@@ -97,6 +106,8 @@ export const CodexModal: React.FC<CodexModalProps> = ({
   initialTab = 'events',
   events,
   kaoyanGuide,
+  schools = [],
+  liveGame = null,
   encounteredEventIds = [],
   onClose,
 }) => {
@@ -109,6 +120,12 @@ export const CodexModal: React.FC<CodexModalProps> = ({
   const [selectedSubject, setSelectedSubject] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedTier, setSelectedTier] = useState<string>('all');
+
+  const [schoolTierFilter, setSchoolTierFilter] = useState<string>('all');
+  const [schoolZoneFilter, setSchoolZoneFilter] = useState<string>('all');
+  const [schoolDiffPreview, setSchoolDiffPreview] = useState<ExamYearDifficulty>(
+    liveGame?.yearDifficulty ?? 'normal'
+  );
 
   const encounteredSet = useMemo(() => new Set(encounteredEventIds), [encounteredEventIds]);
 
@@ -187,6 +204,33 @@ export const CodexModal: React.FC<CodexModalProps> = ({
     });
   }, [resources, selectedSubject, selectedCategory, selectedTier, searchText]);
 
+  const sortedSchools = useMemo(() => {
+    const q = searchText.trim().toLowerCase();
+    return [...schools]
+      .sort((a, b) => (a.cs_rank ?? 99) - (b.cs_rank ?? 99))
+      .filter((s) => {
+        if (schoolTierFilter !== 'all' && s.tier !== schoolTierFilter) return false;
+        const zone = getSchoolRegionalBias(s).zone;
+        if (schoolZoneFilter !== 'all' && zone !== schoolZoneFilter) return false;
+        if (q) {
+          const hay = `${s.school_name} ${s.province ?? ''} ${s.tier} ${s.competition_note ?? ''} ${s.grading_zone_label ?? ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+  }, [schools, searchText, schoolTierFilter, schoolZoneFilter]);
+
+  const liveEvalMap = useMemo(() => {
+    const m = new Map<string, ReturnType<typeof evaluateSchoolsForCandidate>[number]>();
+    if (!liveGame || schools.length === 0) return m;
+    const evals = evaluateSchoolsForCandidate(
+      { ...liveGame, yearDifficulty: schoolDiffPreview },
+      schools
+    );
+    evals.forEach((ev) => m.set(ev.school.school_id, ev));
+    return m;
+  }, [liveGame, schools, schoolDiffPreview]);
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#0d0a08]/80 backdrop-blur-xs"
@@ -196,7 +240,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({
         role="dialog"
         aria-label="考研图鉴与资料评级"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[1060px] h-[min(88vh,780px)] spire-panel rounded-xl border-[#d4aa5c]/45 flex flex-col overflow-hidden shadow-2xl text-[#f3ede2]"
+        className="w-full max-w-[1100px] h-[min(88vh,790px)] spire-panel rounded-xl border-[#d4aa5c]/45 flex flex-col overflow-hidden shadow-2xl text-[#f3ede2]"
       >
         {/* Header + Tabs */}
         <div className="px-4 py-3 border-b border-[#d4aa5c]/25 bg-[#120e0a]/95 flex items-center justify-between gap-3 flex-wrap">
@@ -212,6 +256,18 @@ export const CodexModal: React.FC<CodexModalProps> = ({
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>事件池图鉴 ({allEvents.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('schools')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-colors ${
+                activeTab === 'schools'
+                  ? 'bg-[#d4aa5c]/20 border-[#d4aa5c] text-[#d4aa5c]'
+                  : 'bg-[#18130e] border-[#d4aa5c]/20 text-[#f3ede2]/75 hover:text-[#f3ede2]'
+              }`}
+            >
+              <Building2 className="w-3.5 h-3.5" />
+              <span>院校排名与分数线预测 ({schools.length})</span>
             </button>
             <button
               type="button"
@@ -620,6 +676,174 @@ export const CodexModal: React.FC<CodexModalProps> = ({
                   </div>
                 );
               })}
+            </div>
+          </div>
+        )}
+
+        {/* Tab 4: 11408 Schools Ranking & Regional Grading / Cutoff Prediction */}
+        {activeTab === 'schools' && (
+          <div className="flex-1 flex flex-col min-h-0">
+            <div className="px-4 py-2.5 border-b border-[#d4aa5c]/15 bg-[#15110d]/85 flex items-center gap-2 flex-wrap text-xs">
+              <div className="relative flex-1 min-w-[160px]">
+                <Search className="w-3.5 h-3.5 text-[#d4aa5c]/70 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchText}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  placeholder="搜索院校名称、省份或关键词..."
+                  className="w-full bg-[#0d0a08] border border-[#d4aa5c]/25 rounded-md pl-8 pr-3 py-1.5 text-xs text-[#f3ede2] outline-none focus:border-[#d4aa5c]"
+                />
+              </div>
+
+              <select
+                aria-label="按院校层次筛选"
+                value={schoolTierFilter}
+                onChange={(e) => setSchoolTierFilter(e.target.value)}
+                className="bg-[#0d0a08] border border-[#d4aa5c]/25 rounded-md px-2.5 py-1.5 text-xs text-[#f3ede2]"
+              >
+                <option value="all">全部层次</option>
+                <option value="C9">C9 顶尖名校</option>
+                <option value="985">985 强校</option>
+                <option value="211">211 CS强校</option>
+                <option value="双非强校">热门双非强校</option>
+              </select>
+
+              <select
+                aria-label="按压分区筛选"
+                value={schoolZoneFilter}
+                onChange={(e) => setSchoolZoneFilter(e.target.value)}
+                className="bg-[#0d0a08] border border-[#d4aa5c]/25 rounded-md px-2.5 py-1.5 text-xs text-[#f3ede2]"
+              >
+                <option value="all">全部阅卷区（旱/中/水）</option>
+                <option value="drought">大旱区（京沪浙苏川·压分严）</option>
+                <option value="moderate">适中区（鄂粤陕黑皖湘闽）</option>
+                <option value="lenient">水区（甘吉等·给分宽松）</option>
+              </select>
+
+              <select
+                aria-label="切换年份难度预测线"
+                value={schoolDiffPreview}
+                onChange={(e) => setSchoolDiffPreview(e.target.value as ExamYearDifficulty)}
+                className="bg-[#0d0a08] border border-[#d4aa5c]/40 rounded-md px-2.5 py-1.5 text-xs text-[#d4aa5c] font-semibold"
+              >
+                <option value="normal">预测线：奇数年·常规</option>
+                <option value="hard">预测线：偶数年·偏难</option>
+                <option value="easy">预测线：偏易年·高线</option>
+              </select>
+            </div>
+
+            <div className="px-4 py-1.5 bg-[#1a140e]/85 border-b border-[#d4aa5c]/15 text-[11px] text-[#f3ede2]/75 flex items-center justify-between gap-2 flex-wrap">
+              <span>
+                说明：北京/上海/浙江/江苏/四川等大旱区在英语一主观题与政治大题普遍压分；西北/东北水区主观题给分偏松。10 月正式报名（W29）前初始院校仅作梦想目标，可随时对比改报。
+              </span>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-3 sm:p-4">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-[#d4aa5c]/25 text-[#d4aa5c]/90 text-[11px]">
+                      <th className="py-2 px-2">排名</th>
+                      <th className="py-2 px-2">院校 / 学科评估</th>
+                      <th className="py-2 px-2">区域压分尺度（英一 / 政治）</th>
+                      <th className="py-2 px-2 text-right">预测复试线</th>
+                      <th className="py-2 px-2 text-right">单科线 (数/408/英/政)</th>
+                      {liveGame && <th className="py-2 px-2 text-right">你的实时预测</th>}
+                      <th className="py-2 px-2">趋势与竞争特点</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#d4aa5c]/12">
+                    {sortedSchools.map((sc) => {
+                      const bias = getSchoolRegionalBias(sc);
+                      const predicted = getPredictedSchoolCutoff(sc, schoolDiffPreview);
+                      const liveEval = liveEvalMap.get(sc.school_id);
+                      const zoneBadgeClass =
+                        bias.zone === 'drought'
+                          ? 'bg-red-950/70 text-red-200 border-red-500/40'
+                          : bias.zone === 'lenient'
+                            ? 'bg-emerald-950/70 text-emerald-200 border-emerald-500/40'
+                            : 'bg-stone-900 text-[#f3ede2]/80 border-[#d4aa5c]/25';
+
+                      return (
+                        <tr key={sc.school_id} className="hover:bg-[#1b150f]/80 transition-colors">
+                          <td className="py-2.5 px-2 font-mono font-bold text-[#d4aa5c] whitespace-nowrap">
+                            #{sc.cs_rank ?? '-'}
+                          </td>
+                          <td className="py-2.5 px-2">
+                            <div className="font-bold text-[#f3ede2]">{sc.school_name}</div>
+                            <div className="text-[10px] text-[#f3ede2]/65 mt-0.5 flex items-center gap-1.5">
+                              <span className="px-1.5 py-0.2 rounded bg-[#241c14] border border-[#d4aa5c]/30 text-[#d4aa5c]">
+                                {sc.tier}
+                              </span>
+                              {sc.discipline_grade && (
+                                <span className="font-mono text-sky-300">评估 {sc.discipline_grade}</span>
+                              )}
+                              {sc.reexam_ratio && <span>差额 {sc.reexam_ratio}</span>}
+                            </div>
+                          </td>
+                          <td className="py-2.5 px-2 whitespace-nowrap">
+                            <span
+                              className={`inline-block px-2 py-0.5 rounded border text-[10px] font-semibold ${zoneBadgeClass}`}
+                            >
+                              {bias.zoneLabel}
+                            </span>
+                            <div className="font-mono text-[10px] text-[#f3ede2]/70 mt-0.5">
+                              英 {bias.eng1Bias >= 0 ? '+' : ''}
+                              {bias.eng1Bias.toFixed(1)} · 政 {bias.politicsBias >= 0 ? '+' : ''}
+                              {bias.politicsBias.toFixed(1)}
+                            </div>
+                          </td>
+                          <td className="py-2.5 px-2 text-right font-mono whitespace-nowrap">
+                            <div className="text-sm font-black text-[#d4aa5c]">{predicted}</div>
+                            <div className="text-[10px] text-[#f3ede2]/55">
+                              均线 {sc.cutoff_model.total_mean}
+                            </div>
+                          </td>
+                          <td className="py-2.5 px-2 text-right font-mono text-[11px] text-[#f3ede2]/80 whitespace-nowrap">
+                            {sc.cutoff_model.single_cutoffs.math1}/
+                            {sc.cutoff_model.single_cutoffs.cs408}/
+                            {sc.cutoff_model.single_cutoffs.eng1}/
+                            {sc.cutoff_model.single_cutoffs.politics}
+                          </td>
+                          {liveGame && (
+                            <td className="py-2.5 px-2 text-right font-mono whitespace-nowrap">
+                              {liveEval ? (
+                                <>
+                                  <div
+                                    className={`font-bold ${
+                                      liveEval.winRate >= 0.65
+                                        ? 'text-emerald-300'
+                                        : liveEval.winRate >= 0.4
+                                          ? 'text-[#d4aa5c]'
+                                          : 'text-red-300'
+                                    }`}
+                                  >
+                                    {(liveEval.winRate * 100).toFixed(0)}% · {liveEval.recommendationTag}
+                                  </div>
+                                  <div className="text-[10px] text-[#f3ede2]/65">
+                                    估分 {liveEval.projectedP50.toFixed(0)} ({liveEval.margin >= 0 ? '+' : ''}
+                                    {liveEval.margin.toFixed(0)})
+                                  </div>
+                                </>
+                              ) : (
+                                '-'
+                              )}
+                            </td>
+                          )}
+                          <td className="py-2.5 px-2 text-[11px] text-[#f3ede2]/75 max-w-[240px]">
+                            {sc.trend_tag && (
+                              <span className="inline-block mr-1.5 px-1.5 py-0.2 rounded bg-[#d4aa5c]/15 text-[#d4aa5c] text-[10px]">
+                                {sc.trend_tag}
+                              </span>
+                            )}
+                            <span>{sc.competition_note ?? '参考近三年复试分数线波动'}</span>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         )}

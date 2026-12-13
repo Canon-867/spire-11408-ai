@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   DeskStage,
   type DeskCameraPreset,
@@ -22,17 +22,30 @@ import { KnowledgeStarMapModal } from './components/knowledge/KnowledgeStarMapMo
 import { LinearProgressMapView } from './components/map/LinearProgressMapView';
 import { KnowledgeDeckDrawer } from './components/modals/KnowledgeDeckDrawer';
 import { WeekDecisionModal } from './components/modals/WeekDecisionModal';
+import { AiConfigModal } from './components/play/AiConfigModal';
 import { HumanPlayOverlay } from './components/play/HumanPlayOverlay';
 import { BattleReportView } from './components/report/BattleReportView';
 import { StartScreen } from './components/start/StartScreen';
 import {
+  decideNextHumanTurnWithAi,
+  loadAiAgentConfig,
+  saveAiAgentConfig,
+  type AiAgentConfig,
+  type AiDecisionOutput,
+} from './lib/aiAutoPlayer';
+import {
   acknowledgeHumanMockExam,
   applyHumanEventChoice,
   applyHumanRouteSelection,
+  applyHumanSchoolRegistration,
   applyHumanStudyCard,
+  archiveHumanRun,
   buildHumanRunLog,
   createNewHumanGame,
+  downloadRunLogJson,
+  loadArchivedRuns,
   loadSavedHumanGame,
+  type ArchivedRunEntry,
   type HumanGameState,
 } from './lib/humanGameEngine';
 import type { UnifiedExamPayload, UnifiedExamQuestion } from './lib/irtEngine';
@@ -108,6 +121,13 @@ export const App: React.FC<StudioAppProps> = ({
     initialRun ? 'ai_studio' : 'start'
   );
   const [humanGame, setHumanGame] = useState<HumanGameState | null>(() => loadSavedHumanGame());
+  const [archivedRuns, setArchivedRuns] = useState<ArchivedRunEntry[]>(() => loadArchivedRuns());
+  const [aiConfig, setAiConfig] = useState<AiAgentConfig>(() => loadAiAgentConfig());
+  const [isAiConfigOpen, setIsAiConfigOpen] = useState<boolean>(false);
+  const [isAiAutoPlay, setIsAiAutoPlay] = useState<boolean>(false);
+  const [aiSpeed, setAiSpeed] = useState<'normal' | 'fast'>('normal');
+  const [isAiThinking, setIsAiThinking] = useState<boolean>(false);
+  const [pendingAiDecision, setPendingAiDecision] = useState<AiDecisionOutput | null>(null);
   const [codexState, setCodexState] = useState<{ open: boolean; tab: CodexTabId }>({
     open: false,
     tab: 'events',
@@ -454,6 +474,196 @@ export const App: React.FC<StudioAppProps> = ({
     setCodexState({ open: true, tab });
   }, []);
 
+  const handleReplayRunLog = useCallback((runLog: CompactRunLog, labelPrefix?: string) => {
+    setIsAiAutoPlay(false);
+    setPendingAiDecision(null);
+    setIsPlaying(false);
+    const uniqueId = runLog.run_id;
+    setImportedRuns((prev) => ({ ...prev, [uniqueId]: runLog }));
+    setManifestRuns((prev) => {
+      const entry: RunManifestEntry = {
+        run_id: uniqueId,
+        filename: `${uniqueId}.run_log.json`,
+        schema_version: runLog.schema_version,
+        profile_id: runLog.profile_id,
+        profile_name: labelPrefix ? `${labelPrefix} · ${runLog.profile_name}` : runLog.profile_name,
+        archetype: runLog.archetype,
+        target_school_id: runLog.target_school_id,
+        target_school_name: runLog.target_school_name,
+        seed: runLog.seed,
+        exam_year_difficulty: runLog.exam_year_difficulty,
+        admitted: runLog.summary.admitted,
+        final_total_score: runLog.summary.final_total_score,
+        pre_exam_win_rate: runLog.summary.pre_exam_win_rate,
+      };
+      return [entry, ...prev.filter((item) => item.run_id !== uniqueId)];
+    });
+    setRun(runLog);
+    setCurrentStep(1);
+    setFocusedMockWeek(null);
+    setAppMode('ai_studio');
+    setViewMode('replay');
+    setNotice({
+      kind: 'ok',
+      text: `已进入 40 周复盘回放：${runLog.profile_name}（按空格自动播放或拖动底部周次条逐周查看）`,
+    });
+  }, []);
+
+  const applyAiDecisionToState = useCallback(
+    (state: HumanGameState, decision: AiDecisionOutput): HumanGameState => {
+      const meta = {
+        reason: decision.reason,
+        source: decision.source,
+        modelLabel: decision.modelLabel,
+        fallbackNote: decision.fallbackNote,
+      };
+      if (
+        (state.phase === 'onboarding_event' || state.phase === 'random_event') &&
+        state.activeEvent &&
+        state.activeEvent.choices.length > 0
+      ) {
+        const idx = Math.min(
+          state.activeEvent.choices.length - 1,
+          Math.max(0, decision.choiceIndex)
+        );
+        return applyHumanEventChoice(state, state.activeEvent.choices[idx], catalogs.events, meta);
+      }
+      if (state.phase === 'route_selection') {
+        const routes = catalogs.kaoyanGuide?.routes ?? [];
+        if (routes.length > 0) {
+          const idx = Math.min(routes.length - 1, Math.max(0, decision.choiceIndex));
+          return applyHumanRouteSelection(state, routes[idx], catalogs.events, meta);
+        }
+      }
+      if (state.phase === 'school_registration') {
+        const pool = catalogs.schools.length > 0 ? catalogs.schools : [state.dreamSchool];
+        const idx = Math.min(pool.length - 1, Math.max(0, decision.choiceIndex));
+        return applyHumanSchoolRegistration(state, pool[idx], catalogs.events, meta);
+      }
+      if (state.phase === 'weekly_decision' && state.activeStudyCards.length > 0) {
+        const idx = Math.min(
+          state.activeStudyCards.length - 1,
+          Math.max(0, decision.choiceIndex)
+        );
+        return applyHumanStudyCard(state, state.activeStudyCards[idx], catalogs.events, meta);
+      }
+      if (state.phase === 'mock_exam') {
+        return acknowledgeHumanMockExam(state, catalogs.events, meta);
+      }
+      return state;
+    },
+    [catalogs.events, catalogs.kaoyanGuide?.routes, catalogs.schools]
+  );
+
+  // Sync archivedRuns whenever humanGame finishes W40 -> W41
+  useEffect(() => {
+    if (humanGame?.phase === 'final_exam') {
+      setIsAiAutoPlay(false);
+      setPendingAiDecision(null);
+      setArchivedRuns(loadArchivedRuns());
+    }
+  }, [humanGame?.phase, humanGame?.runId]);
+
+  const aiStepInFlightRef = useRef<boolean>(false);
+
+  const executeSingleAiStep = useCallback(async () => {
+    if (!humanGame || humanGame.phase === 'final_exam' || aiStepInFlightRef.current) return;
+    aiStepInFlightRef.current = true;
+    setIsAiThinking(true);
+    try {
+      const decision = await decideNextHumanTurnWithAi(
+        humanGame,
+        catalogs.kaoyanGuide?.routes ?? [],
+        aiConfig,
+        undefined,
+        catalogs.schools
+      );
+      setPendingAiDecision(decision);
+      await new Promise((r) => window.setTimeout(r, aiSpeed === 'fast' ? 160 : 650));
+      setHumanGame((prev) => {
+        if (!prev || prev.week !== humanGame.week || prev.phase !== humanGame.phase) {
+          return prev;
+        }
+        return applyAiDecisionToState(prev, decision);
+      });
+    } finally {
+      aiStepInFlightRef.current = false;
+      setPendingAiDecision(null);
+      setIsAiThinking(false);
+    }
+  }, [
+    humanGame,
+    catalogs.kaoyanGuide?.routes,
+    catalogs.schools,
+    aiConfig,
+    aiSpeed,
+    applyAiDecisionToState,
+  ]);
+
+  // Continuous Real AI Auto-Play Loop when isAiAutoPlay is enabled
+  useEffect(() => {
+    if (
+      appMode !== 'human_play' ||
+      !isAiAutoPlay ||
+      !humanGame ||
+      humanGame.phase === 'final_exam' ||
+      isAiConfigOpen
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+    const controller = new AbortController();
+    const delayMs = aiSpeed === 'fast' ? 180 : 850;
+    const timer = window.setTimeout(async () => {
+      if (cancelled || aiStepInFlightRef.current) return;
+      aiStepInFlightRef.current = true;
+      setIsAiThinking(true);
+      try {
+        const decision = await decideNextHumanTurnWithAi(
+          humanGame,
+          catalogs.kaoyanGuide?.routes ?? [],
+          aiConfig,
+          controller.signal,
+          catalogs.schools
+        );
+        if (cancelled) return;
+        setPendingAiDecision(decision);
+        await new Promise((r) => window.setTimeout(r, aiSpeed === 'fast' ? 160 : 720));
+        if (cancelled) return;
+        setHumanGame((prev) => {
+          if (!prev || prev.week !== humanGame.week || prev.phase !== humanGame.phase) {
+            return prev;
+          }
+          return applyAiDecisionToState(prev, decision);
+        });
+      } finally {
+        aiStepInFlightRef.current = false;
+        setPendingAiDecision(null);
+        setIsAiThinking(false);
+      }
+    }, delayMs);
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+      window.clearTimeout(timer);
+      aiStepInFlightRef.current = false;
+      setPendingAiDecision(null);
+      setIsAiThinking(false);
+    };
+  }, [
+    appMode,
+    isAiAutoPlay,
+    humanGame,
+    isAiConfigOpen,
+    aiSpeed,
+    aiConfig,
+    catalogs.kaoyanGuide?.routes,
+    catalogs.schools,
+    applyAiDecisionToState,
+  ]);
+
   const encounteredEventIds = useMemo(() => {
     if (isHumanMode && humanGame) return humanGame.triggeredEventIds;
     return run.weeks.map((w) => w.event?.event_id).filter((id): id is string => Boolean(id));
@@ -465,25 +675,37 @@ export const App: React.FC<StudioAppProps> = ({
       <StartScreen
         schools={catalogs.schools}
         savedHumanGame={humanGame}
+        archivedRuns={archivedRuns}
+        aiConfig={aiConfig}
         onStartNewHumanGame={(params) => {
-          const fresh = createNewHumanGame(params);
+          const fresh = createNewHumanGame({
+            ...params,
+            playedBy: params.startWithAiAutoPlay ? 'ai' : 'human',
+          });
           setHumanGame(fresh);
+          setPendingAiDecision(null);
+          setIsAiThinking(false);
+          setIsAiAutoPlay(Boolean(params.startWithAiAutoPlay));
           setAppMode('human_play');
           setViewMode('replay');
           setIsPlaying(false);
         }}
         onContinueHumanGame={() => {
           if (humanGame) {
+            setIsAiAutoPlay(false);
             setAppMode('human_play');
             setViewMode('replay');
             setIsPlaying(false);
           }
         }}
+        onReplayArchivedRun={(entry) => handleReplayRunLog(entry.runLog, '复盘')}
         onEnterAiStudio={() => {
+          setIsAiAutoPlay(false);
           setAppMode('ai_studio');
           setViewMode('replay');
         }}
         onOpenCodex={(tab) => openCodex(tab)}
+        onOpenAiConfig={() => setIsAiConfigOpen(true)}
         onOpenSettings={() => {
           setAppMode('ai_studio');
           setIsArtModalOpen(false);
@@ -528,24 +750,64 @@ export const App: React.FC<StudioAppProps> = ({
       <HumanPlayOverlay
         game={humanGame}
         routes={catalogs.kaoyanGuide?.routes ?? []}
-        onPickEventChoice={(choice) =>
-          setHumanGame((prev) => (prev ? applyHumanEventChoice(prev, choice, catalogs.events) : prev))
-        }
-        onPickRoute={(route) =>
-          setHumanGame((prev) => (prev ? applyHumanRouteSelection(prev, route, catalogs.events) : prev))
-        }
-        onPickStudyCard={(card) =>
-          setHumanGame((prev) => (prev ? applyHumanStudyCard(prev, card, catalogs.events) : prev))
-        }
-        onAcknowledgeMockExam={() =>
-          setHumanGame((prev) => (prev ? acknowledgeHumanMockExam(prev, catalogs.events) : prev))
-        }
+        schools={catalogs.schools}
+        aiConfig={aiConfig}
+        isAiAutoPlay={isAiAutoPlay}
+        aiSpeed={aiSpeed}
+        isAiThinking={isAiThinking}
+        pendingAiDecision={pendingAiDecision}
+        onToggleAiAutoPlay={() => setIsAiAutoPlay((v) => !v)}
+        onStepWithAi={() => {
+          void executeSingleAiStep();
+        }}
+        onToggleAiSpeed={() => setAiSpeed((s) => (s === 'normal' ? 'fast' : 'normal'))}
+        onOpenAiConfig={() => {
+          setIsAiAutoPlay(false);
+          setIsAiConfigOpen(true);
+        }}
+        onPickEventChoice={(choice) => {
+          setIsAiAutoPlay(false);
+          setHumanGame((prev) => (prev ? applyHumanEventChoice(prev, choice, catalogs.events) : prev));
+        }}
+        onPickRoute={(route) => {
+          setIsAiAutoPlay(false);
+          setHumanGame((prev) => (prev ? applyHumanRouteSelection(prev, route, catalogs.events) : prev));
+        }}
+        onSelectOfficialSchool={(selectedSchool) => {
+          setIsAiAutoPlay(false);
+          setHumanGame((prev) =>
+            prev ? applyHumanSchoolRegistration(prev, selectedSchool, catalogs.events) : prev
+          );
+        }}
+        onPickStudyCard={(card) => {
+          setIsAiAutoPlay(false);
+          setHumanGame((prev) => (prev ? applyHumanStudyCard(prev, card, catalogs.events) : prev));
+        }}
+        onAcknowledgeMockExam={() => {
+          setIsAiAutoPlay(false);
+          setHumanGame((prev) => (prev ? acknowledgeHumanMockExam(prev, catalogs.events) : prev));
+        }}
         onOpenCodex={(tab) => openCodex(tab)}
+        onReplayCurrentRun={() => {
+          const archived = archiveHumanRun(humanGame);
+          setArchivedRuns(loadArchivedRuns());
+          handleReplayRunLog(archived.runLog, '本局复盘');
+        }}
+        onExportCurrentRun={() => {
+          const archived = archiveHumanRun(humanGame);
+          setArchivedRuns(loadArchivedRuns());
+          downloadRunLogJson(archived.runLog);
+          setNotice({ kind: 'ok', text: `已导出对局复盘文件：${archived.runLog.run_id}.run_log.json` });
+        }}
         onRestartNewGame={() => {
+          setIsAiAutoPlay(false);
           setAppMode('start');
           setViewMode('replay');
         }}
-        onViewBattleReport={() => setViewMode('report')}
+        onViewBattleReport={() => {
+          setIsAiAutoPlay(false);
+          setViewMode('report');
+        }}
       />
     );
   } else if (viewMode === 'replay') {
@@ -683,10 +945,12 @@ export const App: React.FC<StudioAppProps> = ({
         onOpenArtModal={() => setIsArtModalOpen((o) => !o)}
         onOpenCodex={(tab) => openCodex(tab ?? 'events')}
         onReturnToStart={() => {
+          setIsAiAutoPlay(false);
           setIsPlaying(false);
           setIsDeckOpen(false);
           setIsWinRateOpen(false);
           setIsArtModalOpen(false);
+          setArchivedRuns(loadArchivedRuns());
           setAppMode('start');
         }}
         manifestRuns={manifestRuns}
@@ -700,6 +964,7 @@ export const App: React.FC<StudioAppProps> = ({
     isArtModalOpen ||
     isStarMapOpen ||
     codexState.open ||
+    isAiConfigOpen ||
     viewMode === 'map' ||
     viewMode === 'arena' ||
     viewMode === 'copilot' ||
@@ -735,8 +1000,28 @@ export const App: React.FC<StudioAppProps> = ({
           initialTab={codexState.tab}
           events={catalogs.events}
           kaoyanGuide={catalogs.kaoyanGuide}
+          schools={catalogs.schools}
+          liveGame={isHumanMode ? humanGame : null}
           encounteredEventIds={encounteredEventIds}
           onClose={() => setCodexState((s) => ({ ...s, open: false }))}
+        />
+      )}
+
+      {isAiConfigOpen && (
+        <AiConfigModal
+          config={aiConfig}
+          onSave={(next) => {
+            setAiConfig(next);
+            saveAiAgentConfig(next);
+            setNotice({
+              kind: 'ok',
+              text:
+                next.provider === 'openai_compatible'
+                  ? `已切换真实大模型代打：${next.model}`
+                  : `已切换内置策略 AI`,
+            });
+          }}
+          onClose={() => setIsAiConfigOpen(false)}
         />
       )}
 

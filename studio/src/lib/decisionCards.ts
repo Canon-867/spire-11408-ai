@@ -177,7 +177,9 @@ function buildEventDeck(
       kind: 'event',
       phaseBadge,
       promptTitle,
-      aiMonologue: eventObj.description ?? eventObj.narrative ?? weekRec.monologue,
+      aiMonologue: weekRec.monologue?.startsWith('【AI')
+        ? weekRec.monologue
+        : (eventObj.description ?? eventObj.narrative ?? weekRec.monologue),
       cards,
     };
   }
@@ -225,7 +227,9 @@ function buildEventDeck(
     kind: 'event',
     phaseBadge,
     promptTitle,
-    aiMonologue: eventObj.description ?? eventObj.narrative ?? weekRec.monologue,
+    aiMonologue: weekRec.monologue?.startsWith('【AI')
+      ? weekRec.monologue
+      : (eventObj.description ?? eventObj.narrative ?? weekRec.monologue),
     cards: [alt1, chosenCard, alt2],
   };
 }
