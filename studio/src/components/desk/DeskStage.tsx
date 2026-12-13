@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Camera } from 'lucide-react';
 import {
   computeDeskTransforms,
   DESK_QUADS,
@@ -48,7 +47,7 @@ export const DESK_LIGHTING_MODES: Record<DeskLightingMode, DeskLightingPreset> =
   },
 };
 
-const CAMERA_PRESET_LABELS: Array<{ id: DeskCameraPreset; label: string }> = [
+export const CAMERA_PRESET_LABELS: Array<{ id: DeskCameraPreset; label: string }> = [
   { id: 'overview', label: '全桌俯视' },
   { id: 'paper', label: '聚焦考卷' },
   { id: 'map', label: '聚焦卷轴' },
@@ -87,7 +86,6 @@ export const DeskStage: React.FC<DeskStageProps> = ({
   renderMode = 'photo',
   pause3D = false,
   cameraPreset = 'overview',
-  onChangeCameraPreset,
   run,
   currentStep = 1,
   viewMode = 'replay',
@@ -191,28 +189,6 @@ export const DeskStage: React.FC<DeskStageProps> = ({
               activeExamQuestion={activeExamQuestion}
               onSelectDeskObject={onSelectDeskObject}
             />
-            {onChangeCameraPreset && (viewMode === 'replay' || viewMode === 'exam') && (
-              <div
-                aria-label="3D 机位切换"
-                className="absolute bottom-[88px] left-3 z-20 flex items-center gap-1 rounded-lg bg-[#120e0a]/90 border border-[#d4aa5c]/35 px-2 py-1 text-[10px] text-[#f3ede2] shadow-lg"
-              >
-                <Camera className="w-3 h-3 text-[#d4aa5c] mr-0.5" />
-                {CAMERA_PRESET_LABELS.map((cam) => (
-                  <button
-                    key={cam.id}
-                    type="button"
-                    onClick={() => onChangeCameraPreset(cam.id)}
-                    className={`px-1.5 py-0.5 rounded transition-colors ${
-                      cameraPreset === cam.id
-                        ? 'bg-[#d4aa5c] text-[#0d0a08] font-bold'
-                        : 'text-[#f3ede2]/75 hover:text-[#f3ede2]'
-                    }`}
-                  >
-                    {cam.label}
-                  </button>
-                ))}
-              </div>
-            )}
             {desk3dOverlay}
           </>
         ) : (

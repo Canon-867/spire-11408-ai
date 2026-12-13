@@ -558,7 +558,12 @@ class FortyWeekRunner:
         # Dedicated independent RNG streams so same-seed runs share identical environment & event cadence
         monologue_rng = random.Random(seed + 3571)
         exam_env_rng = random.Random(seed + 9001)
-        scheduled_events = schedule_run_events(self.events_catalog, seed=seed)
+        scheduled_events = schedule_run_events(
+            self.events_catalog,
+            seed=seed,
+            exam_year_difficulty=year_diff,
+            candidate_id=cand_id,
+        )
 
         states: dict[str, NodeState] = {
             n.node_id: NodeState(node_id=n.node_id) for n in self.kb.nodes
@@ -648,6 +653,10 @@ class FortyWeekRunner:
                     event_id=scheduled_ev.event_id,
                     title=scheduled_ev.title,
                     act=scheduled_ev.act,
+                    period_id=scheduled_ev.period_id,
+                    period_label=scheduled_ev.period_label,
+                    calendar_month=scheduled_ev.calendar_month,
+                    event_tier=scheduled_ev.event_tier,
                     description=scheduled_ev.description,
                     choice_id=chosen_choice.choice_id,
                     choice_label=chosen_choice.label,

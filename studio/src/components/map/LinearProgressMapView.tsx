@@ -36,6 +36,7 @@ interface TrailNodeMeta {
   mockScore?: number;
   mockTitle?: string;
   eventTitle?: string;
+  eventPeriod?: string;
   switchLabel?: string;
   winRate: number;
   san: number;
@@ -66,25 +67,29 @@ export const LinearProgressMapView: React.FC<LinearProgressMapViewProps> = ({
   }, [currentStep]);
 
   const trailNodes = useMemo<TrailNodeMeta[]>(() => {
-    const nodes: TrailNodeMeta[] = run.weeks.map((w) => ({
-      step: w.week,
-      label: `W${w.week}`,
-      act: w.act,
-      isFinal: false,
-      isMock: Boolean(w.mock_exam),
-      isEvent: Boolean(w.event || (w.events && w.events.length > 0)),
-      isSwitch: Boolean(w.route_switch),
-      mockScore: w.mock_exam?.awarded_score,
-      mockTitle: w.mock_exam?.title,
-      eventTitle: w.event?.title ?? w.events?.[0]?.title,
-      switchLabel: w.route_switch ? formatRouteDisplay(w.route_switch.to_route).shortLabel : undefined,
-      winRate: w.monte_carlo.win_rate,
-      san: w.san,
-      p50: w.monte_carlo.p50,
-      hoursCum: w.hours_cumulative,
-      unlockedCount: w.unlocked_count,
-      monologue: w.monologue,
-    }));
+    const nodes: TrailNodeMeta[] = run.weeks.map((w) => {
+      const ev = w.event ?? w.events?.[0];
+      return {
+        step: w.week,
+        label: `W${w.week}`,
+        act: w.act,
+        isFinal: false,
+        isMock: Boolean(w.mock_exam),
+        isEvent: Boolean(ev),
+        isSwitch: Boolean(w.route_switch),
+        mockScore: w.mock_exam?.awarded_score,
+        mockTitle: w.mock_exam?.title,
+        eventTitle: ev?.title,
+        eventPeriod: ev?.period_label ?? ev?.calendar_month ?? undefined,
+        switchLabel: w.route_switch ? formatRouteDisplay(w.route_switch.to_route).shortLabel : undefined,
+        winRate: w.monte_carlo.win_rate,
+        san: w.san,
+        p50: w.monte_carlo.p50,
+        hoursCum: w.hours_cumulative,
+        unlockedCount: w.unlocked_count,
+        monologue: w.monologue,
+      };
+    });
 
     nodes.push({
       step: totalSteps,
@@ -376,7 +381,7 @@ export const LinearProgressMapView: React.FC<LinearProgressMapViewProps> = ({
                 )}
                 {selectedNode.eventTitle && (
                   <span className="px-2 py-0.5 rounded bg-amber-950/70 border border-amber-500/40 text-amber-200 text-[11px]">
-                    事件：{selectedNode.eventTitle}
+                    {selectedNode.eventPeriod ? `${selectedNode.eventPeriod} · ` : ''}事件：{selectedNode.eventTitle}
                   </span>
                 )}
                 {selectedNode.switchLabel && (

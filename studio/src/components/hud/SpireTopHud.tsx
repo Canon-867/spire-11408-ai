@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { Box, ChevronDown, ChevronUp, Palette, Upload } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Box, ChevronDown, ChevronUp, Palette, Settings2, Upload, X } from 'lucide-react';
 import {
   ACT_SHORT_LABELS,
   ARCHETYPE_LABELS,
@@ -13,7 +13,12 @@ import type {
   SchoolCutoff,
   StudioViewMode,
 } from '../../types/schema';
-import { DESK_LIGHTING_MODES, type DeskLightingMode } from '../desk/DeskStage';
+import {
+  CAMERA_PRESET_LABELS,
+  DESK_LIGHTING_MODES,
+  type DeskCameraPreset,
+  type DeskLightingMode,
+} from '../desk/DeskStage';
 import { WinRateChartPopover } from './WinRateChartPopover';
 
 const VIEW_TABS: Array<{ id: StudioViewMode; label: string }> = [
@@ -43,6 +48,8 @@ export interface SpireTopHudProps {
   onChangeLightingMode: (mode: DeskLightingMode) => void;
   exposure: number;
   onChangeExposure: (val: number) => void;
+  cameraPreset?: DeskCameraPreset;
+  onChangeCameraPreset?: (preset: DeskCameraPreset) => void;
   renderMode?: '3d' | 'photo';
   onToggleRenderMode?: () => void;
   onOpenArtModal?: () => void;
@@ -68,6 +75,8 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
   onChangeLightingMode,
   exposure,
   onChangeExposure,
+  cameraPreset = 'overview',
+  onChangeCameraPreset,
   renderMode,
   onToggleRenderMode,
   onOpenArtModal,
@@ -77,6 +86,18 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
   onImportRunFile,
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isSettingsOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsSettingsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isSettingsOpen]);
 
   const isFinal = currentStep > run.weeks.length;
   const weekRec = run.weeks[Math.min(run.weeks.length - 1, Math.max(0, currentStep - 1))];
@@ -110,12 +131,6 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
         ? 'bg-sky-400'
         : 'bg-[#d4aa5c]';
 
-  const cycleLighting = () => {
-    const idx = LIGHTING_ORDER.indexOf(lightingMode);
-    const next = LIGHTING_ORDER[(idx + 1) % LIGHTING_ORDER.length];
-    onChangeLightingMode(next);
-  };
-
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -126,16 +141,16 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
 
   return (
     <>
-      <header className="spire-bar absolute inset-x-0 top-0 z-30 px-2.5 pt-1.5 pb-1 select-none">
-        {/* Tier 1: Ultra-Slim Spire Broadcast Bar */}
-        <div className="flex items-center justify-between gap-2 text-[11px] leading-none">
-          {/* Top-Left: Knowledge Deck + Route/Archetype + Week/Act + SAN + Hours */}
-          <div className="flex items-center gap-1 min-w-0 flex-1 overflow-hidden">
+      <header className="spire-bar absolute inset-x-0 top-0 z-30 px-3 pt-2 pb-1.5 select-none">
+        {/* Tier 1: Minimalist Game Broadcast Bar (Left core stats · Center Win Rate · Right profile + Settings) */}
+        <div className="flex items-center justify-between gap-2.5 text-xs leading-tight">
+          {/* Top-Left: Knowledge Deck + Week/Act + SAN */}
+          <div className="flex items-center gap-1.5 min-w-0 flex-1 overflow-hidden">
             <button
               type="button"
               onClick={onToggleDeck}
               aria-expanded={isDeckOpen}
-              className={`shrink-0 px-2 py-1 rounded border font-semibold flex items-center gap-1 transition-colors ${
+              className={`shrink-0 px-2.5 py-1.5 rounded border font-semibold flex items-center gap-1.5 transition-colors ${
                 isDeckOpen
                   ? 'bg-[#2a2117] border-[#d4aa5c] text-[#f3ede2]'
                   : 'bg-[#15110d]/90 hover:bg-[#211b15] border-[#d4aa5c]/45 text-[#f3ede2]'
@@ -143,42 +158,26 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
               title="展开/收起 11408 知识卡组与 FSRS 记忆状态"
             >
               <span>🃏 知识卡组</span>
-              <span className="px-1 py-0.5 rounded bg-[#d4aa5c]/20 text-[#d4aa5c] font-mono text-[10px]">
+              <span className="px-1.5 py-0.5 rounded bg-[#d4aa5c]/20 text-[#d4aa5c] font-mono text-[11px] font-bold tabular-nums">
                 {unlockedCount}/78
               </span>
             </button>
 
-            {/* Route & Archetype Pill */}
-            <div
-              className="hidden md:flex items-center gap-1 px-1.5 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 text-[#f3ede2]/90 shrink-0"
-              title={`${run.profile_name} · ${ARCHETYPE_LABELS[run.archetype]}`}
-            >
-              <span className={`w-1.5 h-1.5 rounded-full ${routeDotColor}`} />
-              <span className="font-medium truncate max-w-[92px]">
-                {ARCHETYPE_LABELS[run.archetype]} · {activeRoute.shortLabel}
-              </span>
-              {run.exam_year_difficulty && run.exam_year_difficulty !== 'normal' && (
-                <span className="text-[10px] px-1 rounded bg-[#dc2626]/25 text-red-200 border border-[#dc2626]/40">
-                  {run.exam_year_difficulty === 'hard' ? '偶数年' : '偏易年'}
-                </span>
-              )}
-            </div>
-
             {/* Week / Act Pill */}
-            <div className="px-1.5 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 text-[#d4aa5c] font-mono font-semibold shrink-0 tabular-nums">
+            <div className="px-2.5 py-1.5 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 text-[#d4aa5c] font-mono font-semibold shrink-0 tabular-nums">
               {isFinal ? 'Final' : `W${String(weekRec.week).padStart(2, '0')}/40`}
-              <span className="hidden 2xl:inline text-[#f3ede2]/75 font-sans font-normal ml-1">
+              <span className="hidden xl:inline text-[#f3ede2]/75 font-sans font-normal ml-1.5">
                 · {ACT_SHORT_LABELS[currentAct]}
               </span>
             </div>
 
-            {/* SAN Blood Bar */}
+            {/* SAN Compact Bar */}
             <div
-              className="flex items-center gap-1 px-1.5 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 shrink-0"
-              title={`心态 SAN ${san.toFixed(1)}/100 · 疲劳 ${weekRec.fatigue.toFixed(0)}`}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 shrink-0"
+              title={`心态 SAN ${san.toFixed(1)}/100 · 疲劳 ${weekRec.fatigue.toFixed(0)} · 累计 ${Math.round(hoursCum)}/${Math.round(run.budget_hours_total)}h`}
             >
-              <span className="text-[10px] text-[#f3ede2]/65 font-semibold">SAN</span>
-              <div className="w-8 h-1.5 rounded-xs bg-[#261f18] overflow-hidden">
+              <span className="text-[11px] text-[#f3ede2]/70 font-semibold">SAN</span>
+              <div className="w-9 h-1.5 rounded-xs bg-[#261f18] overflow-hidden">
                 <div
                   className={`h-full transition-all duration-300 ${sanBarColor}`}
                   style={{ width: `${Math.max(0, Math.min(100, san))}%` }}
@@ -188,32 +187,23 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
                 {Math.round(san)}
               </span>
             </div>
-
-            {/* Cumulative Hours */}
-            <div
-              className="hidden 2xl:flex items-center gap-1 px-1.5 py-1 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 font-mono text-[#f3ede2]/80 shrink-0 tabular-nums"
-              title={`累计投入 ${hoursCum.toFixed(1)} 小时 / 总预算 ${run.budget_hours_total} 小时`}
-            >
-              <span>{Math.round(hoursCum)}</span>
-              <span className="text-[#f3ede2]/45">/ {Math.round(run.budget_hours_total)}h</span>
-            </div>
           </div>
 
-          {/* Top-Center: Dark-Gold Spire Floating AI Win-Rate Badge */}
+          {/* Top-Center: Dark-Gold Floating AI Win-Rate Badge */}
           <button
             type="button"
             onClick={onToggleWinRate}
             aria-expanded={isWinRateOpen}
-            className="spire-gold-badge shrink-0 rounded-lg px-3 py-1 flex items-center gap-2.5 hover:border-[#d4aa5c] transition-colors"
+            className="spire-gold-badge shrink-0 rounded-lg px-3.5 py-1.5 flex items-center gap-3 hover:border-[#d4aa5c] transition-colors"
             title="点击展开 40 周 985 胜率曲线、P10/P50/P90 区间与四科单科线"
           >
             <div className="text-left">
-              <div className="text-[10px] text-[#d4aa5c]/85 tracking-wider">
+              <div className="text-[11px] text-[#d4aa5c]/90 font-medium tracking-wide">
                 AI 预测胜率 · {shortSchoolName(run.target_school_name)}
               </div>
               <div className="mt-0.5 flex items-baseline gap-1.5 tabular-nums">
                 <span
-                  className={`text-sm font-bold font-mono ${
+                  className={`text-base font-bold font-mono ${
                     isFinal
                       ? run.final_exam.admitted
                         ? 'text-emerald-300'
@@ -233,7 +223,7 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
                 </span>
                 {!isFinal && Math.abs(winDelta) >= 0.002 && (
                   <span
-                    className={`text-[10px] font-mono ${
+                    className={`text-[11px] font-mono ${
                       winDelta > 0 ? 'text-emerald-400' : 'text-red-400'
                     }`}
                   >
@@ -244,39 +234,39 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
               </div>
             </div>
 
-            <div className="h-5 w-px bg-[#d4aa5c]/30" />
+            <div className="h-6 w-px bg-[#d4aa5c]/30" />
 
             <div className="text-left tabular-nums">
-              <div className="text-[10px] text-[#f3ede2]/65">
+              <div className="text-[11px] text-[#f3ede2]/70">
                 {isFinal ? '初试总分 / 当年线' : 'P50 估分 / 均线'}
               </div>
-              <div className="mt-0.5 text-xs font-bold font-mono text-[#f3ede2]">
+              <div className="mt-0.5 text-sm font-bold font-mono text-[#f3ede2]">
                 {p50Total.toFixed(1)}
-                <span className="text-[#f3ede2]/50 font-normal"> / {targetCutoff.toFixed(0)}</span>
+                <span className="text-[#f3ede2]/55 font-normal"> / {targetCutoff.toFixed(0)}</span>
               </div>
             </div>
 
             {isWinRateOpen ? (
-              <ChevronUp className="w-3.5 h-3.5 text-[#d4aa5c]" />
+              <ChevronUp className="w-4 h-4 text-[#d4aa5c]" />
             ) : (
-              <ChevronDown className="w-3.5 h-3.5 text-[#d4aa5c]" />
+              <ChevronDown className="w-4 h-4 text-[#d4aa5c]" />
             )}
           </button>
 
-          {/* Top-Right: Run Switcher + .run_log.json Import + Lighting Controls */}
+          {/* Top-Right: Compact Profile Pill + Settings Popover Trigger */}
           <div className="flex items-center justify-end gap-1.5 min-w-0 flex-1">
-            <select
-              aria-label="切换实况局日志"
-              value={activeRunId}
-              onChange={(e) => onSelectRunId(e.target.value)}
-              className="bg-[#15110d]/90 border border-[#d4aa5c]/30 rounded px-1.5 py-1 text-[#f3ede2] outline-none max-w-[132px] xl:max-w-[165px] truncate"
+            <div
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#15110d]/85 border border-[#d4aa5c]/25 text-[#f3ede2]/90 max-w-[185px]"
+              title={`${run.profile_name} · ${ARCHETYPE_LABELS[run.archetype]} · ${activeRoute.shortLabel}`}
             >
-              {manifestRuns.map((entry) => (
-                <option key={entry.run_id} value={entry.run_id}>
-                  {entry.profile_name}
-                </option>
-              ))}
-            </select>
+              <span className={`w-2 h-2 rounded-full shrink-0 ${routeDotColor}`} />
+              <span className="font-medium truncate">{run.profile_name}</span>
+              {run.exam_year_difficulty && run.exam_year_difficulty !== 'normal' && (
+                <span className="shrink-0 text-[11px] px-1 rounded bg-[#dc2626]/25 text-red-200 border border-[#dc2626]/40">
+                  {run.exam_year_difficulty === 'hard' ? '偶数年' : '偏易年'}
+                </span>
+              )}
+            </div>
 
             <input
               ref={fileInputRef}
@@ -286,50 +276,30 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
               className="hidden"
               aria-label="上传 run_log.json 文件"
             />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="shrink-0 px-2 py-1 rounded bg-[#15110d]/90 hover:bg-[#221b15] border border-[#d4aa5c]/35 text-[#d4aa5c] flex items-center gap-1 transition-colors"
-              title="导入本地 .run_log.json 文件（也支持直接拖拽至桌面）"
-            >
-              <Upload className="w-3 h-3" />
-              <span className="hidden md:inline">导入日志</span>
-            </button>
 
             <button
               type="button"
-              onClick={cycleLighting}
-              className="shrink-0 px-2 py-1 rounded bg-[#15110d]/90 hover:bg-[#221b15] border border-[#d4aa5c]/25 text-[#f3ede2]/85 transition-colors"
-              title="切换考桌环境光源"
+              onClick={() => setIsSettingsOpen((o) => !o)}
+              aria-expanded={isSettingsOpen}
+              className={`shrink-0 px-2.5 py-1.5 rounded border font-semibold flex items-center gap-1.5 transition-colors ${
+                isSettingsOpen
+                  ? 'bg-[#2a2117] border-[#d4aa5c] text-[#f3ede2]'
+                  : 'bg-[#15110d]/90 hover:bg-[#221b15] border-[#d4aa5c]/40 text-[#d4aa5c]'
+              }`}
+              title="打开场景光源、3D机位、实况局切换与日志导入设置"
             >
-              {DESK_LIGHTING_MODES[lightingMode].label}
+              <Settings2 className="w-3.5 h-3.5" />
+              <span>场景与局</span>
             </button>
-
-            <label
-              className="hidden xl:flex items-center gap-1 px-2 py-0.5 rounded bg-[#15110d]/85 border border-[#d4aa5c]/20 text-[#f3ede2]/75 shrink-0"
-              title="微调桌面曝光亮度"
-            >
-              <span className="text-[10px]">曝光</span>
-              <input
-                type="range"
-                aria-label="桌面曝光"
-                min={0.82}
-                max={1.22}
-                step={0.02}
-                value={exposure}
-                onChange={(e) => onChangeExposure(parseFloat(e.target.value))}
-                className="w-11 accent-[#d4aa5c]"
-              />
-            </label>
           </div>
         </div>
 
-        {/* Tier 2: Compact Studio View-Mode Tabs + Art & 3D Toggle */}
+        {/* Tier 2: Clean Centered Studio Navigation + Art Gallery */}
         <nav
           aria-label="演播室视图模式"
-          className="mt-1 flex items-center justify-center gap-2 flex-wrap"
+          className="mt-1.5 flex items-center justify-center gap-2 flex-wrap"
         >
-          <div className="inline-flex items-center gap-0.5 rounded-md bg-[#15110d]/85 border border-[#d4aa5c]/25 p-0.5 text-[11px]">
+          <div className="inline-flex items-center gap-0.5 rounded-md bg-[#15110d]/85 border border-[#d4aa5c]/25 p-0.5 text-xs">
             {VIEW_TABS.map((tab) => {
               const active = viewMode === tab.id;
               return (
@@ -338,10 +308,10 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
                   type="button"
                   onClick={() => onChangeViewMode(tab.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`px-2.5 py-0.5 rounded-xs transition-colors font-medium ${
+                  className={`px-3 py-1 rounded-xs transition-colors font-medium ${
                     active
                       ? 'bg-[#d4aa5c]/20 text-[#d4aa5c] border border-[#d4aa5c]/45 font-semibold'
-                      : 'text-[#f3ede2]/70 hover:text-[#f3ede2] hover:bg-[#f3ede2]/5 border border-transparent'
+                      : 'text-[#f3ede2]/75 hover:text-[#f3ede2] hover:bg-[#f3ede2]/5 border border-transparent'
                   }`}
                 >
                   {tab.label}
@@ -350,33 +320,166 @@ export const SpireTopHud: React.FC<SpireTopHudProps> = ({
             })}
           </div>
 
-          <div className="inline-flex items-center gap-1 text-[11px]">
-            {onOpenArtModal && (
-              <button
-                type="button"
-                onClick={onOpenArtModal}
-                className="px-2 py-0.5 rounded-md bg-[#15110d]/85 hover:bg-[#221b15] border border-[#d4aa5c]/35 text-[#d4aa5c] flex items-center gap-1 transition-colors"
-                title="查看《邪恶冥刻》风格美术初版资产与后续排期"
-              >
-                <Palette className="w-3 h-3" />
-                <span>美术初版</span>
-              </button>
-            )}
-
-            {onToggleRenderMode && renderMode && (
-              <button
-                type="button"
-                onClick={onToggleRenderMode}
-                className="px-2 py-0.5 rounded-md bg-[#15110d]/85 hover:bg-[#221b15] border border-[#d4aa5c]/30 text-[#f3ede2]/85 flex items-center gap-1 transition-colors"
-                title="在 Three.js 3D 建模桌面与 2D 实拍底图间切换"
-              >
-                <Box className="w-3 h-3 text-[#d4aa5c]" />
-                <span>{renderMode === '3d' ? '3D 建模桌' : '2D 底图'}</span>
-              </button>
-            )}
-          </div>
+          {onOpenArtModal && (
+            <button
+              type="button"
+              onClick={onOpenArtModal}
+              className="px-2.5 py-1 rounded-md bg-[#15110d]/85 hover:bg-[#221b15] border border-[#d4aa5c]/35 text-[#d4aa5c] text-xs font-medium flex items-center gap-1.5 transition-colors"
+              title="查看《邪恶冥刻》风格美术初版资产与后续排期"
+            >
+              <Palette className="w-3.5 h-3.5" />
+              <span>美术初版</span>
+            </button>
+          )}
         </nav>
       </header>
+
+      {/* Click-away Backdrop & Popover for 场景与实况设置 */}
+      {isSettingsOpen && (
+        <div
+          className="absolute inset-0 z-40 flex items-start justify-end pt-14 pr-3 bg-[#0d0a08]/35"
+          onClick={() => setIsSettingsOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-label="场景与实况设置"
+            onClick={(e) => e.stopPropagation()}
+            className="w-[min(92vw,340px)] spire-panel rounded-xl p-4 text-xs text-[#f3ede2] space-y-3.5 shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-[#d4aa5c]/25 pb-2">
+              <div className="font-bold text-sm text-[#d4aa5c] flex items-center gap-1.5">
+                <Settings2 className="w-4 h-4" />
+                <span>场景与实况设置</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsSettingsOpen(false)}
+                aria-label="关闭场景与实况设置"
+                className="p-1 rounded hover:bg-[#221b15] text-[#f3ede2]/75 hover:text-[#f3ede2]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Active Run Metadata */}
+            <div className="rounded-lg bg-[#0d0a08]/75 border border-[#d4aa5c]/20 px-3 py-2 text-[#f3ede2]/85 space-y-1">
+              <div className="font-semibold text-[#d4aa5c]">
+                {ARCHETYPE_LABELS[run.archetype]} · {activeRoute.shortLabel}
+              </div>
+              <div className="font-mono text-[11px] text-[#f3ede2]/70 tabular-nums">
+                累计学时 {Math.round(hoursCum)} / {Math.round(run.budget_hours_total)}h · 已开{' '}
+                {unlockedCount}/78 卡
+              </div>
+            </div>
+
+            {/* Run Log Switcher & JSON Import */}
+            <div className="space-y-1.5">
+              <div className="text-[#d4aa5c]/90 font-semibold">实况对局与日志导入</div>
+              <select
+                aria-label="切换实况局日志"
+                value={activeRunId}
+                onChange={(e) => onSelectRunId(e.target.value)}
+                className="w-full bg-[#15110d] border border-[#d4aa5c]/35 rounded-md px-2.5 py-1.5 text-xs text-[#f3ede2] outline-none"
+              >
+                {manifestRuns.map((entry) => (
+                  <option key={entry.run_id} value={entry.run_id}>
+                    {entry.profile_name}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full px-3 py-1.5 rounded-md bg-[#1d1711] hover:bg-[#2a2119] border border-[#d4aa5c]/35 text-[#d4aa5c] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                <span>导入本地 .run_log.json</span>
+              </button>
+            </div>
+
+            {/* 3D Camera Preset */}
+            {onChangeCameraPreset && renderMode === '3d' && (
+              <div className="space-y-1.5">
+                <div className="text-[#d4aa5c]/90 font-semibold">3D 考桌机位</div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {CAMERA_PRESET_LABELS.map((cam) => (
+                    <button
+                      key={cam.id}
+                      type="button"
+                      onClick={() => onChangeCameraPreset(cam.id)}
+                      className={`px-2.5 py-1.5 rounded border text-xs transition-colors ${
+                        cameraPreset === cam.id
+                          ? 'bg-[#d4aa5c] text-[#0d0a08] border-[#e0b86b] font-bold'
+                          : 'bg-[#15110d] text-[#f3ede2]/80 border-[#d4aa5c]/25 hover:border-[#d4aa5c]/50'
+                      }`}
+                    >
+                      {cam.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Lighting Mode & Exposure */}
+            <div className="space-y-2">
+              <div className="text-[#d4aa5c]/90 font-semibold">考桌环境光源</div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {LIGHTING_ORDER.map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => onChangeLightingMode(mode)}
+                    className={`px-2 py-1.5 rounded border text-[11px] font-medium transition-colors ${
+                      lightingMode === mode
+                        ? 'bg-[#d4aa5c]/25 border-[#d4aa5c] text-[#d4aa5c] font-bold'
+                        : 'bg-[#15110d] border-[#d4aa5c]/25 text-[#f3ede2]/80 hover:border-[#d4aa5c]/50'
+                    }`}
+                  >
+                    {DESK_LIGHTING_MODES[mode].label}
+                  </button>
+                ))}
+              </div>
+
+              <label className="flex items-center justify-between gap-2 pt-1 text-[#f3ede2]/85">
+                <span>桌面曝光</span>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="range"
+                    aria-label="桌面曝光"
+                    min={0.82}
+                    max={1.22}
+                    step={0.02}
+                    value={exposure}
+                    onChange={(e) => onChangeExposure(parseFloat(e.target.value))}
+                    className="w-28 accent-[#d4aa5c]"
+                  />
+                  <span className="font-mono text-[11px] text-[#d4aa5c] w-9 text-right tabular-nums">
+                    {exposure.toFixed(2)}
+                  </span>
+                </div>
+              </label>
+            </div>
+
+            {/* 3D / 2D Render Mode */}
+            {onToggleRenderMode && renderMode && (
+              <div className="pt-2 border-t border-[#d4aa5c]/20">
+                <button
+                  type="button"
+                  onClick={onToggleRenderMode}
+                  className="w-full px-3 py-1.5 rounded-md bg-[#15110d] hover:bg-[#221b15] border border-[#d4aa5c]/35 text-[#f3ede2] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <Box className="w-3.5 h-3.5 text-[#d4aa5c]" />
+                  <span>
+                    {renderMode === '3d'
+                      ? '当前：3D 建模桌（点击切 2D 底图）'
+                      : '当前：2D 实拍底图（点击切 3D 建模桌）'}
+                  </span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Click-away Backdrop & Popover for WinRateChartPopover */}
       {isWinRateOpen && (

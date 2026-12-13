@@ -456,6 +456,8 @@ export const App: React.FC<StudioAppProps> = ({
       <WeekDecisionModal
         run={run}
         currentStep={currentStep}
+        events={catalogs.events}
+        cards={catalogs.cards}
         collapsed={isDecisionCollapsed}
         onToggleCollapsed={() => setIsDecisionCollapsed((c) => !c)}
         onInspectMock={(wk) => {
@@ -501,6 +503,9 @@ export const App: React.FC<StudioAppProps> = ({
         currentStep={currentStep}
         isPlaying={isPlaying}
         speed={speed}
+        hideMonologuePill={
+          viewMode === 'replay' && !isDecisionCollapsed && currentStep <= run.weeks.length
+        }
         onTogglePlay={() => {
           if (viewMode !== 'replay') {
             setViewMode('replay');
@@ -570,6 +575,8 @@ export const App: React.FC<StudioAppProps> = ({
       onChangeLightingMode={setLightingMode}
       exposure={exposure}
       onChangeExposure={setExposure}
+      cameraPreset={cameraPreset}
+      onChangeCameraPreset={setCameraPreset}
       renderMode={renderMode}
       onToggleRenderMode={() => setRenderMode((m) => (m === '3d' ? 'photo' : '3d'))}
       onOpenArtModal={() => setIsArtModalOpen((o) => !o)}

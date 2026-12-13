@@ -227,6 +227,10 @@ export interface WeekEventRecord {
   event_id: string;
   title: string;
   act?: Act;
+  period_id?: string | null;
+  period_label?: string | null;
+  calendar_month?: string | null;
+  event_tier?: 'milestone' | 'seasonal' | 'campus' | string | null;
   description?: string;
   narrative?: string;
   category?: string;
@@ -561,12 +565,25 @@ export interface EventChoiceDef {
   note?: string;
 }
 
+export interface EventTriggerConditions {
+  year_difficulties?: ExamYearDifficulty[] | null;
+  candidate_ids?: string[] | null;
+  boost_multiplier?: number;
+}
+
 export interface RandomEventDef {
   event_id: string;
   title: string;
   act?: Act;
   min_week?: number;
   max_week?: number;
+  period_id?: string | null;
+  period_label?: string | null;
+  calendar_month?: string | null;
+  event_tier?: 'milestone' | 'seasonal' | 'campus' | string | null;
+  weight?: number;
+  condition_hint?: string | null;
+  trigger_conditions?: EventTriggerConditions | null;
   category?: string;
   description: string;
   tags?: string[];

@@ -25,8 +25,8 @@ class TestEventsAndArena(unittest.TestCase):
         cls.catalog = load_events()
         cls.runner = FortyWeekRunner()
 
-    def test_events_catalog_has_at_least_24_valid_events_and_no_relics_potions(self) -> None:
-        self.assertGreaterEqual(len(self.catalog), 24)
+    def test_events_catalog_has_36_plus_period_events_and_no_relics_potions(self) -> None:
+        self.assertGreaterEqual(len(self.catalog), 36)
         ids = [ev.event_id for ev in self.catalog.events]
         self.assertEqual(len(ids), len(set(ids)), "Duplicate event_id found in events.json")
 
@@ -35,21 +35,36 @@ class TestEventsAndArena(unittest.TestCase):
             act: len(self.catalog.events_for_act(act))
             for act in (Act.ACT1_FOUNDATION, Act.ACT2_REINFORCEMENT, Act.ACT3_SPRINT)
         }
-        self.assertGreaterEqual(act_counts[Act.ACT1_FOUNDATION], 6)
-        self.assertGreaterEqual(act_counts[Act.ACT2_REINFORCEMENT], 6)
-        self.assertGreaterEqual(act_counts[Act.ACT3_SPRINT], 6)
+        self.assertGreaterEqual(act_counts[Act.ACT1_FOUNDATION], 8)
+        self.assertGreaterEqual(act_counts[Act.ACT2_REINFORCEMENT], 12)
+        self.assertGreaterEqual(act_counts[Act.ACT3_SPRINT], 12)
 
-        # Zero relics / potions anywhere in events.json
+        # Covers all 8 calendar periods across March -> December
+        expected_periods = [
+            "p1_march_launch",
+            "p2_late_spring_finals",
+            "p3_summer_heat",
+            "p4_sept_syllabus_prereg",
+            "p5_oct_reg_past_papers",
+            "p6_nov_confirm_mocks",
+            "p7_early_dec_cram",
+            "p8_final_week_eve",
+        ]
+        for pid in expected_periods:
+            evs = self.catalog.events_for_period(pid)
+            self.assertGreaterEqual(len(evs), 4, f"Period {pid} should have >=4 events")
+
+        # Zero relics / potions / monsters anywhere in events.json
         raw_text = Path(DEFAULT_EVENTS_PATH).read_text(encoding="utf-8").lower()
-        for forbidden in ("遗物", "relic", "药水", "potion"):
+        for forbidden in ("遗物", "relic", "药水", "potion", "怪物", "卡通人物"):
             self.assertNotIn(forbidden, raw_text, f"Forbidden token '{forbidden}' found in events.json")
 
-        # Check all choices have valid archetype weights and distinct tactical options
+        # Check all choices have strictly 3 distinct tactical options and valid archetype weights
         raw_json = json.loads(raw_text)
-        self.assertGreaterEqual(len(raw_json["events"]), 24)
+        self.assertGreaterEqual(len(raw_json["events"]), 36)
         for ev in self.catalog.events:
-            self.assertGreaterEqual(len(ev.choices), 2)
-            self.assertLessEqual(len(ev.choices), 3)
+            self.assertEqual(len(ev.choices), 3, f"{ev.event_id} must have 3 choices")
+            self.assertTrue(ev.period_id and ev.period_label and ev.calendar_month)
             for ch in ev.choices:
                 for arch in (Archetype.STEADY, Archetype.GAMBLER, Archetype.ANXIOUS):
                     self.assertIn(arch, ch.archetype_weights)
@@ -61,10 +76,24 @@ class TestEventsAndArena(unittest.TestCase):
         self.assertGreaterEqual(len(sched1), 5)
         self.assertLessEqual(len(sched1), 7)
 
+        # Verify spacing >= 2 weeks and all 3 acts represented cleanly
+        for s in (42, 2026, 777):
+            sched = schedule_run_events(
+                self.catalog,
+                seed=s,
+                exam_year_difficulty="hard",
+                candidate_id="campus_junior_busy",
+            )
+            weeks = sorted(sched.keys())
+            self.assertGreaterEqual(len(weeks), 6)
+            for a, b in zip(weeks, weeks[1:]):
+                self.assertGreaterEqual(b - a, 2, f"Events too close at seed={s}: W{a}, W{b}")
+
         log = self.runner.run(RunProfileId.STEADY_RED, "zju_cs_11408", seed=2026)
         week_events = [w.event for w in log.weeks if w.event is not None]
         self.assertGreaterEqual(len(week_events), 5)
         self.assertEqual(len(week_events), log.summary.events_triggered)
+        self.assertTrue(all(ev.period_id and ev.period_label and ev.calendar_month for ev in week_events))
         self.assertEqual(
             len({ev.event_id for ev in week_events}),
             len(week_events),

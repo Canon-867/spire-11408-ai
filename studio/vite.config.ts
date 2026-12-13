@@ -75,6 +75,18 @@ function repoDataFallbackPlugin(): Plugin {
 
   const middleware = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
     const rawUrl = (req.url ?? '').split('?')[0];
+    if (rawUrl.startsWith('/assets/art/') && rawUrl.endsWith('.webp')) {
+      const fileName = path.basename(rawUrl);
+      const artFile = path.join(studioDir, 'public', 'assets', 'art', fileName);
+      if (fs.existsSync(artFile) && fs.statSync(artFile).isFile()) {
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'image/webp');
+        res.setHeader('Cache-Control', 'public, max-age=86400, immutable');
+        res.end(fs.readFileSync(artFile));
+        return;
+      }
+    }
+
     if (!rawUrl.startsWith('/data/')) {
       next();
       return;

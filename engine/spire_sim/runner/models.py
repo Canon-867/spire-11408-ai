@@ -39,6 +39,10 @@ class WeekEventRecord(BaseModel):
     event_id: str
     title: str
     act: Act
+    period_id: str | None = None
+    period_label: str | None = None
+    calendar_month: str | None = None
+    event_tier: str | None = None
     description: str
     choice_id: str
     choice_label: str
