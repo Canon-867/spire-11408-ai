@@ -415,8 +415,14 @@ export interface HumanGameState {
 }
 
 const STORAGE_KEY = 'spire_11408_human_save_v1';
+let _headlessBypassStorage = false;
+
+export function setHeadlessStorageBypass(enabled: boolean): void {
+  _headlessBypassStorage = enabled;
+}
 
 export function saveHumanGame(state: HumanGameState): void {
+  if (_headlessBypassStorage) return;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
@@ -1763,12 +1769,14 @@ export function archiveHumanRun(state: HumanGameState): ArchivedRunEntry {
     admitted: runLog.final_exam.admitted,
     runLog,
   };
-  try {
-    const existing = loadArchivedRuns().filter((item) => item.runId !== entry.runId);
-    const updated = [entry, ...existing].slice(0, MAX_ARCHIVED_RUNS);
-    window.localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(updated));
-  } catch {
-    // Ignore storage quota errors
+  if (!_headlessBypassStorage) {
+    try {
+      const existing = loadArchivedRuns().filter((item) => item.runId !== entry.runId);
+      const updated = [entry, ...existing].slice(0, MAX_ARCHIVED_RUNS);
+      window.localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(updated));
+    } catch {
+      // Ignore storage quota errors
+    }
   }
   return entry;
 }

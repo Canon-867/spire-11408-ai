@@ -9,7 +9,9 @@ import {
   CheckCircle2,
   Compass,
   Download,
+  EyeOff,
   FastForward,
+  FlaskConical,
   HeartPulse,
   History,
   Loader2,
@@ -55,6 +57,7 @@ export interface HumanPlayOverlayProps {
   onStepWithAi: () => void;
   onToggleAiSpeed: () => void;
   onOpenAiConfig: () => void;
+  onOpenTrainingLab?: () => void;
   onPickEventChoice: (choice: EventChoiceDef) => void;
   onPickRoute: (route: KaoyanRouteDef) => void;
   onSelectOfficialSchool: (school: SchoolCutoff) => void;
@@ -87,6 +90,7 @@ export const HumanPlayOverlay: React.FC<HumanPlayOverlayProps> = ({
   onStepWithAi,
   onToggleAiSpeed,
   onOpenAiConfig,
+  onOpenTrainingLab,
   onPickEventChoice,
   onPickRoute,
   onSelectOfficialSchool,
@@ -212,6 +216,16 @@ export const HumanPlayOverlay: React.FC<HumanPlayOverlayProps> = ({
             <span>{aiEngineBadge}</span>
           </span>
 
+          {aiConfig.dataAccessMode === 'no_data_blind' && (
+            <span
+              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-950/70 border border-amber-400/50 text-amber-200 text-[10px] font-semibold"
+              title="已开启不看历史数据模式：AI 仅凭当前盘面与实时前瞻搜索决策"
+            >
+              <EyeOff className="w-3 h-3" />
+              <span>无数据纯推演</span>
+            </span>
+          )}
+
           {canAiAct && (
             <>
               <button
@@ -267,11 +281,23 @@ export const HumanPlayOverlay: React.FC<HumanPlayOverlayProps> = ({
             type="button"
             onClick={onOpenAiConfig}
             className="px-2 py-1 rounded bg-[#15110d] hover:bg-[#221b15] border border-[#d4aa5c]/25 text-[#f3ede2]/80 text-[11px] flex items-center gap-1"
-            title="配置内置策略风格或接入 DeepSeek / OpenAI / Ollama 真实大模型 API"
+            title="配置 6 种预设人设、不看历史数据开关或接入 DeepSeek / OpenAI / Ollama"
           >
             <SlidersHorizontal className="w-3 h-3 text-sky-300" />
-            <span>AI 模型设置</span>
+            <span>AI 设置</span>
           </button>
+
+          {onOpenTrainingLab && (
+            <button
+              type="button"
+              onClick={onOpenTrainingLab}
+              className="px-2 py-1 rounded bg-[#15110d] hover:bg-[#221b15] border border-amber-400/35 text-amber-200 text-[11px] flex items-center gap-1"
+              title="打开无头快速训练实验室：批量跑 60–360 局、A/B 对照与防版本漂移检验"
+            >
+              <FlaskConical className="w-3 h-3 text-amber-300" />
+              <span>快速训练</span>
+            </button>
+          )}
         </div>
 
         {/* Replay & Export shortcuts */}

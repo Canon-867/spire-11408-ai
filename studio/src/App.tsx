@@ -24,6 +24,7 @@ import { KnowledgeDeckDrawer } from './components/modals/KnowledgeDeckDrawer';
 import { WeekDecisionModal } from './components/modals/WeekDecisionModal';
 import { AiConfigModal } from './components/play/AiConfigModal';
 import { HumanPlayOverlay } from './components/play/HumanPlayOverlay';
+import { TrainingLabModal } from './components/play/TrainingLabModal';
 import { BattleReportView } from './components/report/BattleReportView';
 import { StartScreen } from './components/start/StartScreen';
 import {
@@ -33,6 +34,7 @@ import {
   type AiAgentConfig,
   type AiDecisionOutput,
 } from './lib/aiAutoPlayer';
+import { computeRulesFingerprint } from './lib/aiPolicyPriors';
 import {
   acknowledgeHumanMockExam,
   applyHumanEventChoice,
@@ -124,6 +126,7 @@ export const App: React.FC<StudioAppProps> = ({
   const [archivedRuns, setArchivedRuns] = useState<ArchivedRunEntry[]>(() => loadArchivedRuns());
   const [aiConfig, setAiConfig] = useState<AiAgentConfig>(() => loadAiAgentConfig());
   const [isAiConfigOpen, setIsAiConfigOpen] = useState<boolean>(false);
+  const [isTrainingLabOpen, setIsTrainingLabOpen] = useState<boolean>(false);
   const [isAiAutoPlay, setIsAiAutoPlay] = useState<boolean>(false);
   const [aiSpeed, setAiSpeed] = useState<'normal' | 'fast'>('normal');
   const [isAiThinking, setIsAiThinking] = useState<boolean>(false);
@@ -564,6 +567,16 @@ export const App: React.FC<StudioAppProps> = ({
     }
   }, [humanGame?.phase, humanGame?.runId]);
 
+  const rulesFingerprint = useMemo(
+    () =>
+      computeRulesFingerprint(
+        catalogs.kaoyanGuide?.routes ?? [],
+        catalogs.events,
+        catalogs.schools
+      ),
+    [catalogs.kaoyanGuide?.routes, catalogs.events, catalogs.schools]
+  );
+
   const aiStepInFlightRef = useRef<boolean>(false);
 
   const executeSingleAiStep = useCallback(async () => {
@@ -576,7 +589,8 @@ export const App: React.FC<StudioAppProps> = ({
         catalogs.kaoyanGuide?.routes ?? [],
         aiConfig,
         undefined,
-        catalogs.schools
+        catalogs.schools,
+        { rulesFingerprint }
       );
       setPendingAiDecision(decision);
       await new Promise((r) => window.setTimeout(r, aiSpeed === 'fast' ? 160 : 650));
@@ -597,6 +611,7 @@ export const App: React.FC<StudioAppProps> = ({
     catalogs.schools,
     aiConfig,
     aiSpeed,
+    rulesFingerprint,
     applyAiDecisionToState,
   ]);
 
@@ -607,7 +622,8 @@ export const App: React.FC<StudioAppProps> = ({
       !isAiAutoPlay ||
       !humanGame ||
       humanGame.phase === 'final_exam' ||
-      isAiConfigOpen
+      isAiConfigOpen ||
+      isTrainingLabOpen
     ) {
       return;
     }
@@ -625,7 +641,8 @@ export const App: React.FC<StudioAppProps> = ({
           catalogs.kaoyanGuide?.routes ?? [],
           aiConfig,
           controller.signal,
-          catalogs.schools
+          catalogs.schools,
+          { rulesFingerprint }
         );
         if (cancelled) return;
         setPendingAiDecision(decision);
@@ -657,8 +674,10 @@ export const App: React.FC<StudioAppProps> = ({
     isAiAutoPlay,
     humanGame,
     isAiConfigOpen,
+    isTrainingLabOpen,
     aiSpeed,
     aiConfig,
+    rulesFingerprint,
     catalogs.kaoyanGuide?.routes,
     catalogs.schools,
     applyAiDecisionToState,
@@ -706,6 +725,7 @@ export const App: React.FC<StudioAppProps> = ({
         }}
         onOpenCodex={(tab) => openCodex(tab)}
         onOpenAiConfig={() => setIsAiConfigOpen(true)}
+        onOpenTrainingLab={() => setIsTrainingLabOpen(true)}
         onOpenSettings={() => {
           setAppMode('ai_studio');
           setIsArtModalOpen(false);
@@ -764,6 +784,10 @@ export const App: React.FC<StudioAppProps> = ({
         onOpenAiConfig={() => {
           setIsAiAutoPlay(false);
           setIsAiConfigOpen(true);
+        }}
+        onOpenTrainingLab={() => {
+          setIsAiAutoPlay(false);
+          setIsTrainingLabOpen(true);
         }}
         onPickEventChoice={(choice) => {
           setIsAiAutoPlay(false);
@@ -965,6 +989,7 @@ export const App: React.FC<StudioAppProps> = ({
     isStarMapOpen ||
     codexState.open ||
     isAiConfigOpen ||
+    isTrainingLabOpen ||
     viewMode === 'map' ||
     viewMode === 'arena' ||
     viewMode === 'copilot' ||
@@ -1010,6 +1035,7 @@ export const App: React.FC<StudioAppProps> = ({
       {isAiConfigOpen && (
         <AiConfigModal
           config={aiConfig}
+          rulesFingerprint={rulesFingerprint}
           onSave={(next) => {
             setAiConfig(next);
             saveAiAgentConfig(next);
@@ -1018,10 +1044,34 @@ export const App: React.FC<StudioAppProps> = ({
               text:
                 next.provider === 'openai_compatible'
                   ? `已切换真实大模型代打：${next.model}`
-                  : `已切换内置策略 AI`,
+                  : `已切换内置策略 AI（${next.dataAccessMode === 'no_data_blind' ? '不看历史数据 · 纯实时推演' : '融合版本校验先验'}）`,
             });
           }}
+          onOpenTrainingLab={() => setIsTrainingLabOpen(true)}
           onClose={() => setIsAiConfigOpen(false)}
+        />
+      )}
+
+      {isTrainingLabOpen && (
+        <TrainingLabModal
+          routes={catalogs.kaoyanGuide?.routes ?? []}
+          events={catalogs.events}
+          schools={catalogs.schools}
+          rulesFingerprint={rulesFingerprint}
+          aiConfig={aiConfig}
+          onChangeDataAccessMode={(mode) => {
+            const next = { ...aiConfig, dataAccessMode: mode };
+            setAiConfig(next);
+            saveAiAgentConfig(next);
+            setNotice({
+              kind: 'ok',
+              text:
+                mode === 'no_data_blind'
+                  ? '已切换为「不看历史数据 · 纯实时推演」模式'
+                  : '已切换为「融合版本校验先验」模式（旧版数据自动隔离）',
+            });
+          }}
+          onClose={() => setIsTrainingLabOpen(false)}
         />
       )}
 

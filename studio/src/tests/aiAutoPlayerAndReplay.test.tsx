@@ -177,6 +177,7 @@ describe('v0.6.0 Real AI Auto-Player, Late Politics, English Strategies, Regiona
     const llmConfig: AiAgentConfig = {
       provider: 'openai_compatible',
       persona: 'steady',
+      dataAccessMode: 'hybrid_verified',
       baseUrl: 'https://api.deepseek.com/v1',
       model: 'deepseek-chat',
       apiKey: 'sk-test-mock-key',
@@ -223,4 +224,121 @@ describe('v0.6.0 Real AI Auto-Player, Late Politics, English Strategies, Regiona
 
     fetchSpy.mockRestore();
   });
+
+  it('v0.6.1: runs fast headless training across all 6 rational personas, produces paired A/B benchmark, enforces version fingerprint anti-stale guard, and supports no-data blind mode', async () => {
+    const {
+      computeRulesFingerprint,
+      evaluatePriorTrust,
+      loadTrainingPriors,
+    } = await import('../lib/aiPolicyPriors');
+    const { runHeadlessFastTraining } = await import('../lib/headlessTrainer');
+    const { AI_PERSONA_ORDER } = await import('../lib/aiAutoPlayer');
+    const { loadSavedHumanGame, saveHumanGame } = await import('../lib/humanGameEngine');
+
+    const eventsRaw = JSON.parse(
+      readFileSync(resolve(__dirname, '../../public/data/events/events.json'), 'utf-8')
+    ) as { events: RandomEventDef[] };
+    const guide = JSON.parse(
+      readFileSync(
+        resolve(__dirname, '../../public/data/curricula/kaoyan_routes_and_resources.json'),
+        'utf-8'
+      )
+    ) as KaoyanRoutesAndResourcesCatalog;
+    const schoolsRaw = JSON.parse(
+      readFileSync(
+        resolve(__dirname, '../../public/data/schools/schools_11408_ranking.json'),
+        'utf-8'
+      )
+    ) as { schools: SchoolCutoff[] };
+
+    // Sentinel human save must NOT be overwritten by headless batch training
+    const sentinel = createNewHumanGame({
+      school: schoolsRaw.schools[0],
+      yearDifficulty: 'normal',
+      backgroundId: 'cs_steady',
+      seed: 11111,
+      playedBy: 'human',
+    });
+    saveHumanGame(sentinel);
+
+    const fp = computeRulesFingerprint(guide.routes, eventsRaw.events, schoolsRaw.schools);
+    expect(fp).toMatch(/^v0\.6\.1-[0-9a-f]{8}$/);
+
+    const res = runHeadlessFastTraining({
+      episodes: 36,
+      routes: guide.routes,
+      events: eventsRaw.events,
+      schools: schoolsRaw.schools,
+      includeAbBenchmark: true,
+      saveToStorage: true,
+      collectSampleTrajectories: 2,
+    });
+
+    expect(res.episodes).toHaveLength(36);
+    expect(res.priors.rulesFingerprint).toBe(fp);
+    expect(res.priors.abBenchmark).toBeDefined();
+    expect(res.sampleTrajectories.length).toBeGreaterThan(20);
+    for (const p of AI_PERSONA_ORDER) {
+      expect(res.priors.personaStats[p]?.runs).toBeGreaterThan(0);
+    }
+
+    // Verify user live save was untouched
+    expect(loadSavedHumanGame()?.runId).toBe(sentinel.runId);
+
+    // Verify version-guard trust evaluation
+    const savedPriors = loadTrainingPriors();
+    expect(savedPriors?.rulesFingerprint).toBe(fp);
+
+    const verified = evaluatePriorTrust(savedPriors, fp, 'hybrid_verified');
+    expect(verified.status).toBe('verified');
+    expect(verified.trustWeight).toBeGreaterThan(0);
+    expect(verified.trustWeight).toBeLessThanOrEqual(0.32);
+
+    const stale = evaluatePriorTrust(savedPriors, 'v0.7.0-changed1', 'hybrid_verified');
+    expect(stale.status).toBe('stale_invalidated');
+    expect(stale.trustWeight).toBe(0);
+
+    const blind = evaluatePriorTrust(savedPriors, fp, 'no_data_blind');
+    expect(blind.status).toBe('blind_mode');
+    expect(blind.trustWeight).toBe(0);
+
+    // Blind mode decision must strictly have usedPriorWeight === 0
+    const blindDecision = decideWithBuiltinAi(
+      sentinel,
+      guide.routes,
+      'ambitious',
+      schoolsRaw.schools,
+      { dataAccessMode: 'no_data_blind', rulesFingerprint: fp, priors: savedPriors }
+    );
+    expect(blindDecision.usedPriorWeight).toBe(0);
+
+    // Rational guardrail: at W29 with mid-tier mastery, even ambitious persona refuses hopeless (<18%) top school when viable schools exist
+    const regState = {
+      ...sentinel,
+      week: 29,
+      phase: 'school_registration' as const,
+      subjectMastery: { math1: 68, cs408: 68, eng1: 68, politics: 62 },
+      san: 72,
+      health: 75,
+    };
+    const regDecision = decideWithBuiltinAi(
+      regState,
+      guide.routes,
+      'ambitious',
+      schoolsRaw.schools,
+      { dataAccessMode: 'no_data_blind', rulesFingerprint: fp }
+    );
+    const chosenSchool = schoolsRaw.schools[regDecision.choiceIndex];
+    const chosenEst = estimateScoresAndWinRate(
+      regState.subjectMastery,
+      regState.san,
+      regState.health,
+      chosenSchool,
+      regState.yearDifficulty,
+      29,
+      null
+    );
+    expect(chosenEst.winRate).toBeGreaterThanOrEqual(0.35);
+  });
 });
+

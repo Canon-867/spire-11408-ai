@@ -4,6 +4,7 @@ import {
   Bot,
   Building2,
   Compass,
+  FlaskConical,
   History,
   Play,
   RotateCcw,
@@ -46,6 +47,7 @@ export interface StartScreenProps {
   onEnterAiStudio: () => void;
   onOpenCodex: (tab: CodexTabId) => void;
   onOpenAiConfig?: () => void;
+  onOpenTrainingLab?: () => void;
   onOpenSettings: () => void;
 }
 
@@ -70,6 +72,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
   onEnterAiStudio,
   onOpenCodex,
   onOpenAiConfig,
+  onOpenTrainingLab,
   onOpenSettings,
 }) => {
   const [selectedSchoolId, setSelectedSchoolId] = useState<string>(
@@ -96,9 +99,11 @@ export const StartScreen: React.FC<StartScreenProps> = ({
   const selectedBias = selectedSchool ? getSchoolRegionalBias(selectedSchool) : null;
 
   const aiBadgeLabel = aiConfig
-    ? aiConfig.provider === 'openai_compatible'
-      ? `大模型 · ${aiConfig.model || 'API'}`
-      : `内置AI · ${AI_PERSONA_META[aiConfig.persona].label}`
+    ? `${
+        aiConfig.provider === 'openai_compatible'
+          ? `大模型 · ${aiConfig.model || 'API'}`
+          : `内置AI · ${AI_PERSONA_META[aiConfig.persona].label}`
+      }${aiConfig.dataAccessMode === 'no_data_blind' ? ' · 无数据纯推演' : ''}`
     : '内置策略 AI';
 
   return (
@@ -352,19 +357,33 @@ export const StartScreen: React.FC<StartScreenProps> = ({
               </button>
             </div>
 
-            {onOpenAiConfig && (
-              <div className="flex items-center justify-between text-[11px] text-[#f3ede2]/70">
+            {(onOpenAiConfig || onOpenTrainingLab) && (
+              <div className="flex items-center justify-between gap-2 flex-wrap text-[11px] text-[#f3ede2]/70">
                 <span>
                   当前代打引擎：<strong className="text-sky-300">{aiBadgeLabel}</strong>
                 </span>
-                <button
-                  type="button"
-                  onClick={onOpenAiConfig}
-                  className="inline-flex items-center gap-1 text-[#d4aa5c] hover:underline font-medium"
-                >
-                  <SlidersHorizontal className="w-3 h-3" />
-                  <span>接入 DeepSeek / OpenAI / Ollama</span>
-                </button>
+                <div className="flex items-center gap-3 flex-wrap">
+                  {onOpenTrainingLab && (
+                    <button
+                      type="button"
+                      onClick={onOpenTrainingLab}
+                      className="inline-flex items-center gap-1 text-amber-300 hover:underline font-medium"
+                    >
+                      <FlaskConical className="w-3 h-3" />
+                      <span>快速训练实验室</span>
+                    </button>
+                  )}
+                  {onOpenAiConfig && (
+                    <button
+                      type="button"
+                      onClick={onOpenAiConfig}
+                      className="inline-flex items-center gap-1 text-[#d4aa5c] hover:underline font-medium"
+                    >
+                      <SlidersHorizontal className="w-3 h-3" />
+                      <span>人设 / 数据策略 / 大模型API</span>
+                    </button>
+                  )}
+                </div>
               </div>
             )}
           </div>
